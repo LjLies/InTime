@@ -210,6 +210,8 @@ object LexDe {
         add(T.VOID, "vor", "jeden", "jede", "jedes", "jeweils", "diese woche", "letzte woche", "taglich")
         add(T.CORRECT, "nein warte", "warte", "nein", "ich meine", "besser gesagt", "sorry", "quatsch", "korrektur", "doch nicht", "lieber", "nee", "ne warte", "moment", "halt", "oder besser", "sagen wir", "nein doch", "warte mal")
         add(T.CLAUSE, "dass", "weil", "da", "damit", "wo", "wenn")
+        add(T.AM, "a m")
+        add(T.PM, "pm", "p m")
         add(T.ABOUTNUM, "etwa", "ungefahr", "circa", "rund", "zirka", "ca")
     }
 }

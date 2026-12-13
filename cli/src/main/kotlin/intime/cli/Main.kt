@@ -46,6 +46,7 @@ fun main(args: Array<String>) {
                 println("comps: " + r.comps.joinToString("\n       "))
             }
             println(r.parts.toJson())
+            r.matchedText(text)?.let { println("words: \"$it\"") }
             val res = InTime.resolve(r.parts, now)
             println("start=${fmt(res.start)} end=${fmt(res.end)}")
         }

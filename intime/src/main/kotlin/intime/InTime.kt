@@ -54,7 +54,7 @@ object InTime {
             val bonus = if (l == hint) 1.0 else 0.0
             val familiarity = r.units.count { it.senses.isNotEmpty() && it.kind == K.WORD } * 0.05
             val sc = r.score + bonus + familiarity
-            val cand = Reading(l, r.parts, sc, r.comps, r.units)
+            val cand = Reading(l, r.parts, sc, r.comps, r.units, r.start, r.end)
             if (best == null || sc > best.score + 1e-9) best = cand
         }
         return best ?: Reading(Lang.EN, Parts(), 0.0, emptyList(), emptyList())
@@ -64,14 +64,22 @@ object InTime {
         val units = Tagger.tag(toks, l)
         val g = Grammar(l, units, now, bare = false)
         val comps = g.scan()
-        var (parts, score) = Assembler.assemble(g, comps, bare = false)
-        if (parts.isEmpty && wordCount(toks) <= 8) {
+        var a = Assembler.assemble(g, comps, bare = false)
+        var score = a.score
+        var cs = comps
+        if (a.parts.isEmpty && wordCount(toks) <= 8) {
             val gb = Grammar(l, units, now, bare = true)
             val cb = gb.scan()
-            val (pb, sb) = Assembler.assemble(gb, cb, bare = true)
-            if (!pb.isEmpty) return Reading(l, pb, sb * 0.8, cb, units)
+            val ab = Assembler.assemble(gb, cb, bare = true)
+            if (!ab.parts.isEmpty) { a = ab; score = ab.score * 0.8; cs = cb }
         }
-        return Reading(l, parts, score, comps, units)
+        var start = -1
+        var end = -1
+        if (!a.parts.isEmpty && a.unitStart >= 0 && a.unitEnd > a.unitStart) {
+            start = toks[units[a.unitStart].t0].start
+            end = toks[units[a.unitEnd - 1].t1 - 1].end
+        }
+        return Reading(l, a.parts, score, cs, units, start, end)
     }
 
     private fun wordCount(toks: List<Tok>) = toks.count { it.kind != K.PUNCT }

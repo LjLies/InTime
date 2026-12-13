@@ -204,6 +204,8 @@ object LexEs {
                 add(T.VOID, "hace", "cada", "todos los", "todas las", "esta semana", "la semana pasada")
         add(T.CORRECT, "no", "no espera", "espera", "perdon", "mejor dicho", "quiero decir", "o sea", "no no", "digo", "mejor", "no mejor", "digamos", "espera no", "no perdon", "corrijo", "me equivoque")
         add(T.CLAUSE, "que", "porque", "ya que", "donde", "cuando")
+        add(T.AM, "am", "a m")
+        add(T.PM, "pm", "p m")
         add(T.ABOUTNUM, "unos", "unas", "aproximadamente", "como", "cerca de", "alrededor de", "sobre")
     }
 }

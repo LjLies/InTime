@@ -20,6 +20,10 @@ class Tok(
     /** Digits with a leading zero, like "05". */
     val lead0: Boolean = false,
 ) {
+    /** Character offsets in the original text. */
+    var start = -1
+    var end = -1
+
     override fun toString() = when (kind) {
         K.WORD, K.PUNCT, K.DASH -> text
         K.NUM -> "#$a" + (if (ord) "." else "")
@@ -51,14 +55,40 @@ object Text {
     private val ordSuffix = Regex("^(\\d{1,2})(st|nd|rd|th|°|º|ª|o|a|er|re|eme|e|ieme|ten|te)$")
 
     /** Splits folded text into tokens. CJK characters become one token each. */
+    /** Folds character by character, remembering where each folded character came from. */
+    fun foldMapped(raw: String): Pair<String, IntArray> {
+        val sb = StringBuilder()
+        val map = ArrayList<Int>()
+        for ((idx, ch) in raw.withIndex()) {
+            val f = fold(ch.toString())
+            for (fc in f) { sb.append(fc); map.add(idx) }
+        }
+        map.add(raw.length)
+        return sb.toString() to map.toIntArray()
+    }
+
     fun tokenize(raw: String): List<Tok> {
-        var s = fold(raw)
-        s = ampm.replace(s) { m -> m.groupValues[1] + " " + m.groupValues[2] + "m" }
-        val out = ArrayList<Tok>()
-        var i = 0
+        val (s, map) = foldMapped(raw)
         val n = s.length
+        val out = object : ArrayList<Tok>() {
+            var cur = 0
+            override fun add(element: Tok): Boolean {
+                element.start = map[cur.coerceIn(0, n)]
+                return super.add(element)
+            }
+        }
+        var i = 0
         fun peek(k: Int) = if (k < n) s[k] else '\u0000'
+        fun closeLast() {
+            for (t in out) if (t.end < 0) {
+                var e = i
+                while (e > 0 && e - 1 < n && (s[e - 1].isWhitespace())) e--
+                t.end = map[e.coerceIn(0, n)]
+            }
+        }
         while (i < n) {
+            closeLast()
+            out.cur = i
             val c = s[i]
             if (c.isWhitespace()) { i++; continue }
             if (isCjk(c)) { out.add(Tok(c.toString(), K.WORD)); i++; continue }
@@ -169,6 +199,16 @@ object Text {
             if (c.isLetter()) {
                 var j = i
                 while (j < n && s[j].isLetter() && !isCjk(s[j])) j++
+                // a.m. / p.m. / a. m.
+                if (j - i == 1 && (c == 'a' || c == 'p') && peek(j) == '.') {
+                    var k = j + 1
+                    while (k < n && s[k] == ' ') k++
+                    if (peek(k) == 'm' && !peek(k + 1).isLetter()) {
+                        var e = k + 1
+                        if (peek(e) == '.') e++
+                        out.add(Tok(c + "m", K.WORD)); i = e; continue
+                    }
+                }
                 out.add(Tok(s.substring(i, j), K.WORD))
                 i = j; continue
             }
@@ -186,6 +226,7 @@ object Text {
                 else -> i++
             }
         }
+        closeLast()
         return out
     }
 }

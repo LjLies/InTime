@@ -229,6 +229,8 @@ object LexIt {
             "settimana prossima scorsa", "l anno scorso", "ultimamente", "ieri")
         add(T.CORRECT, "no", "no no no", "no aspetta", "aspetta", "anzi", "cioe", "scusa", "volevo dire", "o meglio", "no no", "no scusa", "pardon", "correggo", "anzi no", "no anzi", "aspetta no", "facciamo", "diciamo", "no facciamo", "meglio", "anzi facciamo", "no volevo dire", "ho sbagliato", "mi correggo", "no cioe")
         add(T.CLAUSE, "che", "perche", "dato che", "visto che", "siccome", "dove", "quando")
+        add(T.AM, "am", "a m")
+        add(T.PM, "pm", "p m")
         add(T.ABOUTNUM, "circa", "verso", "intorno")
     }
 }

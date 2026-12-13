@@ -66,13 +66,30 @@ object Clock {
     fun minOf(clock: String) = clock.substringAfter(':', "0").toIntOrNull() ?: 0
 }
 
-/** One candidate reading of a note, from one language. */
-class Reading(val lang: Lang, val parts: Parts, val score: Double, val comps: List<Comp>, val units: List<U>)
+/**
+ * One reading of a note: the [parts] found, the language used, and where the time words are in
+ * the original text ([start] inclusive to [end] exclusive, as character offsets; -1 when nothing was
+ * found).
+ */
+class Reading(
+    val lang: Lang,
+    val parts: Parts,
+    val score: Double,
+    val comps: List<Comp>,
+    val units: List<U>,
+    val start: Int = -1,
+    val end: Int = -1,
+) {
+    /** The words of the note that say the time, or null. */
+    fun matchedText(original: String): String? = if (start in 0..end && end <= original.length) original.substring(start, end) else null
+}
+
+class Assembled(val parts: Parts, val score: Double, val unitStart: Int, val unitEnd: Int)
 
 object Assembler {
     private class Cluster(var parts: Parts, val comps: ArrayList<Comp>, var s: Int, var e: Int)
 
-    fun assemble(g: Grammar, comps0: List<Comp>, bare: Boolean): Pair<Parts, Double> {
+    fun assemble(g: Grammar, comps0: List<Comp>, bare: Boolean): Assembled {
         val comps = comps0.filter { (it.strength >= 1 || bare) && it.kind != CK.VOID && it.kind != CK.REL }
         val rels = comps0.filter { it.kind == CK.REL }
         val clusters = ArrayList<Cluster>()
@@ -94,7 +111,7 @@ object Assembler {
             clusters.add(nc)
             cur = nc
         }
-        if (clusters.isEmpty()) return Parts() to 0.0
+        if (clusters.isEmpty()) return Assembled(Parts(), 0.0, -1, -1)
         // self-corrections: "alle 6, no aspetta, alle 7" keeps the later value
         val corrections = (0 until g.n).filter { g.has(it, T.CORRECT) }
         var ci = 1
@@ -148,7 +165,9 @@ object Assembler {
         if (pc != null && parts.partOfDay == null && parts.day != null && parts.day in g.eveDays && Clock.hourOf(pc) in 1..11) {
             parts = parts.copy(partOfDay = "evening")
         }
-        return normalize(parts) to bestScore
+        var us = best.s; var ue = best.e
+        if (rel != null && rel.rel != null && parts != best.parts) { us = minOf(us, rel.s); ue = maxOf(ue, rel.e) }
+        return Assembled(normalize(parts), bestScore, us, ue)
     }
 
     /** b corrects a: the parts b says replace those of a. */

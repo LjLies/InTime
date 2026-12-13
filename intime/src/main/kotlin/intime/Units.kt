@@ -59,10 +59,49 @@ object Tagger {
                     i++; continue
                 }
             }
-            out.add(U(t.text, i, i + 1, t, emptyList()))
+            val fz = fuzzy(t.text, lx)
+            out.add(U(t.text, i, i + 1, t, fz ?: emptyList()))
             i++
         }
         return out
+    }
+
+    private val fuzzyTags = setOf(T.WEEKDAY, T.MONTH, T.DAYREL, T.POD, T.UNIT, T.HOLIDAY, T.DAYPOD, T.WEEKEND, T.HOURW)
+    private val fuzzyIndex = HashMap<Lang, List<Pair<String, List<S>>>>()
+
+    /** A misheard or misspelt long word one edit away from a day, month, unit or part-of-day word. */
+    private fun fuzzy(w: String, lx: Lex): List<S>? {
+        if (w.length < 6) return null
+        val idx = synchronized(fuzzyIndex) {
+            fuzzyIndex.getOrPut(lx.lang) {
+                lx.map.entries.filter { (k, v) -> !k.contains(' ') && k.length >= 5 && v.any { it.t in fuzzyTags } && v.none { it.t == T.NUM } }
+                    .map { it.key to it.value }
+            }
+        }
+        var best: List<S>? = null
+        for ((k, v) in idx) {
+            if (kotlin.math.abs(k.length - w.length) > 1) continue
+            if (k[0] != w[0]) continue
+            if (dist1(k, w)) { if (best != null && best != v) return null; best = v }
+        }
+        return best
+    }
+
+    private fun dist1(a: String, b: String): Boolean {
+        if (a == b) return false
+        if (a.length == b.length) {
+            var d = 0; var p = -1
+            for (i in a.indices) if (a[i] != b[i]) { d++; if (p < 0) p = i }
+            if (d == 1) return true
+            // a swap of two neighbours
+            return d == 2 && p + 1 < a.length && a[p] == b[p + 1] && a[p + 1] == b[p]
+        }
+        val (s, l) = if (a.length < b.length) a to b else b to a
+        var i = 0; var j = 0; var skipped = false
+        while (i < s.length && j < l.length) {
+            if (s[i] == l[j]) { i++; j++ } else { if (skipped) return false; skipped = true; j++ }
+        }
+        return true
     }
 
     private fun decompound(w: String, lx: Lex): Pair<String, String>? {

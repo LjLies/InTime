@@ -183,6 +183,8 @@ object LexFr {
         add(T.VOID, "il y a", "chaque", "tous les", "toutes les", "cette semaine", "la semaine derniere")
         add(T.CORRECT, "non", "non non", "non attends", "attends", "pardon", "je veux dire", "plutot", "ou plutot", "non non", "euh non", "non pardon", "disons", "non plutot", "attends non", "je me trompe", "correction", "enfin non")
         add(T.CLAUSE, "que", "qu", "parce que", "car", "puisque", "ou", "quand")
+        add(T.AM, "am", "a m")
+        add(T.PM, "pm", "p m")
         add(T.ABOUTNUM, "environ", "a peu pres", "vers")
     }
 }
