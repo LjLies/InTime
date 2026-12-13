@@ -838,6 +838,11 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
             else -> return null
         }
         if (has(k, T.OF) && sense(k + 1, T.UNIT) != null) k++
+        if (has(k, T.ADJ) && !has(k, T.HALF) && (sense(k + 1, T.UNIT) != null || sense(k + 1, T.QTY) != null)) {
+            k++
+            // "una buona mezz'ora", "einer guten halben Stunde"
+            sense(k, T.QTY)?.let { q -> if (halves == 2) { var e = k + 1; return QtyV(if (q.v == Un.MIN) Span(minutes = q.w).normalized() else spanOf(q.v, q.w * 2)!!, e) } }
+        }
         if (has(k, T.GE)) k++
         if (lang == Lang.ZH && has(k, T.HALF) && sense(k + 1, T.UNIT) != null) { halves += 1; k++ }
         if (lang == Lang.ZH && halves % 2 == 0 && sense(k, T.QTY)?.let { it.v == Un.MIN && it.w == 30 } == true && u[k].text.startsWith("半")) {

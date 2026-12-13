@@ -186,6 +186,7 @@ object LexFr {
         add(T.AM, "am", "a m")
         add(T.PM, "pm", "p m")
         add(T.LATER, "un de ces soirs", "un de ces matins", "un soir", "un de ces quatre matins")
+        add(T.ADJ, "petite", "petit", "bonne", "bon", "grosse", "gros", "courte", "court", "autre", "bonnes", "petites")
         add(T.ABOUTNUM, "environ", "a peu pres", "vers")
     }
 }

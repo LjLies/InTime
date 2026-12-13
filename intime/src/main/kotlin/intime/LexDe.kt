@@ -213,6 +213,7 @@ object LexDe {
         add(T.AM, "a m")
         add(T.PM, "pm", "p m")
         add(T.LATER, "eines abends", "eines tages", "irgendwann mal", "irgendwann abends")
+        add(T.ADJ, "knappe", "knappen", "knapp", "gute", "guten", "gut", "kleine", "kleinen", "ganze", "ganzen", "weitere", "weiteren", "halbe")
         add(T.ABOUTNUM, "etwa", "ungefahr", "circa", "rund", "zirka", "ca")
     }
 }

@@ -189,6 +189,7 @@ object LexEn {
         add(T.HOURW, "mid night", "midnite")
         qty(Un.WEEK, 2, "fort night", "fort nite", "a fort night", "fortnite")
         add(T.LATER, "one of these evenings", "one of these nights", "one of these mornings", "one evening", "some evening", "some day", "someday")
+        add(T.ADJ, "good", "short", "solid", "full", "whole", "few more", "extra", "more", "little", "quick")
         add(T.ABOUTNUM, "about", "around", "approximately", "roughly")
         add(T.HALFOF, "half of")
         add(T.LATE, "late", "later in the", "toward the end of the")

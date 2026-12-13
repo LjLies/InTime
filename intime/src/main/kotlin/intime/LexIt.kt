@@ -234,6 +234,7 @@ object LexIt {
         add(T.PM, "pm", "p m")
         unit(Un.HOUR, "dore", "dora")
         add(T.LATER, "una di queste sere", "una di queste mattine", "una di queste notti", "uno di questi pomeriggi", "una sera di queste", "un giorno di questi", "prima o dopo")
+        add(T.ADJ, "buona", "buon", "scarsa", "abbondante", "piccola", "piccolo", "breve", "intera", "intero", "altra", "altro")
         add(T.ABOUTNUM, "circa", "verso", "intorno")
     }
 }
