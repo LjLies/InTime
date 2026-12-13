@@ -46,4 +46,19 @@ class InTimeTest {
         assertEquals("2026-12-14T15:00", r.start.toString())
         assertEquals("2026-12-14T17:00", r.end.toString())
     }
+
+    @Test
+    fun everyTimeIsListedAndPastOnesSaySo() {
+        val now = LocalDateTime.of(2026, 12, 13, 18, 57)
+        val note = "Ieri alle 5 ho visto Marco, ricordami domani alle 10 di richiamarlo."
+        val r = InTime.analyse(note, "it", now)
+        assertEquals(listOf("""{"clock": "5", "past": true}""", """{"day": "tomorrow", "clock": "10"}"""), r.times.map { it.parts.toJson() })
+        assertEquals(listOf(true, false), r.times.map { it.past })
+        assertEquals("domani alle 10", r.times[1].matchedText(note))
+        assertEquals("""{"day": "tomorrow", "clock": "10"}""", r.parts.toJson())
+        // only a past time: it is the best, and resolves to no moment
+        val p = InTime.analyse("Ieri alle 5 ho visto Marco.", "it", now)
+        assertEquals("""{"clock": "5", "past": true}""", p.parts.toJson())
+        assertEquals(null, InTime.resolve(p.parts, now).start)
+    }
 }

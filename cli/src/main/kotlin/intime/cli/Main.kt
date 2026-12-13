@@ -96,10 +96,10 @@ private fun evalFiles(files: List<String>, opts: Map<String, String>, flags: Set
             val pass = if (alts != null) {
                 // traps: any of the fair answers, by moment ({} also passes with no start), and the words said
                 alts.any { a ->
-                    // a duration alone counts as no time: when to remind is the caller's call
+                    // a duration alone, or a time about the past, counts as no time: when to remind is the caller's call
                     if (a.isEmpty) parts.isEmpty || res.start == null || parts.copy(duration = null).isEmpty
                     else InTime.resolve(a, now).let { it.start == res.start && it.end == res.end }
-                } && (words == null || said in words || parts.copy(duration = null).isEmpty)
+                } && (words == null || said in words || parts.copy(duration = null).isEmpty || parts.past)
             } else if (c["readings"] == null && expectedParts != null) {
                 val er = InTime.resolve(expectedParts, now)
                 er.start == res.start && er.end == res.end

@@ -27,6 +27,8 @@ object Resolver {
     val WEEKDAYS = listOf("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
 
     fun resolve(p: Parts, now: LocalDateTime): Resolved {
+        // said about the past: its day isn't known yet, and it is never a moment to come
+        if (p.past) return Resolved(null)
         val startParts = p.copy(duration = null, until = null)
         val start: LocalDateTime? = if (startParts.isEmpty) {
             if (p.duration != null || p.until != null) now else null

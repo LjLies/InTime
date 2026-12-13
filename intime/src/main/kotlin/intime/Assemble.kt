@@ -183,10 +183,11 @@ object Assembler {
         }
         val scores = clusters.associateWith { score(it) }
         var best: Cluster? = null
-        for (cl in clusters) if (!cl.past && (best == null || scores.getValue(cl) > scores.getValue(best) + 0.01)) best = cl
+        // the best by score alone; a past one carries "past", so it resolves to no moment
+        for (cl in clusters) if (best == null || scores.getValue(cl) > scores.getValue(best) + 0.01) best = cl
         val all = clusters.map { cl ->
             val (p, us, ue) = finish(g, clusters, cl, rels)
-            AsmTime(p, scores.getValue(cl), cl.past, us, ue)
+            AsmTime(if (cl.past) p.copy(past = true) else p, scores.getValue(cl), cl.past, us, ue)
         }
         if (best == null) return Assembled(Parts(), 0.0, -1, -1, all)
         val b = all[clusters.indexOf(best)]

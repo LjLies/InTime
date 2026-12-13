@@ -27,9 +27,10 @@ The rules added (all general, in every language that has the words):
   digit ordinal is a day with words after it ("on the 25th we have lunch").
 - A time said as today that is already over is still returned: the caller decides.
 - Every time found is listed (`Reading.times`), the best as before in `parts`. A time in the same
-  clause as "ieri", "yesterday", "the other evening", "lunedì scorso" is listed as `past` and
-  never chosen. A lone duration is read and can be chosen; the traps count a duration alone as
-  no time, since whether it can be a reminder's time is the caller's call.
+  clause as "ieri", "yesterday", "the other evening", "lunedì scorso" carries `"past": true` and
+  resolves to no moment. The best is chosen by score alone, so it can be a past time or a
+  duration alone; the traps count either as no time, since whether it can be a reminder's time
+  is the caller's call.
 - Across a comma or full stop only points join ("domani, alle 9"); a duration or "until" from the
   next clause does not, and a piece that adds nothing ("il 25 dicembre è Natale") doesn't stretch
   the words said. Italian "è" is no longer read as "e" (and).

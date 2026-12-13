@@ -34,14 +34,16 @@ Every field is left out when it wasn't said. Words are normalised: English words
 | `anchor` | the moment `in` counts from, as its own object | "two weeks after tomorrow" → `{"anchor": {"day": "tomorrow"}, "in": {"weeks": 2}}` |
 | `duration` | how long it lasts | "per mezz'ora" → `{"duration": {"minutes": 30}}` |
 | `until` | when it ends, as its own object | "fino a stasera" → `{"until": {"day": "today", "part_of_day": "evening"}}` |
+| `past` | `true` for a time said about the past; it resolves to no moment | "ieri alle 5 ho visto Marco" → `{"clock": "5", "past": true}` |
 
 Vague amounts take a number ("a couple of hours" → 2, "two or three days" → 2, "a few" → 3);
 "around", "sharp" and "-ish" are dropped; nothing usable gives `{}`. When a note has several
 times, all are listed (`times`), and the one the reminder is most likely for is `parts`: the
 one right after "remind me"/"ricordami"/"erinnere mich"…, the corrected one after "no,
-wait"/"anzi"/"nein"…, otherwise the most complete one. A time said about the past ("ieri alle
-5", "last Monday at 3") is listed, marked `past`, and never chosen. A duration alone can be
-chosen; a caller that wants a moment can take the next time in `times`.
+wait"/"anzi"/"nein"…, otherwise the most complete one. The choice is by score alone, so the best
+can be a duration alone, or a time said about the past ("ieri alle 5", "last Monday at 3"),
+which carries `"past": true` and resolves to no moment (its day isn't worked out yet). A caller
+that wants a moment to come can take the best of `times` that suits it.
 
 A few outputs are chosen so that they resolve to the right moment under the rules below:
 "3 di notte" gives `{"clock": "3", "part_of_day": "morning"}` (3:00, not 15:00), "12 at night"
@@ -103,8 +105,8 @@ r.matchedText(note)     // "tomorrow at six"   (r.start, r.end are character off
 
 // Every time in the note, in the order said, each with its own words and score
 val r2 = InTime.analyse("Ieri alle 5 ho visto Marco, ricordami domani alle 10 di richiamarlo", "it", now)
-r2.times.map { it.parts.toJson() }   // [{"clock": "5"}, {"day": "tomorrow", "clock": "10"}]
-r2.times[0].past                     // true: said about yesterday, never chosen as r2.parts
+r2.times.map { it.parts.toJson() }   // [{"clock": "5", "past": true}, {"day": "tomorrow", "clock": "10"}]
+r2.times[0].past                     // true: said about yesterday; it resolves to no moment
 r2.times[1].start          // where "domani alle 10" begins
 
 // The moment
