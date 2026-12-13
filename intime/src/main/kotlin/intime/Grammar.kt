@@ -803,6 +803,15 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
             }
             return QtyV(span, e)
         }
+        // 1h30, 2h (written durations)
+        u[j].tok?.let { t ->
+            if (t.kind == K.TIME && t.text.contains('h') && t.a in 0..99) {
+                var e = j + 1
+                var sp = Span(hours = t.a, minutes = t.b).normalized()
+                if (t.b == 0 && has(e, T.HALF) && connectorPhrase(e)) { sp = sp + Span(minutes = 30); e++ }
+                return QtyV(sp, e)
+            }
+        }
         // amount
         var halves: Int
         var k: Int
