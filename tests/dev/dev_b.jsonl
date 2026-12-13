@@ -1,0 +1,174 @@
+{"id": "b-1", "lang": "en", "text": "remind me to call the plumber at half six", "now": "2026-09-25T17:45", "expected": {"clock": "6:30"}, "readings": ["2026-09-25T18:30", "2026-09-26T06:30"], "note": "British half six; 6:30 pm today, am next day also fair"}
+{"id": "b-2", "lang": "en", "text": "ring mum at quarter to eight tomorrow morning", "now": "2026-12-13T10:00", "expected": {"day": "tomorrow", "clock": "7:45", "part_of_day": "morning"}, "readings": ["2026-12-14T07:45"]}
+{"id": "b-3", "lang": "en", "text": "half six", "now": "2026-06-17T08:05", "expected": {"clock": "6:30"}, "readings": ["2026-06-17T18:30", "2026-06-18T06:30"], "note": "past am today so either tonight or tomorrow morning"}
+{"id": "b-4", "lang": "en", "text": "a week from thursday", "now": "2026-12-13T10:00", "expected": {"anchor": {"day": "thursday"}, "in": {"weeks": 1}}, "readings": ["2026-12-24T09:00"]}
+{"id": "b-5", "lang": "en", "text": "monday week", "now": "2027-03-04T15:20", "expected": {"anchor": {"day": "monday"}, "in": {"weeks": 1}}, "readings": ["2027-03-15T09:00"], "note": "British idiom"}
+{"id": "b-6", "lang": "en", "text": "in a couple of hours", "now": "2027-02-27T19:30", "expected": {"in": {"hours": 2}}, "readings": ["2027-02-27T21:30"]}
+{"id": "b-7", "lang": "en", "text": "i'll be back in two or three days", "now": "2026-11-30T12:00", "expected": {"in": {"days": 2}}, "readings": ["2026-12-02T12:00"]}
+{"id": "b-8", "lang": "en", "text": "the meeting is between 3 and 5 this afternoon", "now": "2026-06-17T08:05", "expected": {"day": "today", "clock": "3", "part_of_day": "afternoon", "until": {"clock": "5", "part_of_day": "afternoon"}}, "readings": ["2026-06-17T15:00"], "end_readings": ["2026-06-17T17:00"]}
+{"id": "b-9", "lang": "en", "text": "dentist tomorrow at ten for 45 minutes", "now": "2026-12-29T22:40", "expected": {"day": "tomorrow", "clock": "10", "duration": {"minutes": 45}}, "readings": ["2026-12-30T10:00"], "end_readings": ["2026-12-30T10:45"]}
+{"id": "b-10", "lang": "en", "text": "until friday", "now": "2026-12-29T22:40", "expected": {"until": {"day": "friday"}}, "readings": ["2026-12-29T22:40"], "end_readings": ["2027-01-01T09:00"], "note": "no start; starts now"}
+{"id": "b-11", "lang": "en", "text": "same time tomorrow", "now": "2027-02-27T19:30", "expected": {"day": "tomorrow", "same_time": true}, "readings": ["2027-02-28T19:30"]}
+{"id": "b-12", "lang": "en", "text": "i'll be there at noon", "now": "2026-09-25T17:45", "expected": {"part_of_day": "noon"}, "readings": ["2026-09-26T12:00"]}
+{"id": "b-13", "lang": "en", "text": "midnight", "now": "2026-12-31T23:50", "expected": {"part_of_day": "midnight"}, "readings": ["2027-01-01T00:00"], "note": "midnight just before now"}
+{"id": "b-14", "lang": "en", "text": "christmas eve at 7 pm", "now": "2026-12-13T10:00", "expected": {"day": "24/12", "clock": "7", "part_of_day": "evening"}, "readings": ["2026-12-24T19:00"]}
+{"id": "b-15", "lang": "en", "text": "new year's day at eleven am", "now": "2026-12-29T22:40", "expected": {"day": "01/01", "clock": "11", "part_of_day": "morning"}, "readings": ["2027-01-01T11:00"]}
+{"id": "b-16", "lang": "en", "text": "the day after tomorrow at 14:30", "now": "2027-01-02T00:10", "expected": {"day": "the day after tomorrow", "clock": "14:30"}, "readings": ["2027-01-04T14:30"]}
+{"id": "b-17", "lang": "en", "text": "tonight at nine", "now": "2026-11-30T12:00", "expected": {"part_of_day": "evening", "clock": "9"}, "readings": ["2026-11-30T21:00"]}
+{"id": "b-18", "lang": "en", "text": "in an hour and a half", "now": "2027-03-04T15:20", "expected": {"in": {"hours": 1, "minutes": 30}}, "readings": ["2027-03-04T16:50"]}
+{"id": "b-19", "lang": "en", "text": "in three quarters of an hour", "now": "2027-02-27T19:30", "expected": {"in": {"minutes": 45}}, "readings": ["2027-02-27T20:15"]}
+{"id": "b-20", "lang": "en", "text": "ten to six", "now": "2026-08-12T06:30", "expected": {"clock": "5:50"}, "readings": ["2026-08-12T17:50", "2026-08-13T05:50"]}
+{"id": "b-21", "lang": "en", "text": "three weeks after dec 11", "now": "2026-12-13T10:00", "expected": {"anchor": {"day": "11/12"}, "in": {"weeks": 3}}, "readings": ["2028-01-01T09:00", "2027-01-01T09:00"], "note": "Dec 11 already past this year"}
+{"id": "b-22", "lang": "en", "text": "see you next week", "now": "2026-09-25T17:45", "expected": {"day": "next week"}, "readings": ["2026-10-02T09:00", "2026-09-28T09:00"]}
+{"id": "b-23", "lang": "en", "text": "friday at 5 for two hours", "now": "2026-09-25T17:45", "expected": {"day": "friday", "clock": "5", "duration": {"hours": 2}}, "readings": ["2026-10-02T17:00"], "end_readings": ["2026-10-02T19:00"], "note": "weekday equals today"}
+{"id": "b-24", "lang": "en", "text": "i need to buy milk and bread", "now": "2026-12-13T10:00", "expected": {}, "readings": []}
+{"id": "b-25", "lang": "en", "text": "one of these days we should call grandma", "now": "2026-12-13T10:00", "expected": {}, "readings": []}
+{"id": "b-26", "lang": "en", "text": "wake me at 6 15 for the flight", "now": "2026-08-12T06:30", "expected": {"clock": "6:15"}, "readings": ["2026-08-12T18:15", "2026-08-13T06:15"]}
+{"id": "b-27", "lang": "en", "text": "around 8 ish tomorrow evening", "now": "2027-02-27T19:30", "expected": {"day": "tomorrow", "clock": "8", "part_of_day": "evening"}, "readings": ["2027-02-28T20:00"]}
+{"id": "b-28", "lang": "en", "text": "in a fortnight", "now": "2026-12-29T22:40", "expected": {"in": {"weeks": 2}}, "readings": ["2027-01-12T22:40"]}
+{"id": "b-29", "lang": "en", "text": "remind me on the 3rd of march to renew the insurance", "now": "2027-03-04T15:20", "expected": {"day": "03/03"}, "readings": ["2028-03-03T09:00"], "note": "date just past"}
+{"id": "b-30", "lang": "en", "text": "later", "now": "2026-12-13T10:00", "expected": {}, "readings": []}
+{"id": "b-31", "lang": "en", "text": "back at twenty past four", "now": "2026-11-30T12:00", "expected": {"clock": "4:20"}, "readings": ["2026-11-30T16:20", "2026-12-01T04:20"]}
+{"id": "b-32", "lang": "it", "text": "un quarto alle otto", "now": "2026-06-17T08:05", "expected": {"clock": "7:45"}, "readings": ["2026-06-18T07:45", "2026-06-17T19:45"]}
+{"id": "b-33", "lang": "it", "text": "oggi a otto", "now": "2026-11-30T06:10", "expected": {"day": "today", "clock": "8"}, "readings": ["2026-11-30T08:00", "2026-11-30T20:00"]}
+{"id": "b-34", "lang": "it", "text": "dopodomani alle 9 e un quarto", "now": "2026-12-13T10:00", "expected": {"day": "the day after tomorrow", "clock": "9:15"}, "readings": ["2026-12-15T09:15"]}
+{"id": "b-35", "lang": "it", "text": "fra due o tre giorni", "now": "2027-03-04T15:20", "expected": {"in": {"days": 2}}, "readings": ["2027-03-06T15:20"]}
+{"id": "b-36", "lang": "it", "text": "alle sette meno dieci di mattina", "now": "2026-09-25T17:45", "expected": {"clock": "6:50", "part_of_day": "morning"}, "readings": ["2026-09-26T06:50"]}
+{"id": "b-37", "lang": "it", "text": "ricordami di chiamare il dentista lunedì prossimo alle quattro del pomeriggio", "now": "2026-12-29T22:40", "expected": {"day": "monday", "clock": "4", "part_of_day": "afternoon"}, "readings": ["2027-01-04T16:00"]}
+{"id": "b-38", "lang": "it", "text": "stasera alle nove", "now": "2026-06-17T08:05", "expected": {"part_of_day": "evening", "clock": "9"}, "readings": ["2026-06-17T21:00"]}
+{"id": "b-39", "lang": "it", "text": "domani a quest'ora", "now": "2026-08-12T06:30", "expected": {"day": "tomorrow", "same_time": true}, "readings": ["2026-08-13T06:30"]}
+{"id": "b-40", "lang": "it", "text": "per mezz'ora", "now": "2026-12-13T10:00", "expected": {"duration": {"minutes": 30}}, "readings": ["2026-12-13T10:00"], "end_readings": ["2026-12-13T10:30"]}
+{"id": "b-41", "lang": "it", "text": "fino a stasera", "now": "2026-06-17T08:05", "expected": {"until": {"day": "today", "part_of_day": "evening"}}, "readings": ["2026-06-17T08:05"], "end_readings": ["2026-06-17T19:00"]}
+{"id": "b-42", "lang": "it", "text": "dalle 3 alle 5 del pomeriggio", "now": "2026-06-17T08:05", "expected": {"clock": "3", "part_of_day": "afternoon", "until": {"clock": "5", "part_of_day": "afternoon"}}, "readings": ["2026-06-17T15:00"], "end_readings": ["2026-06-17T17:00"]}
+{"id": "b-43", "lang": "it", "text": "il 20 dicembre", "now": "2026-12-13T10:00", "expected": {"day": "20/12"}, "readings": ["2026-12-20T09:00"]}
+{"id": "b-44", "lang": "it", "text": "a mezzogiorno", "now": "2026-09-25T17:45", "expected": {"part_of_day": "noon"}, "readings": ["2026-09-26T12:00"]}
+{"id": "b-45", "lang": "it", "text": "a mezzanotte", "now": "2026-12-29T22:40", "expected": {"part_of_day": "midnight"}, "readings": ["2026-12-30T00:00"]}
+{"id": "b-46", "lang": "it", "text": "tra tre quarti d'ora", "now": "2027-02-27T19:30", "expected": {"in": {"minutes": 45}}, "readings": ["2027-02-27T20:15"]}
+{"id": "b-47", "lang": "it", "text": "la settimana prossima", "now": "2026-11-30T12:00", "expected": {"day": "next week"}, "readings": ["2026-12-07T09:00"]}
+{"id": "b-48", "lang": "it", "text": "sabato prossimo alle dieci e mezza", "now": "2027-02-27T19:30", "expected": {"day": "saturday", "clock": "10:30"}, "readings": ["2027-03-06T10:30"], "note": "weekday equals today"}
+{"id": "b-49", "lang": "it", "text": "alle otto e venti di sera per due ore", "now": "2026-06-17T08:05", "expected": {"clock": "8:20", "part_of_day": "evening", "duration": {"hours": 2}}, "readings": ["2026-06-17T20:20"], "end_readings": ["2026-06-17T22:20"]}
+{"id": "b-50", "lang": "it", "text": "tra un quarto d'ora", "now": "2026-12-31T23:50", "expected": {"in": {"minutes": 15}}, "readings": ["2027-01-01T00:05"]}
+{"id": "b-51", "lang": "it", "text": "capodanno alle ventidue", "now": "2026-12-29T22:40", "expected": {"day": "01/01", "clock": "22"}, "readings": ["2027-01-01T22:00"]}
+{"id": "b-52", "lang": "it", "text": "mi raccomando domani mattina presto alle sei e mezza chiama il commercialista", "now": "2026-09-25T17:45", "expected": {"day": "tomorrow", "clock": "6:30", "part_of_day": "morning"}, "readings": ["2026-09-26T06:30"]}
+{"id": "b-53", "lang": "it", "text": "devo comprare il pane e il latte", "now": "2026-12-13T10:00", "expected": {}, "readings": []}
+{"id": "b-54", "lang": "it", "text": "tra otto giorni", "now": "2026-12-13T10:00", "expected": {"in": {"days": 8}}, "readings": ["2026-12-21T10:00", "2026-12-20T10:00"]}
+{"id": "b-55", "lang": "it", "text": "alle due e mezza", "now": "2026-06-17T08:05", "expected": {"clock": "2:30"}, "readings": ["2026-06-17T14:30"]}
+{"id": "b-56", "lang": "it", "text": "venerdì sera alle otto", "now": "2026-08-12T06:30", "expected": {"day": "friday", "part_of_day": "evening", "clock": "8"}, "readings": ["2026-08-14T20:00"]}
+{"id": "b-57", "lang": "it", "text": "tra due ore e un quarto", "now": "2027-03-04T15:20", "expected": {"in": {"hours": 2, "minutes": 15}}, "readings": ["2027-03-04T17:35"]}
+{"id": "b-58", "lang": "it", "text": "uno di questi giorni", "now": "2026-12-13T10:00", "expected": {}, "readings": []}
+{"id": "b-59", "lang": "it", "text": "sabato mattina alle nove e quaranta", "now": "2026-12-29T22:40", "expected": {"day": "saturday", "clock": "9:40", "part_of_day": "morning"}, "readings": ["2027-01-02T09:40"]}
+{"id": "b-60", "lang": "it", "text": "il primo gennaio", "now": "2026-12-29T22:40", "expected": {"day": "01/01"}, "readings": ["2027-01-01T09:00"]}
+{"id": "b-61", "lang": "it", "text": "ricordami di telefonare a la mamma domani alle sette e mezza di sera", "now": "2027-02-27T19:30", "expected": {"day": "tomorrow", "clock": "7:30", "part_of_day": "evening"}, "readings": ["2027-02-28T19:30"]}
+{"id": "b-62", "lang": "de", "text": "um viertel neun", "now": "2026-06-17T08:05", "expected": {"clock": "8:15"}, "readings": ["2026-06-17T08:15"], "note": "southern viertel neun = 8:15"}
+{"id": "b-63", "lang": "de", "text": "dreiviertel neun", "now": "2026-09-25T17:45", "expected": {"clock": "8:45"}, "readings": ["2026-09-26T08:45", "2026-09-25T20:45"], "note": "southern dreiviertel neun = 8:45"}
+{"id": "b-64", "lang": "de", "text": "um halb neun morgen früh", "now": "2026-12-29T22:40", "expected": {"day": "tomorrow", "clock": "8:30", "part_of_day": "morning"}, "readings": ["2026-12-30T08:30"]}
+{"id": "b-65", "lang": "de", "text": "in acht Tagen", "now": "2026-12-13T10:00", "expected": {"in": {"days": 8}}, "readings": ["2026-12-21T10:00", "2026-12-20T10:00"]}
+{"id": "b-66", "lang": "de", "text": "heute abend um sieben", "now": "2026-06-17T08:05", "expected": {"day": "today", "part_of_day": "evening", "clock": "7"}, "readings": ["2026-06-17T19:00"]}
+{"id": "b-67", "lang": "de", "text": "übermorgen um 14 Uhr", "now": "2026-12-31T23:50", "expected": {"day": "the day after tomorrow", "clock": "14"}, "readings": ["2027-01-02T14:00"]}
+{"id": "b-68", "lang": "de", "text": "in einer halben Stunde", "now": "2027-03-04T15:20", "expected": {"in": {"minutes": 30}}, "readings": ["2027-03-04T15:50"]}
+{"id": "b-69", "lang": "de", "text": "in anderthalb Stunden", "now": "2027-02-27T19:30", "expected": {"in": {"hours": 1, "minutes": 30}}, "readings": ["2027-02-27T21:00"]}
+{"id": "b-70", "lang": "de", "text": "in zwei bis drei Stunden", "now": "2026-11-30T12:00", "expected": {"in": {"hours": 2}}, "readings": ["2026-11-30T14:00"]}
+{"id": "b-71", "lang": "de", "text": "ich bin von drei bis fünf Uhr nachmittags beim Arzt", "now": "2026-06-17T08:05", "expected": {"clock": "3", "part_of_day": "afternoon", "until": {"clock": "5", "part_of_day": "afternoon"}}, "readings": ["2026-06-17T15:00"], "end_readings": ["2026-06-17T17:00"]}
+{"id": "b-72", "lang": "de", "text": "bis Freitag", "now": "2026-12-13T10:00", "expected": {"until": {"day": "friday"}}, "readings": ["2026-12-13T10:00"], "end_readings": ["2026-12-18T09:00"]}
+{"id": "b-73", "lang": "de", "text": "für eine Stunde", "now": "2026-12-13T10:00", "expected": {"duration": {"hours": 1}}, "readings": ["2026-12-13T10:00"], "end_readings": ["2026-12-13T11:00"]}
+{"id": "b-74", "lang": "de", "text": "morgen um diese Zeit", "now": "2026-08-12T06:30", "expected": {"day": "tomorrow", "same_time": true}, "readings": ["2026-08-13T06:30"]}
+{"id": "b-75", "lang": "de", "text": "nächste Woche", "now": "2026-09-25T17:45", "expected": {"day": "next week"}, "readings": ["2026-10-02T09:00", "2026-09-28T09:00"]}
+{"id": "b-76", "lang": "de", "text": "am Dienstag in einer Woche", "now": "2026-12-13T10:00", "expected": {"anchor": {"day": "tuesday"}, "in": {"weeks": 1}}, "readings": ["2026-12-22T09:00"]}
+{"id": "b-77", "lang": "de", "text": "ruf mich bitte am Montag um zehn vor acht an", "now": "2027-03-04T15:20", "expected": {"day": "monday", "clock": "7:50"}, "readings": ["2027-03-08T07:50"]}
+{"id": "b-78", "lang": "de", "text": "fünf vor zwölf", "now": "2026-06-17T08:05", "expected": {"clock": "11:55"}, "readings": ["2026-06-17T11:55"]}
+{"id": "b-79", "lang": "de", "text": "um Mitternacht", "now": "2026-12-29T22:40", "expected": {"part_of_day": "midnight"}, "readings": ["2026-12-30T00:00"]}
+{"id": "b-80", "lang": "de", "text": "mittags", "now": "2026-08-12T06:30", "expected": {"part_of_day": "noon"}, "readings": ["2026-08-12T12:00"]}
+{"id": "b-81", "lang": "de", "text": "am 24. Dezember um 18 Uhr", "now": "2026-12-13T10:00", "expected": {"day": "24/12", "clock": "18"}, "readings": ["2026-12-24T18:00"]}
+{"id": "b-82", "lang": "de", "text": "silvester um zehn abends", "now": "2026-12-29T22:40", "expected": {"day": "31/12", "clock": "10", "part_of_day": "evening"}, "readings": ["2026-12-31T22:00"]}
+{"id": "b-83", "lang": "de", "text": "in einer Viertelstunde", "now": "2026-12-31T23:50", "expected": {"in": {"minutes": 15}}, "readings": ["2027-01-01T00:05"]}
+{"id": "b-84", "lang": "de", "text": "halb eins", "now": "2026-09-25T17:45", "expected": {"clock": "12:30"}, "readings": ["2026-09-26T12:30"]}
+{"id": "b-85", "lang": "de", "text": "ich muss noch Brot kaufen", "now": "2026-12-13T10:00", "expected": {}, "readings": []}
+{"id": "b-86", "lang": "de", "text": "irgendwann demnächst", "now": "2026-12-13T10:00", "expected": {}, "readings": []}
+{"id": "b-87", "lang": "de", "text": "morgen früh um sieben für 45 Minuten", "now": "2027-02-27T19:30", "expected": {"day": "tomorrow", "clock": "7", "part_of_day": "morning", "duration": {"minutes": 45}}, "readings": ["2027-02-28T07:00"], "end_readings": ["2027-02-28T07:45"]}
+{"id": "b-88", "lang": "de", "text": "in vierzehn Tagen", "now": "2026-12-29T22:40", "expected": {"in": {"weeks": 2}}, "readings": ["2027-01-12T22:40"]}
+{"id": "b-89", "lang": "de", "text": "heute um halb vier nachmittags", "now": "2026-06-17T08:05", "expected": {"day": "today", "clock": "3:30", "part_of_day": "afternoon"}, "readings": ["2026-06-17T15:30"]}
+{"id": "b-90", "lang": "de", "text": "Dienstag früh um sechs Uhr", "now": "2026-11-30T12:00", "expected": {"day": "tuesday", "clock": "6", "part_of_day": "morning"}, "readings": ["2026-12-01T06:00"]}
+{"id": "b-91", "lang": "de", "text": "in zehn minuten ruf mich an", "now": "2027-01-02T00:10", "expected": {"in": {"minutes": 10}}, "readings": ["2027-01-02T00:20"]}
+{"id": "b-92", "lang": "de", "text": "um elf Uhr abends", "now": "2026-06-17T08:05", "expected": {"clock": "11", "part_of_day": "evening"}, "readings": ["2026-06-17T23:00"]}
+{"id": "b-93", "lang": "fr", "text": "lundi en huit", "now": "2026-12-13T10:00", "expected": {"anchor": {"day": "monday"}, "in": {"weeks": 1}}, "readings": ["2026-12-21T09:00"]}
+{"id": "b-94", "lang": "fr", "text": "dans quinze jours", "now": "2027-03-04T15:20", "expected": {"in": {"weeks": 2}}, "readings": ["2027-03-18T15:20", "2027-03-19T15:20"]}
+{"id": "b-95", "lang": "fr", "text": "demain à huit heures et demie", "now": "2026-12-29T22:40", "expected": {"day": "tomorrow", "clock": "8:30"}, "readings": ["2026-12-30T08:30"]}
+{"id": "b-96", "lang": "fr", "text": "ce soir à neuf heures moins le quart", "now": "2026-06-17T08:05", "expected": {"part_of_day": "evening", "clock": "8:45"}, "readings": ["2026-06-17T20:45"]}
+{"id": "b-97", "lang": "fr", "text": "à midi et quart", "now": "2026-09-25T17:45", "expected": {"clock": "12:15"}, "readings": ["2026-09-26T12:15"]}
+{"id": "b-98", "lang": "fr", "text": "à minuit", "now": "2026-11-30T12:00", "expected": {"part_of_day": "midnight"}, "readings": ["2026-12-01T00:00"]}
+{"id": "b-99", "lang": "fr", "text": "après-demain à dix-sept heures", "now": "2026-12-31T23:50", "expected": {"day": "the day after tomorrow", "clock": "17"}, "readings": ["2027-01-02T17:00"]}
+{"id": "b-100", "lang": "fr", "text": "dans un quart d'heure", "now": "2027-02-27T19:30", "expected": {"in": {"minutes": 15}}, "readings": ["2027-02-27T19:45"]}
+{"id": "b-101", "lang": "fr", "text": "dans deux heures et demie", "now": "2027-03-04T15:20", "expected": {"in": {"hours": 2, "minutes": 30}}, "readings": ["2027-03-04T17:50"]}
+{"id": "b-102", "lang": "fr", "text": "dans deux ou trois jours", "now": "2026-08-12T06:30", "expected": {"in": {"days": 2}}, "readings": ["2026-08-14T06:30"]}
+{"id": "b-103", "lang": "fr", "text": "de trois à cinq heures de l'après-midi", "now": "2026-06-17T08:05", "expected": {"clock": "3", "part_of_day": "afternoon", "until": {"clock": "5", "part_of_day": "afternoon"}}, "readings": ["2026-06-17T15:00"], "end_readings": ["2026-06-17T17:00"]}
+{"id": "b-104", "lang": "fr", "text": "jusqu'à vendredi", "now": "2026-12-13T10:00", "expected": {"until": {"day": "friday"}}, "readings": ["2026-12-13T10:00"], "end_readings": ["2026-12-18T09:00"]}
+{"id": "b-105", "lang": "fr", "text": "pendant une heure", "now": "2026-12-13T10:00", "expected": {"duration": {"hours": 1}}, "readings": ["2026-12-13T10:00"], "end_readings": ["2026-12-13T11:00"]}
+{"id": "b-106", "lang": "fr", "text": "demain à la même heure", "now": "2026-09-25T17:45", "expected": {"day": "tomorrow", "same_time": true}, "readings": ["2026-09-26T17:45"]}
+{"id": "b-107", "lang": "fr", "text": "la semaine prochaine", "now": "2027-02-27T19:30", "expected": {"day": "next week"}, "readings": ["2027-03-06T09:00", "2027-03-01T09:00"]}
+{"id": "b-108", "lang": "fr", "text": "n'oublie pas d'appeler papa le 14 juillet", "now": "2026-06-17T08:05", "expected": {"day": "14/07"}, "readings": ["2026-07-14T09:00"]}
+{"id": "b-109", "lang": "fr", "text": "à sept heures moins dix du matin", "now": "2026-09-25T17:45", "expected": {"clock": "6:50", "part_of_day": "morning"}, "readings": ["2026-09-26T06:50"]}
+{"id": "b-110", "lang": "fr", "text": "mardi prochain à 18h30", "now": "2026-12-13T10:00", "expected": {"day": "tuesday", "clock": "18:30"}, "readings": ["2026-12-15T18:30"]}
+{"id": "b-111", "lang": "fr", "text": "dans huit jours", "now": "2026-12-29T22:40", "expected": {"in": {"days": 8}}, "readings": ["2027-01-06T22:40", "2027-01-05T22:40"]}
+{"id": "b-112", "lang": "fr", "text": "samedi matin vers dix heures", "now": "2026-12-29T22:40", "expected": {"day": "saturday", "clock": "10", "part_of_day": "morning"}, "readings": ["2027-01-02T10:00"]}
+{"id": "b-113", "lang": "fr", "text": "il faut acheter du pain", "now": "2026-12-13T10:00", "expected": {}, "readings": []}
+{"id": "b-114", "lang": "fr", "text": "un de ces jours", "now": "2026-12-13T10:00", "expected": {}, "readings": []}
+{"id": "b-115", "lang": "fr", "text": "à trois heures moins vingt", "now": "2026-06-17T08:05", "expected": {"clock": "2:40"}, "readings": ["2026-06-17T14:40"]}
+{"id": "b-116", "lang": "fr", "text": "dans une demi-heure", "now": "2027-01-02T00:10", "expected": {"in": {"minutes": 30}}, "readings": ["2027-01-02T00:40"]}
+{"id": "b-117", "lang": "fr", "text": "le réveillon de noël à huit heures du soir", "now": "2026-12-13T10:00", "expected": {"day": "24/12", "clock": "8", "part_of_day": "evening"}, "readings": ["2026-12-24T20:00"]}
+{"id": "b-118", "lang": "fr", "text": "dans trois quarts d'heure", "now": "2027-02-27T19:30", "expected": {"in": {"minutes": 45}}, "readings": ["2027-02-27T20:15"]}
+{"id": "b-119", "lang": "fr", "text": "rappelle-moi jeudi en quinze", "now": "2026-11-30T12:00", "expected": {"anchor": {"day": "thursday"}, "in": {"weeks": 2}}, "readings": ["2026-12-17T09:00"]}
+{"id": "b-120", "lang": "fr", "text": "ce matin à six heures", "now": "2026-08-12T05:00", "expected": {"day": "today", "clock": "6", "part_of_day": "morning"}, "readings": ["2026-08-12T06:00"]}
+{"id": "b-121", "lang": "fr", "text": "à quatorze heures quinze", "now": "2026-06-17T08:05", "expected": {"clock": "14:15"}, "readings": ["2026-06-17T14:15"]}
+{"id": "b-122", "lang": "fr", "text": "dans une heure et quart", "now": "2027-03-04T15:20", "expected": {"in": {"hours": 1, "minutes": 15}}, "readings": ["2027-03-04T16:35"]}
+{"id": "b-123", "lang": "es", "text": "diez para las seis", "now": "2026-09-25T17:45", "expected": {"clock": "5:50"}, "readings": ["2026-09-25T17:50", "2026-09-26T05:50"]}
+{"id": "b-124", "lang": "es", "text": "a las ocho menos cuarto de la noche", "now": "2026-06-17T08:05", "expected": {"clock": "7:45", "part_of_day": "night"}, "readings": ["2026-06-17T19:45"]}
+{"id": "b-125", "lang": "es", "text": "mañana a las ocho y media", "now": "2026-12-29T22:40", "expected": {"day": "tomorrow", "clock": "8:30"}, "readings": ["2026-12-30T08:30"]}
+{"id": "b-126", "lang": "es", "text": "pasado mañana por la tarde a las cuatro", "now": "2026-12-13T10:00", "expected": {"day": "the day after tomorrow", "clock": "4", "part_of_day": "afternoon"}, "readings": ["2026-12-15T16:00"]}
+{"id": "b-127", "lang": "es", "text": "dentro de una hora y media", "now": "2027-02-27T19:30", "expected": {"in": {"hours": 1, "minutes": 30}}, "readings": ["2027-02-27T21:00"]}
+{"id": "b-128", "lang": "es", "text": "dentro de dos o tres días", "now": "2027-03-04T15:20", "expected": {"in": {"days": 2}}, "readings": ["2027-03-06T15:20"]}
+{"id": "b-129", "lang": "es", "text": "en ocho días", "now": "2026-11-30T12:00", "expected": {"in": {"weeks": 1}}, "readings": ["2026-12-07T12:00", "2026-12-08T12:00"]}
+{"id": "b-130", "lang": "es", "text": "dentro de quince días", "now": "2026-12-31T23:50", "expected": {"in": {"weeks": 2}}, "readings": ["2027-01-14T23:50", "2027-01-15T23:50"]}
+{"id": "b-131", "lang": "es", "text": "esta noche a las once", "now": "2026-06-17T08:05", "expected": {"part_of_day": "evening", "clock": "11"}, "readings": ["2026-06-17T23:00"]}
+{"id": "b-132", "lang": "es", "text": "mediodía", "now": "2026-09-25T17:45", "expected": {"part_of_day": "noon"}, "readings": ["2026-09-26T12:00"]}
+{"id": "b-133", "lang": "es", "text": "medianoche", "now": "2026-12-13T10:00", "expected": {"part_of_day": "midnight"}, "readings": ["2026-12-14T00:00"]}
+{"id": "b-134", "lang": "es", "text": "de tres a cinco de la tarde", "now": "2026-06-17T08:05", "expected": {"clock": "3", "part_of_day": "afternoon", "until": {"clock": "5", "part_of_day": "afternoon"}}, "readings": ["2026-06-17T15:00"], "end_readings": ["2026-06-17T17:00"]}
+{"id": "b-135", "lang": "es", "text": "hasta el viernes", "now": "2026-12-29T22:40", "expected": {"until": {"day": "friday"}}, "readings": ["2026-12-29T22:40"], "end_readings": ["2027-01-01T09:00"]}
+{"id": "b-136", "lang": "es", "text": "durante media hora", "now": "2026-12-13T10:00", "expected": {"duration": {"minutes": 30}}, "readings": ["2026-12-13T10:00"], "end_readings": ["2026-12-13T10:30"]}
+{"id": "b-137", "lang": "es", "text": "mañana a esta hora", "now": "2026-08-12T06:30", "expected": {"day": "tomorrow", "same_time": true}, "readings": ["2026-08-13T06:30"]}
+{"id": "b-138", "lang": "es", "text": "la semana que viene", "now": "2027-02-27T19:30", "expected": {"day": "next week"}, "readings": ["2027-03-06T09:00", "2027-03-01T09:00"]}
+{"id": "b-139", "lang": "es", "text": "recuérdame llamar a la abuela el 6 de enero", "now": "2026-12-29T22:40", "expected": {"day": "06/01"}, "readings": ["2027-01-06T09:00"]}
+{"id": "b-140", "lang": "es", "text": "el lunes en ocho", "now": "2026-12-13T10:00", "expected": {"anchor": {"day": "monday"}, "in": {"weeks": 1}}, "readings": ["2026-12-21T09:00"]}
+{"id": "b-141", "lang": "es", "text": "a las siete y cuarto de la mañana", "now": "2026-09-25T17:45", "expected": {"clock": "7:15", "part_of_day": "morning"}, "readings": ["2026-09-26T07:15"]}
+{"id": "b-142", "lang": "es", "text": "el sábado por la noche a las diez", "now": "2026-06-17T08:05", "expected": {"day": "saturday", "clock": "10", "part_of_day": "night"}, "readings": ["2026-06-20T22:00"]}
+{"id": "b-143", "lang": "es", "text": "dentro de un cuarto de hora", "now": "2026-12-31T23:50", "expected": {"in": {"minutes": 15}}, "readings": ["2027-01-01T00:05"]}
+{"id": "b-144", "lang": "es", "text": "dentro de tres cuartos de hora", "now": "2027-03-04T15:20", "expected": {"in": {"minutes": 45}}, "readings": ["2027-03-04T16:05"]}
+{"id": "b-145", "lang": "es", "text": "tengo que comprar pan", "now": "2026-12-13T10:00", "expected": {}, "readings": []}
+{"id": "b-146", "lang": "es", "text": "algún día", "now": "2026-12-13T10:00", "expected": {}, "readings": []}
+{"id": "b-147", "lang": "es", "text": "a las 18:45", "now": "2026-06-17T08:05", "expected": {"clock": "18:45"}, "readings": ["2026-06-17T18:45"]}
+{"id": "b-148", "lang": "es", "text": "el domingo a las doce y media", "now": "2026-11-30T12:00", "expected": {"day": "sunday", "clock": "12:30"}, "readings": ["2026-12-06T12:30"]}
+{"id": "b-149", "lang": "es", "text": "nochebuena a las nueve", "now": "2026-12-13T10:00", "expected": {"day": "24/12", "clock": "9"}, "readings": ["2026-12-24T09:00", "2026-12-24T21:00"], "note": "nochebuena implies evening"}
+{"id": "b-150", "lang": "es", "text": "mañana temprano a las seis", "now": "2026-09-25T17:45", "expected": {"day": "tomorrow", "clock": "6", "part_of_day": "morning"}, "readings": ["2026-09-26T06:00"]}
+{"id": "b-151", "lang": "es", "text": "en un par de horas", "now": "2027-02-27T19:30", "expected": {"in": {"hours": 2}}, "readings": ["2027-02-27T21:30"]}
+{"id": "b-152", "lang": "es", "text": "veinte para las ocho", "now": "2026-06-17T08:05", "expected": {"clock": "7:40"}, "readings": ["2026-06-18T07:40"]}
+{"id": "b-153", "lang": "es", "text": "hoy a las cinco de la tarde", "now": "2026-06-17T08:05", "expected": {"day": "today", "clock": "5", "part_of_day": "afternoon"}, "readings": ["2026-06-17T17:00"]}
+{"id": "b-154", "lang": "es", "text": "el martes que viene a las diez de la mañana", "now": "2027-03-04T15:20", "expected": {"day": "tuesday", "clock": "10", "part_of_day": "morning"}, "readings": ["2027-03-09T10:00"]}
+{"id": "b-155", "lang": "zh", "text": "明天早上八点", "now": "2026-12-29T22:40", "expected": {"day": "tomorrow", "clock": "8", "part_of_day": "morning"}, "readings": ["2026-12-30T08:00"]}
+{"id": "b-156", "lang": "zh", "text": "差五分八点", "now": "2026-09-25T17:45", "expected": {"clock": "7:55"}, "readings": ["2026-09-26T07:55"]}
+{"id": "b-157", "lang": "zh", "text": "两点一刻", "now": "2026-06-17T08:05", "expected": {"clock": "2:15"}, "readings": ["2026-06-17T14:15"]}
+{"id": "b-158", "lang": "zh", "text": "下午三点半", "now": "2026-12-13T10:00", "expected": {"clock": "3:30", "part_of_day": "afternoon"}, "readings": ["2026-12-13T15:30"]}
+{"id": "b-159", "lang": "zh", "text": "后天晚上七点", "now": "2027-02-27T19:30", "expected": {"day": "the day after tomorrow", "clock": "7", "part_of_day": "evening"}, "readings": ["2027-03-01T19:00"]}
+{"id": "b-160", "lang": "zh", "text": "三个小时以后", "now": "2027-03-04T15:20", "expected": {"in": {"hours": 3}}, "readings": ["2027-03-04T18:20"]}
+{"id": "b-161", "lang": "zh", "text": "半小时后", "now": "2026-12-31T23:50", "expected": {"in": {"minutes": 30}}, "readings": ["2027-01-01T00:20"]}
+{"id": "b-162", "lang": "zh", "text": "一个半小时后", "now": "2026-11-30T12:00", "expected": {"in": {"hours": 1, "minutes": 30}}, "readings": ["2026-11-30T13:30"]}
+{"id": "b-163", "lang": "zh", "text": "下周", "now": "2026-09-25T17:45", "expected": {"day": "next week"}, "readings": ["2026-10-02T09:00", "2026-09-28T09:00"]}
+{"id": "b-164", "lang": "zh", "text": "下周三下午两点开会", "now": "2026-12-29T22:40", "expected": {"day": "wednesday", "clock": "2", "part_of_day": "afternoon"}, "readings": ["2026-12-30T14:00"]}
+{"id": "b-165", "lang": "zh", "text": "从三点到五点", "now": "2026-06-17T08:05", "expected": {"clock": "3", "until": {"clock": "5"}}, "readings": ["2026-06-17T15:00"], "end_readings": ["2026-06-17T17:00"]}
+{"id": "b-166", "lang": "zh", "text": "持续两个小时", "now": "2026-12-13T10:00", "expected": {"duration": {"hours": 2}}, "readings": ["2026-12-13T10:00"], "end_readings": ["2026-12-13T12:00"]}
+{"id": "b-167", "lang": "zh", "text": "到星期五", "now": "2026-12-13T10:00", "expected": {"until": {"day": "friday"}}, "readings": ["2026-12-13T10:00"], "end_readings": ["2026-12-18T09:00"]}
+{"id": "b-168", "lang": "zh", "text": "明天这个时候", "now": "2026-08-12T06:30", "expected": {"day": "tomorrow", "same_time": true}, "readings": ["2026-08-13T06:30"]}
+{"id": "b-169", "lang": "zh", "text": "中午十二点", "now": "2026-09-25T17:45", "expected": {"part_of_day": "noon"}, "readings": ["2026-09-26T12:00"]}
+{"id": "b-170", "lang": "zh", "text": "十二月二十五号", "now": "2026-12-13T10:00", "expected": {"day": "25/12"}, "readings": ["2026-12-25T09:00"]}
+{"id": "b-171", "lang": "zh", "text": "两三天后", "now": "2027-03-04T15:20", "expected": {"in": {"days": 2}}, "readings": ["2027-03-06T15:20"]}
+{"id": "b-172", "lang": "zh", "text": "我要去买面包", "now": "2026-12-13T10:00", "expected": {}, "readings": []}
+{"id": "b-173", "lang": "zh", "text": "今天晚上九点三刻", "now": "2026-06-17T08:05", "expected": {"day": "today", "clock": "9:45", "part_of_day": "evening"}, "readings": ["2026-06-17T21:45"]}
+{"id": "b-174", "lang": "zh", "text": "提醒我晚上十点一刻开会开一个小时", "now": "2026-12-29T22:40", "expected": {"clock": "10:15", "part_of_day": "evening", "duration": {"hours": 1}}, "readings": ["2026-12-30T22:15"], "end_readings": ["2026-12-30T23:15"]}

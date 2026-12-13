@@ -1,0 +1,78 @@
+package intime
+
+import java.time.LocalDateTime
+
+/**
+ * Finds and parses the time in a transcribed voice note.
+ *
+ * ```kotlin
+ * val parts = InTime.parse("domani alle sei di sera", "it")
+ * parts.toJson()                       // {"day": "tomorrow", "clock": "6", "part_of_day": "evening"}
+ * InTime.resolve(parts, LocalDateTime.now()).start
+ * ```
+ */
+object InTime {
+    private val EUROPEAN = listOf(Lang.IT, Lang.EN, Lang.DE, Lang.FR, Lang.ES)
+
+    /**
+     * Parses [text] (a whole note or just the words for the time) and returns the parts of the time
+     * that were said. [lang] is a hint ("it", "en", "de", "fr", "es", "zh"), not a constraint. [now]
+     * is only used for the few expressions that are dates by nature ("the 20th", "Easter", "end of the
+     * month"); pass the same moment you later pass to [resolve].
+     */
+    @JvmStatic
+    @JvmOverloads
+    fun parse(text: String, lang: String? = null, now: LocalDateTime = LocalDateTime.now()): Parts =
+        analyse(text, lang, now).parts
+
+    /** Like [parse], returning the JSON text. */
+    @JvmStatic
+    @JvmOverloads
+    fun parseJson(text: String, lang: String? = null, now: LocalDateTime = LocalDateTime.now()): String =
+        parse(text, lang, now).toJson()
+
+    /** Turns parts into a start (and, with duration or until, an end) at [now]. */
+    @JvmStatic
+    fun resolve(parts: Parts, now: LocalDateTime): Resolved = Resolver.resolve(parts, now)
+
+    /** Parses the JSON form of the parts and resolves it. */
+    @JvmStatic
+    fun resolveJson(json: String, now: LocalDateTime): Resolved = Resolver.resolve(Parts.fromJson(json), now)
+
+    /** The best reading over the candidate languages, with diagnostics. */
+    @JvmStatic
+    @JvmOverloads
+    fun analyse(text: String, lang: String? = null, now: LocalDateTime = LocalDateTime.now()): Reading {
+        val toks = Text.tokenize(text)
+        val hint = Lang.of(lang)
+        val langs = LinkedHashSet<Lang>()
+        if (hint != null) langs.add(hint)
+        if (Text.hasCjk(text)) langs.add(Lang.ZH) else langs.addAll(EUROPEAN)
+        var best: Reading? = null
+        for (l in langs) {
+            val r = readIn(toks, l, now)
+            val bonus = if (l == hint) 1.0 else 0.0
+            val familiarity = r.units.count { it.senses.isNotEmpty() && it.kind == K.WORD } * 0.05
+            val sc = r.score + bonus + familiarity
+            val cand = Reading(l, r.parts, sc, r.comps, r.units)
+            if (best == null || sc > best.score + 1e-9) best = cand
+        }
+        return best ?: Reading(Lang.EN, Parts(), 0.0, emptyList(), emptyList())
+    }
+
+    private fun readIn(toks: List<Tok>, l: Lang, now: LocalDateTime): Reading {
+        val units = Tagger.tag(toks, l)
+        val g = Grammar(l, units, now, bare = false)
+        val comps = g.scan()
+        var (parts, score) = Assembler.assemble(g, comps, bare = false)
+        if (parts.isEmpty && wordCount(toks) <= 8) {
+            val gb = Grammar(l, units, now, bare = true)
+            val cb = gb.scan()
+            val (pb, sb) = Assembler.assemble(gb, cb, bare = true)
+            if (!pb.isEmpty) return Reading(l, pb, sb * 0.8, cb, units)
+        }
+        return Reading(l, parts, score, comps, units)
+    }
+
+    private fun wordCount(toks: List<Tok>) = toks.count { it.kind != K.PUNCT }
+}
