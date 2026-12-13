@@ -1,4 +1,5 @@
 # A past time said as today is fine here: the app treats a time already over as not a reminder's.
+# A duration alone counts as no time (the app decides that; InTime reports what was said).
 it	Ricordami che il 25 dicembre è Natale.	{"day":"25/12"}	il 25 dicembre
 it	Ricordami che il 25 dicembre facciamo un pranzo.	{"day":"25/12"}	il 25 dicembre
 it	Ho comprato un panettone a 15 euro, ricordami domani di mangiarlo.	{"day":"tomorrow"}	domani

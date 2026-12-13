@@ -27,8 +27,10 @@ The rules added (all general, in every language that has the words):
   digit ordinal is a day with words after it ("on the 25th we have lunch").
 - A time in the same clause as "ieri", "yesterday", "the other evening", "lunedì scorso" is
   dropped. (A time said as today that is already over is still returned: the caller decides.)
-- A lone duration is not a time in a note ("dura un'ora e mezza", "Il Sole 24 Ore"); this also
-  changes f1-96 ("for the next ten minutes keep the tea steeping") from "now, for ten minutes" to `{}`.
+- A lone duration is still read ("for the next ten minutes" gives ten minutes), but it is the
+  answer only when nothing in the note says when ("eine Viertelstunde lang einwirken lassen, in
+  zehn Minuten spülen" is in ten minutes). The traps count a duration alone as no time: whether
+  it can be a reminder's time is the caller's call.
 - Across a comma or full stop only points join ("domani, alle 9"); a duration or "until" from the
   next clause does not, and a piece that adds nothing ("il 25 dicembre è Natale") doesn't stretch
   the words said. Italian "è" is no longer read as "e" (and).

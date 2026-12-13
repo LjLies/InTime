@@ -146,12 +146,12 @@ object Assembler {
                     (k > 0 && g.has(k - 1, T.WEEKDAY) || k + 1 < g.n && g.has(k + 1, T.WEEKDAY))
             }
             clusters.removeAll { cl ->
-                past.any { k -> sameClause(k, cl.s) || sameClause(k, cl.e - 1) } ||
-                    // how long something lasts, alone, is not when: "dura un'ora", "Il Sole 24 Ore",
-                    // "for the next ten minutes keep the tea steeping" (a phrase alone still reads as one)
-                    cl.parts.copy(duration = null).isEmpty
+                past.any { k -> sameClause(k, cl.s) || sameClause(k, cl.e - 1) }
             }
             if (clusters.isEmpty()) return Assembled(Parts(), 0.0, -1, -1)
+            // a duration alone is the answer only when nothing says when: "eine Viertelstunde lang
+            // einwirken lassen, in zehn Minuten spülen" is in ten minutes
+            if (clusters.any { !it.parts.copy(duration = null).isEmpty }) clusters.removeAll { it.parts.copy(duration = null).isEmpty }
         }
         val remind = (0 until g.n).filter { g.has(it, T.REMIND) }
         fun score(cl: Cluster): Double {
