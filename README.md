@@ -143,7 +143,19 @@ date and time (`readings`, `end_readings`). A case passes when the moment our JS
 one of the fair readings (or, for the probe lists without readings, the moment the expected JSON
 resolves to); `{}` is expected for notes with nothing usable.
 
-See `tests/RESULTS.md` for the scores and the per-case reports.
+- `tests/final/`: three batteries (651 cases) written by three subagents, each briefed differently,
+  after the library worked. They never saw the code.
+- `tests/dev/`: four sets (747 cases) written the same way earlier and used while developing.
+- `tests/probes/`: 554 phrases written by hand (`*.tsv`, converted with `tsv2jsonl.py`).
+- `tests/results/`: our output for every case (`*.report.jsonl`), including the first run of each
+  final battery before anything was changed for it (`*.first-run.report.jsonl`).
+
+Headline: on the final batteries' first run, held out, **95.1%** of cases resolve to a fair
+reading (96.3% counting the cases where our JSON equals the expected JSON but the battery's
+readings assume a different start for "until"-only notes). After fixing what they showed: 98.8%
+on the final batteries, 99.5% on the development sets, 99.6% on the probes.
+`python3 tests/report.py` regenerates `tests/RESULTS.md`, which has every table and the cases that
+still fail.
 
 ## How it works
 

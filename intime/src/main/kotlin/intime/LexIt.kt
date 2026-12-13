@@ -59,7 +59,7 @@ object LexIt {
         add(T.OCLOCKPRE, "ore", "alle ore", "per le ore", "verso le ore", "entro le ore", "dalle ore", "le ore")
         add(T.SHARP, "in punto", "precise", "esatte", "spaccate", "precisi", "puntuale", "puntuali", "spaccato")
         add(T.AT, "alle", "alla", "all", "a", "ad", "per le", "per l", "entro le", "entro l", "per la", "entro la",
-            "sono le", "e le", "ai", "dopo le", "verso le")
+            "e le", "ai", "dopo le", "verso le")
         add(T.ARTCLOCK, "le", "l")
         add(T.AROUND, "verso", "verso le", "verso l", "intorno alle", "intorno all", "attorno alle", "attorno all",
             "sulle", "sull", "circa", "circa alle", "tipo alle", "tipo", "piu o meno", "piu o meno alle",
@@ -235,6 +235,7 @@ object LexIt {
         unit(Un.HOUR, "dore", "dora")
         add(T.LATER, "una di queste sere", "una di queste mattine", "una di queste notti", "uno di questi pomeriggi", "una sera di queste", "un giorno di questi", "prima o dopo")
         add(T.ADJ, "buona", "buon", "scarsa", "abbondante", "piccola", "piccolo", "breve", "intera", "intero", "altra", "altro")
+        add(T.NOWIS, "sono le", "e l una", "adesso sono le", "ora sono le", "che sono le", "gia le", "sono gia le")
         add(T.ABOUTNUM, "circa", "verso", "intorno")
     }
 }

@@ -36,6 +36,10 @@ object Merge {
         if (r.inSpan != null && r.anchor == null && r.inSpan.hasTime && (r.clock != null || r.partOfDay != null || r.sameTime)) return null
         if (r.inSpan != null && r.anchor == null && r.inSpan.isZero && (r.day != null || r.clock != null || r.partOfDay != null)) return null
         if (r.anchor != null && r.day != null) return null
+        if (r.clock != null && r.partOfDay in setOf("noon", "midnight") && (a.clock == null) != (b.clock == null)) {
+            val h = Clock.hourOf(r.clock)
+            if (h !in setOf(11, 12, 0, 1)) return null
+        }
         if (r.sameTime && r.clock != null) return null
         if (r.duration != null && r.until != null) return null
         // a day with a part of day that came from another day word: "stasera" + "domani"
@@ -132,6 +136,8 @@ object Assembler {
                 for (k in c.s until c.e) w += g.u[k].t1 - g.u[k].t0
                 s += w * (if (c.strength >= 2) 1.0 else if (c.strength == 1) 0.6 else 0.3) + 0.5 * c.strength
             }
+            // a complete time (a day and a time of day) is more likely the reminder's
+            if ((cl.parts.day != null || cl.parts.anchor != null) && (cl.parts.clock != null || cl.parts.partOfDay != null)) s += 0.75
             if (remind.any { it in (cl.s - 4) until cl.s }) s += 5.0
             else if (remind.any { it in cl.s until cl.e }) s += 1.5
             return s
@@ -166,6 +172,11 @@ object Assembler {
             Clock.shift(parts, rel.rel)?.let { parts = it.copy(day = parts.day) }
         } else if (rel != null && rel.rel != null && parts.day != null && parts.clock == null && rel.rel.hasDate) {
             parts = parts.copy(anchor = Parts(day = parts.day), day = null, inSpan = rel.rel)
+        }
+        if ((parts.clock == "0" || parts.clock == null && parts.partOfDay == "midnight") && parts.day != null && parts.day in g.eveDays) {
+            val d = parts.day!!
+            val next = java.time.LocalDate.of(2023, d.substring(3).toInt(), d.substring(0, 2).toInt()).plusDays(1)
+            parts = parts.copy(day = "%02d/%02d".format(next.dayOfMonth, next.monthValue))
         }
         // "New Year's Eve at 8" is in the evening
         val pc = parts.clock

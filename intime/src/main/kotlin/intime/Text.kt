@@ -42,10 +42,16 @@ object Text {
         t = Normalizer.normalize(t, Normalizer.Form.NFD)
         t = combining.replace(t, "")
         t = Normalizer.normalize(t, Normalizer.Form.NFC)
+        t = simplify(t)
         t = t.replace('’', '\'').replace('‘', '\'').replace('`', '\'').replace('´', '\'')
             .replace('–', '-').replace('—', '-').replace('‐', '-')
         return t
     }
+
+    private val TRAD = mapOf('這' to '这', '個' to '个', '時' to '时', '點' to '点', '兩' to '两', '後' to '后', '號' to '号', '鐘' to '钟', '週' to '周', '禮' to '礼', '開' to '开', '從' to '从', '為' to '为', '會' to '会', '兒' to '儿', '間' to '间', '剛' to '刚', '經' to '经', '過' to '过', '還' to '还', '現' to '现', '馬' to '马', '節' to '节', '誕' to '诞', '慶' to '庆', '勞' to '劳', '動' to '动', '婦' to '妇', '萬' to '万', '聖' to '圣', '親' to '亲', '記' to '记', '別' to '别', '鬧' to '闹', '訴' to '诉', '們' to '们', '樣' to '样', '東' to '东', '長' to '长', '門' to '门', '數' to '数', '歲' to '岁', '裡' to '里', '裏' to '里', '對' to '对', '錯' to '错', '說' to '说', '頭' to '头', '幾' to '几', '單' to '单', '雙' to '双', '黃' to '黄', '覺' to '觉', '飯' to '饭', '課' to '课', '與' to '与', '國' to '国', '習' to '习', '學' to '学', '車' to '车', '電' to '电', '話' to '话', '買' to '买', '賣' to '卖', '錢' to '钱', '醫' to '医', '藥' to '药', '診' to '诊', '報' to '报', '傳' to '传', '達' to '达', '飛' to '飞', '機' to '机', '場' to '场', '銀' to '银', '團' to '团', '體' to '体', '廳' to '厅', '館' to '馆', '園' to '园', '語' to '语', '讀' to '读', '寫' to '写', '帶' to '带', '參' to '参', '處' to '处', '發' to '发', '麵' to '面', '燒' to '烧', '氣' to '气', '遠' to '远', '歷' to '历', '農' to '农', '曆' to '历', '陽' to '阳', '陰' to '阴', '邊' to '边', '無' to '无', '準' to '准', '備' to '备', '鬥' to '斗', '結' to '结', '續' to '续', '鍾' to '钟', '區' to '区')
+
+    /** Traditional Chinese characters used in times, as simplified ones. */
+    fun simplify(s: String): String = if (!hasCjk(s)) s else String(CharArray(s.length) { TRAD[s[it]] ?: s[it] })
 
     private fun isCjk(c: Char) = c.code in 0x3400..0x9FFF || c.code in 0xF900..0xFAFF
 

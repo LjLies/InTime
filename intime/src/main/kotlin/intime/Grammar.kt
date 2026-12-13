@@ -156,7 +156,12 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
         if (j !in 0 until n) return null
         val x = u[j]
         val tok = x.tok
-        if (tok != null && tok.kind == K.TIME) add(mk(tok.a, tok.b, j + 1, 2))
+        if (tok != null && tok.kind == K.TIME) {
+            add(mk(tok.a, tok.b, j + 1, 2))
+            if (tok.b == 0 && connectorPhrase(j + 1)) {
+                add(mk(tok.a, if (has(j + 1, T.HALF)) 30 else if (has(j + 1, T.THREEQ)) 45 else 15, j + 2, 2))
+            }
+        }
         if (tok != null && tok.kind == K.PAIR && tok.c == 2) add(mk(tok.a, tok.b, j + 1, 1))
         // 630, 1830, "eighteen hundred"
         val big = card(j)
@@ -339,6 +344,8 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
     fun podPiece(i: Int): Pair<Parts, Comp>? {
         var j = i
         var late = false
+        // "at noon", "um Mitternacht", "verso sera"
+        if ((has(j, T.AT) || has(j, T.AROUND)) && (has(j + 1, T.POD) || has(j + 1, T.DAYPOD)) && !has(j, T.POD)) j++
         if (has(j, T.LATE) && (has(j + 1, T.POD) || has(j + 1, T.THE) && has(j + 2, T.POD))) { late = true; j++ }
         else if (has(j, T.EARLY) && (has(j + 1, T.POD) || has(j + 1, T.THE) && has(j + 2, T.POD))) j++
         if (j > i && has(j, T.THE)) j++
@@ -434,6 +441,10 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
 
     fun holiday(code: Int): String? {
         val today = now.toLocalDate()
+        if (code == Hol.REVEILLON) {
+            // French "réveillon": Christmas Eve, or New Year's Eve once Christmas is over
+            return if (today.monthValue == 12 && today.dayOfMonth in 25..31) "31/12" else "24/12"
+        }
         var d = holidayDate(code, today.year) ?: return null
         if (d.isBefore(today)) d = holidayDate(code, today.year + 1) ?: return null
         return ddmm(d)
@@ -588,7 +599,7 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
                 }
                 if (hs.v == 1224 && (txt.contains("notte") || txt.contains("nuit") || txt.contains("nacht"))) pod = "night"
                 if (Regex("\\b(sera|soir|abend|evening|noche)\\b").containsMatchIn(txt) || txt.contains("夜") && hs.v != 1224) pod = pod ?: "evening"
-                if (hs.v == 1231 || hs.v == 1224 || hs.v == Hol.CNY_EVE) eveDays.add(d)
+                if (hs.v == 1231 || hs.v == 1224 || hs.v == Hol.CNY_EVE || hs.v == Hol.REVEILLON) eveDays.add(d)
                 add(Parts(day = d, partOfDay = pod), yearAfter(k + 1))
             }
         }
@@ -626,7 +637,7 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
                         // a month alone: the 1st
                         ddmm(1, mm)?.let { add(Parts(day = it), k + 2, 1) }
                     }
-                } else if (lang == Lang.ZH && has(k + 1, T.DAYUNIT_ZH)) {
+                } else if (lang == Lang.ZH && has(k + 1, T.DAYUNIT_ZH) && (k + 2 >= n || u[k + 2].senses.isNotEmpty() || isPunct(k + 2))) {
                     dayOfMonth(dn)?.let { add(Parts(day = it), k + 2) }
                 } else {
                     // the day of the month alone
@@ -644,7 +655,7 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
                         Lang.EN -> ordinal
                         Lang.ZH -> false
                     }
-                    if (allowed && !follows && !prevAt) dayOfMonth(dn)?.let { add(Parts(day = it), k + 1, 1) }
+                    if (allowed && !follows && !prevAt && (boundaryAt(k + 1) || lang !in setOf(Lang.EN, Lang.FR) || !ordinal)) dayOfMonth(dn)?.let { add(Parts(day = it), k + 1, 1) }
                 }
             }
             // MONTH [the] dd
@@ -734,7 +745,7 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
             guard++
             val cands = listOfNotNull(dayPiece(j), clockPiece(j, ctxClock && !any), podPiece(j), sameTimePiece(j))
                 .filter { it.second.kind == CK.POINT }
-            val best = cands.maxWithOrNull(compareBy<Pair<Parts, Comp>>({ it.second.e }, { it.second.strength }))
+            val best = cands.filter { it.second.strength >= 1 || bare || ctxClock }.maxWithOrNull(compareBy<Pair<Parts, Comp>>({ it.second.e }, { it.second.strength }))
             if (best == null) {
                 // glue between pieces: commas, articles
                 if (any && (isPunct(j) && u[j].text == "," || has(j, T.THE) || has(j, T.OF) || has(j, T.ON) || has(j, T.AND) && lang != Lang.ZH) && j + 1 < n) {
@@ -832,9 +843,13 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
             }
             has(j, T.ART) -> { halves = 2; k = j + 1 }
             lang == Lang.EN && u[j].text in setOf("to", "too") && j > 0 && has(j - 1, T.IN_PRE) && sense(j + 1, T.UNIT) != null -> { halves = 4; k = j + 1 }
+            (has(j, T.THREEQ) || has(j, T.QUARTER) && !has(j, T.NUM)) && sense(j + 1, T.UNIT)?.v == Un.HOUR -> {
+                return QtyV(Span(minutes = if (has(j, T.THREEQ)) 45 else 15), j + 2)
+            }
             has(j, T.HALF) && (has(j + 1, T.ART) || has(j + 1, T.GE)) && sense(j + 2, T.UNIT) != null -> { halves = 1; k = j + 2 }
             has(j, T.HALF) && sense(j + 1, T.UNIT) != null && lang != Lang.EN -> { halves = 1; k = j + 1 }
             sense(j, T.UNIT) != null && has(j + 1, T.AND) && has(j + 2, T.HALF) -> { halves = 2; k = j; st = 1 }
+            sense(j, T.UNIT) != null && has(j + 1, T.HALF) && connectorPhrase(j + 1) && j > 0 && (has(j - 1, T.IN_PRE) || has(j - 1, T.FOR)) -> { halves = 2; k = j; st = 2 }
             else -> return null
         }
         if (has(k, T.OF) && sense(k + 1, T.UNIT) != null) k++
@@ -958,6 +973,14 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
         run {
             val q = qtyAt(i) ?: return@run
             if (has(q.end, T.LONG)) cands.add(Comp(CK.DURATION, Parts(duration = q.span), i, q.end + 1, 2))
+            // "block out two hours", "lerne zwei Stunden": a bare amount of time in a sentence is how long
+            if (!bare && lang != Lang.ZH && q.span.hasTime && !q.span.hasDate && !has(q.end, T.IN_POST) && !has(q.end, T.AFTER) &&
+                !has(q.end, T.BEFORE) && !has(q.end, T.VOID) && (i == 0 || !has(i - 1, T.IN_PRE) && !has(i - 1, T.FOR) && !has(i - 1, T.AFTER) && !has(i - 1, T.VOID)) &&
+                !has(i, T.IN_PRE) && !has(i, T.FOR) && q.span.totalMinutes < 100 * 60 &&
+                ((maxOf(0, i - 2) until i).any { u[it].kind == K.WORD && u[it].senses.isEmpty() } ||
+                    (q.end until minOf(n, q.end + 2)).any { u[it].kind == K.WORD && u[it].senses.isEmpty() })) {
+                cands.add(Comp(CK.DURATION, Parts(duration = q.span), i, q.end, 1))
+            }
             // Chinese: 看孩子两个小时 (a quantity not followed by 后)
             if (lang == Lang.ZH && !has(q.end, T.IN_POST) && !has(q.end, T.AFTER) && !has(q.end, T.BEFORE) && i > 0 &&
                 !has(i - 1, T.IN_PRE) && (q.span.hasTime) && u[i - 1].senses.isEmpty()) {
@@ -1160,6 +1183,9 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
             fromExpr(i)?.let { cands.add(it) }
             pointAt(i, false)?.let { cands.add(Comp(CK.POINT, it.parts, it.s, it.e, it.strength)) }
             dayPiece(i)?.second?.let { if (it.kind == CK.VOID) cands.add(it) }
+            if (has(i, T.NOWIS)) pointAt(i + 1, true)?.let { if (it.parts.clock != null) cands.add(Comp(CK.VOID, Parts(), i, it.e, 2)) }
+            // after a correction a bare number is a time: "at 10, actually make that 11"
+            if (i > 0 && has(i - 1, T.CORRECT)) clockPiece(i, true)?.let { (p, c) -> cands.add(Comp(CK.POINT, p, i, c.e, 1)) }
             if (has(i, T.NOW)) cands.add(Comp(CK.NOW, Parts(inSpan = Span()), i, i + 1, 0))
             if (has(i, T.LATER)) cands.add(Comp(CK.VOID, Parts(), i, i + 1, 1))
             if (has(i, T.VOID) && cands.isEmpty()) cands.add(Comp(CK.VOID, Parts(), i, i + 1, 0))

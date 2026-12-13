@@ -56,7 +56,7 @@ object LexEs {
         add(T.AT, "a las", "a la", "para las", "para la", "sobre las", "sobre la", "hacia las", "hacia la", "a eso de las",
             "a eso de la", "alrededor de las", "alrededor de la", "como a las", "como a la", "cerca de las",
             "cerca de la", "tipo", "tipo a las", "antes de las", "despues de las", "a partir de las", "de las",
-            "son las", "es la", "las", "la", "por ahi de las", "por ahi de la", "a eso de")
+            "las", "la", "por ahi de las", "por ahi de la", "a eso de")
         add(T.ARTCLOCK, "las", "la")
         add(T.AROUND, "sobre", "hacia", "a eso de", "alrededor de", "como a", "cerca de", "aproximadamente",
             "mas o menos", "tipo", "por ahi de", "como", "por eso de", "sobre las", "hacia las")
@@ -209,6 +209,9 @@ object LexEs {
         add(S(T.DAYREL, 2), "pasa do manana", "pasado man ana", "pasado mana")
         add(T.LATER, "uno de estos dias", "una de estas noches", "una de estas tardes", "una noche de estas", "cualquier noche")
         add(T.ADJ, "buena", "buen", "larga", "largo", "corta", "corto", "pequena", "otra", "otro", "media")
+        add(T.NOWIS, "son las", "es la", "ya son las", "ahora son las")
+        qty(Un.WEEK, 1, "ocho dias")
+        qty(Un.WEEK, 2, "quince dias", "15 dias")
         add(T.ABOUTNUM, "unos", "unas", "aproximadamente", "como", "cerca de", "alrededor de", "sobre")
     }
 }

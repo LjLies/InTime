@@ -20,7 +20,7 @@ enum class T {
     THIS, LAST, IN_PRE, IN_POST, AFTER, BEFORE, FROM, UNTIL, TORANGE, BETWEEN, FOR, LONG, SAMETIME,
     NOW, COUPLE, FEW, OR, REMIND, THE, ON, OF, APPROX, ARTCLOCK, WEEKLATER, GE, VOID, LATER,
     MANCANO, ENDOF, MONTHREL, DAYW, ABOUTNUM, HALFOF, CHA, KE, DAYUNIT_ZH, MONTHUNIT_ZH, YEAR, EVE,
-    LATE, EARLY, FIRSTTHING, NOTIME, AFTERNEXT, OCLOCKPRE, LUNCH, CORRECT, CLAUSE, ADJ,
+    LATE, EARLY, FIRSTTHING, NOTIME, AFTERNEXT, OCLOCKPRE, LUNCH, CORRECT, CLAUSE, ADJ, NOWIS,
 }
 
 data class S(val t: T, val v: Int = 0, val w: Int = 0)
@@ -45,7 +45,7 @@ object Hol {
     const val HOLY_THURSDAY = -13; const val PALM_SUNDAY = -14; const val MOTHERS_DAY_ES = -15
     const val MOTHERS_DAY_FR = -16; const val CNY = -17; const val MID_AUTUMN = -18
     const val DRAGON_BOAT = -19; const val QINGMING = -20; const val ROSENMONTAG = -21
-    const val CNY_EVE = -22; const val LANTERN = -23; const val FATHERS_DAY_DE = -24
+    const val CNY_EVE = -22; const val LANTERN = -23; const val FATHERS_DAY_DE = -24; const val REVEILLON = -25
 }
 
 class Lex(val lang: Lang) {

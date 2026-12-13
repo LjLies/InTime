@@ -203,7 +203,7 @@ object LexDe {
         add(T.ENDOF, "ende", "zum ende", "am ende", "ende des", "ende der", "bis ende", "gegen ende", "zum ende des",
             "zum ende der", "end")
         add(T.MONTHREL, "nachsten monat", "nachster monat", "im nachsten monat", "kommenden monat")
-        add(T.DAYW, "tag", "am tag", "den tag", "dem tag")
+        add(T.DAYW, "tag", "den tag", "dem tag")
         add(T.LATE, "spat", "spaten", "spater", "spatem")
         add(T.EARLY, "fruh", "fruhen", "fruhem")
         add(T.EVE, "vorabend", "am vorabend", "abend vor", "am abend vor", "der abend vor", "tag vor", "am tag vor")
@@ -214,6 +214,10 @@ object LexDe {
         add(T.PM, "pm", "p m")
         add(T.LATER, "eines abends", "eines tages", "irgendwann mal", "irgendwann abends")
         add(T.ADJ, "knappe", "knappen", "knapp", "gute", "guten", "gut", "kleine", "kleinen", "ganze", "ganzen", "weitere", "weiteren", "halbe")
+        qty(Un.MIN, 45, "drei viertelstunden", "drei viertel stunden", "3 viertelstunden")
+        qty(Un.MIN, 30, "zwei viertelstunden", "2 viertelstunden")
+        hol(1003, "am tag der deutschen einheit")
+        add(T.NOWIS, "es ist", "jetzt ist es", "es ist schon", "ist es")
         add(T.ABOUTNUM, "etwa", "ungefahr", "circa", "rund", "zirka", "ca")
     }
 }

@@ -30,6 +30,9 @@ object LexFr {
         n["soixante et onze"] = 71
         n["quatre vingt"] = 80; n["quatre vingts"] = 80
         for (u in 1..19) n["quatre vingt " + units[u]] = 80 + u
+        for ((w, v) in mapOf("septante" to 70, "huitante" to 80, "octante" to 80, "nonante" to 90)) {
+            n[w] = v; n["$w et un"] = v + 1; for (u in 2..9) n["$w ${units[u]}"] = v + u
+        }
         n["cent"] = 100; n["cent vingt"] = 120
         nums(n)
         ords(mapOf("premier" to 1, "premiere" to 1, "1er" to 1, "1re" to 1, "deuxieme" to 2, "second" to 2,
@@ -98,7 +101,7 @@ object LexFr {
             "le soir de noel", "soir de noel")
         hol(1226, "lendemain de noel", "le lendemain de noel", "saint etienne")
         hol(1231, "saint sylvestre", "la saint sylvestre", "reveillon du nouvel an", "le reveillon du nouvel an",
-            "reveillon", "le reveillon", "veille du nouvel an", "la veille du nouvel an", "dernier jour de l annee",
+            "veille du nouvel an", "la veille du nouvel an", "dernier jour de l annee",
             "le 31", "nuit du nouvel an", "soir du nouvel an")
         hol(101, "nouvel an", "jour de l an", "le jour de l an", "premier de l an", "le premier de l an",
             "le nouvel an", "premier janvier", "le premier janvier")
@@ -187,6 +190,9 @@ object LexFr {
         add(T.PM, "pm", "p m")
         add(T.LATER, "un de ces soirs", "un de ces matins", "un soir", "un de ces quatre matins")
         add(T.ADJ, "petite", "petit", "bonne", "bon", "grosse", "gros", "courte", "court", "autre", "bonnes", "petites")
+        hol(Hol.REVEILLON, "reveillon", "le reveillon", "soir du reveillon", "le soir du reveillon", "nuit du reveillon")
+        add(T.NOWIS, "il est", "il est deja", "il est maintenant")
+        add(T.UNTIL, "jusqua", "jusqu a", "jusquau", "jusque a", "jusqu’a")
         add(T.ABOUTNUM, "environ", "a peu pres", "vers")
     }
 }
