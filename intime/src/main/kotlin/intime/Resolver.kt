@@ -149,7 +149,8 @@ object Resolver {
         }
         if (time != null) {
             var t = LocalDateTime.of(now.toLocalDate(), time)
-            if (t.isBefore(now)) t = t.plusDays(1)
+            // a time already past, or exactly now, is the next one
+            if (!t.isAfter(now) && !(p.sameTime && p.clock == null)) t = t.plusDays(1)
             return t
         }
         return now

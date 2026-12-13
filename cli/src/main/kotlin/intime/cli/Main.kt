@@ -65,6 +65,7 @@ private fun evalFiles(files: List<String>, opts: Map<String, String>, flags: Set
     val out = opts["out"]?.let { File(it).printWriter() }
     var total = 0
     var ok = 0
+    var okSame = 0
     val perLang = HashMap<String, IntArray>()
     val t0 = System.nanoTime()
     for (f in files) {
@@ -91,8 +92,10 @@ private fun evalFiles(files: List<String>, opts: Map<String, String>, flags: Set
             } else if (readings.isEmpty()) parts.isEmpty || res.start == null else {
                 start != null && start in readings && (endReadings == null || endReadings.isEmpty() || (end != null && end in endReadings))
             }
+            val same = expectedParts != null && InTime.resolve(expectedParts, now).let { it.start == res.start && it.end == res.end }
             total++
             if (pass) ok++
+            if (pass || same) okSame++
             val pl = perLang.getOrPut(lang ?: "?") { IntArray(2) }
             pl[1]++
             if (pass) pl[0]++
@@ -100,6 +103,7 @@ private fun evalFiles(files: List<String>, opts: Map<String, String>, flags: Set
             val rec = StringBuilder()
             rec.append("{\"id\": ").append(Json.quote(id)).append(", \"lang\": ").append(Json.quote(lang ?: ""))
                 .append(", \"pass\": ").append(pass)
+                .append(", \"same_as_expected\": ").append(same)
                 .append(", \"text\": ").append(Json.quote(text))
                 .append(", \"now\": ").append(Json.quote(c["now"] as String))
                 .append(", \"got\": ").append(parts.toJson())
@@ -115,6 +119,7 @@ private fun evalFiles(files: List<String>, opts: Map<String, String>, flags: Set
     }
     out?.close()
     val ms = (System.nanoTime() - t0) / 1_000_000
+    println("PASS OR SAME MOMENT AS EXPECTED JSON $okSame/$total")
     println("TOTAL $ok/$total = ${"%.1f".format(100.0 * ok / maxOf(1, total))}%  (${ms} ms)")
     for ((l, v) in perLang.toSortedMap()) println("  $l: ${v[0]}/${v[1]} = ${"%.1f".format(100.0 * v[0] / v[1])}%")
 }

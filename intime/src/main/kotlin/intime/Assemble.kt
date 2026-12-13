@@ -32,6 +32,7 @@ object Merge {
             duration.second, until.second)
         // cross-field conflicts
         if (r.inSpan != null && r.inSpan.hasDate && (r.day != null || r.anchor != null && a.anchor == null && b.anchor == null)) return null
+        if (r.inSpan != null && r.anchor == null && r.day != null) return null
         if (r.inSpan != null && r.anchor == null && r.inSpan.hasTime && (r.clock != null || r.partOfDay != null || r.sameTime)) return null
         if (r.inSpan != null && r.anchor == null && r.inSpan.isZero && (r.day != null || r.clock != null || r.partOfDay != null)) return null
         if (r.anchor != null && r.day != null) return null
