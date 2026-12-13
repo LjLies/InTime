@@ -34,9 +34,9 @@ the battery's own expected JSON although its listed readings differ (mostly a no
 |---|---|---|---|---|---|---|---|---|---|
 | dev_a | 172 | 171 | 99.4 | 50/50 | 43/43 | 26/27 | 20/20 | 20/20 | 12/12 |
 | dev_b | 174 | 173 | 99.4 | 29/30 | 31/31 | 31/31 | 30/30 | 32/32 | 20/20 |
-| dev_c | 201 | 201 | 100.0 | 52/52 | 52/52 | 27/27 | 26/26 | 27/27 | 17/17 |
+| dev_c | 201 | 200 | 99.5 | 52/52 | 52/52 | 26/27 | 26/26 | 27/27 | 17/17 |
 | dev_d | 200 | 198 | 99.0 | 48/50 | 50/50 | 28/28 | 28/28 | 28/28 | 16/16 |
-| **total** | 747 | 743 | 99.5 | 179/182 | 176/176 | 112/113 | 104/104 | 107/107 | 65/65 |
+| **total** | 747 | 742 | 99.3 | 179/182 | 176/176 | 111/113 | 104/104 | 107/107 | 65/65 |
 
 ## Probe lists (written by hand, compared by the moment of the expected JSON)
 
@@ -53,6 +53,7 @@ the battery's own expected JSON although its listed readings differ (mostly a no
 |---|---|---|---|
 | da-120 | heute um halb sechs | `{"day": "today", "clock": "5:30"}` | `{"day": "today", "clock": "5:30"}` |
 | b-33 | oggi a otto | `{"in": {"weeks": 1}}` | `{"day": "today", "clock": "8"}` |
+| c-118 | eine Viertelstunde lang Medikamente einwirken lassen, in zehn Minuten spülen | `{"duration": {"minutes": 15}}` | `{"in": {"minutes": 10}}` |
 | d-49 | una di queste sere dovremmo uscire a cena | `{"part_of_day": "evening"}` | `{}` |
 | d-50 | mi sono svegliato alle sette e il caffè era già freddo | `{"clock": "7"}` | `{}` |
 | f1-19 | fino a stasera tieni il telefono in silenzioso | `{"until": {"day": "today", "part_of_day": "evening"}}` | `{"until": {"day": "today", "part_of_day": "evening"}}` |

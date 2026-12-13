@@ -76,6 +76,15 @@ object Clock {
  * the original text ([start] inclusive to [end] exclusive, as character offsets; -1 when nothing was
  * found).
  */
+/**
+ * A time found in a note: its [parts], how sure the grammar is of it ([score]), whether it was
+ * said about the past ("ieri alle 5", "last Monday at 3"), and where it is in the note.
+ */
+class FoundTime(val parts: Parts, val score: Double, val past: Boolean, val start: Int, val end: Int) {
+    /** The words of the note that say this time. */
+    fun matchedText(original: String): String? = if (start in 0..end && end <= original.length) original.substring(start, end) else null
+}
+
 class Reading(
     val lang: Lang,
     val parts: Parts,
@@ -84,15 +93,20 @@ class Reading(
     val units: List<U>,
     val start: Int = -1,
     val end: Int = -1,
+    /** Every time found, in the order said; [parts] is the best of those not about the past. */
+    val times: List<FoundTime> = emptyList(),
 ) {
     /** The words of the note that say the time, or null. */
     fun matchedText(original: String): String? = if (start in 0..end && end <= original.length) original.substring(start, end) else null
 }
 
-class Assembled(val parts: Parts, val score: Double, val unitStart: Int, val unitEnd: Int)
+/** One time found in a note, over units [unitStart, unitEnd). */
+class AsmTime(val parts: Parts, val score: Double, val past: Boolean, val unitStart: Int, val unitEnd: Int)
+
+class Assembled(val parts: Parts, val score: Double, val unitStart: Int, val unitEnd: Int, val all: List<AsmTime> = emptyList())
 
 object Assembler {
-    private class Cluster(var parts: Parts, val comps: ArrayList<Comp>, var s: Int, var e: Int)
+    private class Cluster(var parts: Parts, val comps: ArrayList<Comp>, var s: Int, var e: Int, var past: Boolean = false)
 
     fun assemble(g: Grammar, comps0: List<Comp>, bare: Boolean): Assembled {
         val comps = comps0.filter { (it.strength >= 1 || bare) && it.kind != CK.VOID && it.kind != CK.REL }
@@ -145,13 +159,7 @@ object Assembler {
                     g.has(k, T.LAST) && !(k > 0 && g.has(k - 1, T.THE)) &&
                     (k > 0 && g.has(k - 1, T.WEEKDAY) || k + 1 < g.n && g.has(k + 1, T.WEEKDAY))
             }
-            clusters.removeAll { cl ->
-                past.any { k -> sameClause(k, cl.s) || sameClause(k, cl.e - 1) }
-            }
-            if (clusters.isEmpty()) return Assembled(Parts(), 0.0, -1, -1)
-            // a duration alone is the answer only when nothing says when: "eine Viertelstunde lang
-            // einwirken lassen, in zehn Minuten spülen" is in ten minutes
-            if (clusters.any { !it.parts.copy(duration = null).isEmpty }) clusters.removeAll { it.parts.copy(duration = null).isEmpty }
+            for (cl in clusters) if (past.any { k -> sameClause(k, cl.s) || sameClause(k, cl.e - 1) }) cl.past = true
         }
         val remind = (0 until g.n).filter { g.has(it, T.REMIND) }
         fun score(cl: Cluster): Double {
@@ -167,18 +175,26 @@ object Assembler {
             else if (remind.any { it in cl.s until cl.e }) s += 1.5
             return s
         }
-        var best = clusters[0]
-        var bestScore = score(best)
-        for (cl in clusters.drop(1)) {
-            val sc = score(cl)
-            if (sc > bestScore + 0.01) { best = cl; bestScore = sc }
-        }
         // "I waited two hours yesterday": nothing to remind
-        val past = comps0.any { it.kind == CK.VOID && it.strength >= 1 }
-        if (past && best.parts.day == null && best.parts.clock == null && best.parts.anchor == null &&
-            best.comps.all { it.kind == CK.DURATION || it.strength == 0 || it.kind == CK.IN && it.strength < 2 }) {
-            return Assembled(Parts(), 0.0, -1, -1)
+        val pastNote = comps0.any { it.kind == CK.VOID && it.strength >= 1 }
+        for (cl in clusters) {
+            if (pastNote && cl.parts.day == null && cl.parts.clock == null && cl.parts.anchor == null &&
+                cl.comps.all { it.kind == CK.DURATION || it.strength == 0 || it.kind == CK.IN && it.strength < 2 }) cl.past = true
         }
+        val scores = clusters.associateWith { score(it) }
+        var best: Cluster? = null
+        for (cl in clusters) if (!cl.past && (best == null || scores.getValue(cl) > scores.getValue(best) + 0.01)) best = cl
+        val all = clusters.map { cl ->
+            val (p, us, ue) = finish(g, clusters, cl, rels)
+            AsmTime(p, scores.getValue(cl), cl.past, us, ue)
+        }
+        if (best == null) return Assembled(Parts(), 0.0, -1, -1, all)
+        val b = all[clusters.indexOf(best)]
+        return Assembled(b.parts, b.score, b.unitStart, b.unitEnd, all)
+    }
+
+    /** The parts of one time, completed from the rest of the note, and the units it spans. */
+    private fun finish(g: Grammar, clusters: List<Cluster>, best: Cluster, rels: List<Comp>): Triple<Parts, Int, Int> {
         var parts = best.parts
         // the reminder's clock with the day said earlier: "domani il treno è alle 7, ricordami alle 6"
         if (parts.day == null && parts.inSpan == null && parts.anchor == null && parts.clock != null) {
@@ -210,7 +226,7 @@ object Assembler {
         }
         var us = best.s; var ue = best.e
         if (rel != null && rel.rel != null && parts != best.parts) { us = minOf(us, rel.s); ue = maxOf(ue, rel.e) }
-        return Assembled(normalize(parts), bestScore, us, ue)
+        return Triple(normalize(parts), us, ue)
     }
 
     /** b corrects a: the parts b says replace those of a. */

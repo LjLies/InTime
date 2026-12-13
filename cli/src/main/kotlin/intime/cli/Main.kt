@@ -47,6 +47,10 @@ fun main(args: Array<String>) {
             }
             println(r.parts.toJson())
             r.matchedText(text)?.let { println("words: \"$it\"") }
+            // every time found, in the order said
+            if (r.times.size > 1 || r.times.any { it.past }) for (t in r.times) {
+                println("  time: ${t.parts.toJson()}  \"${t.matchedText(text)}\"  score=${"%.2f".format(t.score)}" + if (t.past) "  (past)" else "")
+            }
             val res = InTime.resolve(r.parts, now)
             println("start=${fmt(res.start)} end=${fmt(res.end)}")
         }
