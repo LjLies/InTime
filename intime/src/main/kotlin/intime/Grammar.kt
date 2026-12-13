@@ -464,7 +464,7 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
         var j = i
         var g = 0
         var hadArt = false
-        while (g < 3 && (has(j, T.ON) || has(j, T.THE) || (has(j, T.AT) && lang != Lang.EN))) {
+        while (g < 3 && (has(j, T.ON) || has(j, T.THE) || (has(j, T.AT) && lang != Lang.EN) || has(j, T.OF) && dayNum(j + 1) != null && g == 0)) {
             if (has(j, T.DAYREL) || has(j, T.WEEKDAY) || has(j, T.HOLIDAY) || has(j, T.DAYPOD)) break
             hadArt = true; j++; g++
         }
@@ -552,7 +552,8 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
             if (has(k, T.WEEKEND)) {
                 var e = k + 1
                 if (has(e, T.NEXT)) e++
-                add(Parts(day = "saturday"), e)
+                if (has(e, T.AFTERNEXT)) add(Parts(anchor = Parts(day = "saturday"), inSpan = Span(weeks = 1)), e + 1)
+                else add(Parts(day = "saturday"), e)
             }
             if (has(k, T.THIS) && has(k + 1, T.WEEKEND)) add(Parts(day = "saturday"), k + 2)
         }
@@ -625,7 +626,7 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
                         u[k].kind == K.TIME || u[k].kind == K.PAIR || has(k + 1, T.POD)
                     val prevAt = i > 0 && (has(i - 1, T.AT) || has(i - 1, T.ARTCLOCK)) && !hadArt
                     val allowed = when (lang) {
-                        Lang.IT -> article && u.getOrNull(k - 1)?.text in setOf("il", "l", "del", "al", "dal", "entro il", "per il", "nel", "sul", "giorno") || ordinal
+                        Lang.IT -> article && u.getOrNull(k - 1)?.text in setOf("il", "l", "del", "al", "dal", "entro il", "per il", "nel", "sul", "giorno", "dell") || ordinal
                         Lang.ES -> article && u.getOrNull(k - 1)?.text in setOf("el", "del", "al", "para el", "hasta el", "el dia", "dia") || ordinal
                         Lang.FR -> article && u.getOrNull(k - 1)?.text in setOf("le", "du", "au", "pour le", "d ici le", "jusqu au") || ordinal
                         Lang.DE -> ordinal
@@ -729,7 +730,7 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
                     val nx = listOfNotNull(dayPiece(j + 1), clockPiece(j + 1, false), podPiece(j + 1), sameTimePiece(j + 1))
                         .filter { it.second.kind == CK.POINT }.maxByOrNull { it.second.e }
                     if (nx != null && Merge.merge(parts, nx.first) != null && nx.second.strength >= 1) {
-                        if (has(j, T.AND) && nx.first.clock != null && parts.clock != null) break
+                        if (has(j, T.AND) && (parts.clock != null || nx.first.clock != null)) break
                         j++; continue
                     }
                 }

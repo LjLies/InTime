@@ -175,7 +175,7 @@ object LexDe {
         add(T.UNTIL, "bis", "bis zum", "bis zur", "bis um", "bis spatestens", "spatestens bis", "bis spatestens um",
             "bis gegen", "bis ca", "bis etwa", "bis in den", "bis in die", "bis hin zum", "bis zu", "bis am",
             "bis nach", "bis kurz vor", "bis einschliesslich")
-        add(T.TORANGE, "bis", "bis um", "bis zum", "bis zur", "-", "und")
+        add(T.TORANGE, "bis", "bis um", "bis zum", "bis zur", "-")
         add(T.BETWEEN, "zwischen")
         add(T.FOR, "fur", "fur etwa", "fur ungefahr", "fur ca", "fur circa", "fur rund", "dauert", "dauer",
             "fur gut", "fur knapp", "fur so", "fur die nachsten", "uber")

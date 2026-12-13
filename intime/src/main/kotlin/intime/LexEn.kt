@@ -152,7 +152,7 @@ object LexEn {
             "from around", "from about", "as of", "since")
         add(T.UNTIL, "until", "till", "til", "up to", "up until", "up till", "through", "thru", "no later than",
             "until about", "till about", "untill", "untill", "un til", "until around", "all the way to")
-        add(T.TORANGE, "to", "till", "til", "until", "through", "thru", "and", "-")
+        add(T.TORANGE, "to", "till", "til", "until", "through", "thru", "-")
         add(T.BETWEEN, "between", "from between", "sometime between", "somewhere between")
         add(T.FOR, "for", "lasting", "for about", "for around", "for like", "for roughly", "for approximately",
             "for maybe", "for a good", "for another", "for the next", "takes", "lasts", "for just")

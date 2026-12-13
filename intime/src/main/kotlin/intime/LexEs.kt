@@ -170,7 +170,7 @@ object LexEs {
             "desde el", "a partir de la", "desde la", "empezando a las", "comenzando a las")
         add(T.UNTIL, "hasta", "hasta las", "hasta el", "hasta la", "hasta que", "como maximo", "a mas tardar",
             "hasta eso de", "hasta mas o menos", "hasta cerca de", "hasta pasado", "hasta despues de")
-        add(T.TORANGE, "a", "al", "a las", "a la", "hasta", "hasta las", "hasta la", "hasta el", "-", "y", "y las", "y la")
+        add(T.TORANGE, "a", "al", "a las", "a la", "hasta", "hasta las", "hasta la", "hasta el", "-")
         add(T.BETWEEN, "entre", "entre las", "entre la", "entre el")
         add(T.FOR, "durante", "por", "por unos", "por unas", "durante unos", "durante unas", "por espacio de",
             "por cosa de", "que dura", "dura", "de", "durante aproximadamente", "por aproximadamente", "unos",

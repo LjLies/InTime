@@ -64,7 +64,7 @@ object LexIt {
         add(T.AROUND, "verso", "verso le", "verso l", "intorno alle", "intorno all", "attorno alle", "attorno all",
             "sulle", "sull", "circa", "circa alle", "tipo alle", "tipo", "piu o meno", "piu o meno alle",
             "su per giu", "all incirca", "grosso modo", "verso la", "intorno a", "intorno al", "attorno a",
-            "per le", "verso l una", "massimo", "al massimo", "non oltre le", "entro e non oltre le", "pressappoco",
+            "per le", "massimo", "al massimo", "non oltre le", "entro e non oltre le", "pressappoco",
             "indicativamente", "approssimativamente", "dalle parti delle")
         add(T.APPROX, "circa", "o giu di li", "piu o meno", "all incirca", "o giu di la", "o poco piu", "o cosi",
             "pressappoco", "su per giu")
@@ -113,7 +113,7 @@ object LexIt {
             "domani di mattina", "doma mattina", "domani in mattinata", "domani mattina presto", "domatina")
         daypod(1, Pod.EVENING, "domani sera", "domanisera", "domani in serata", "domani di sera", "domani alla sera")
         daypod(1, Pod.AFTERNOON, "domani pomeriggio", "domani nel pomeriggio", "domani di pomeriggio", "domani pome")
-        add(S(T.DAYREL, 0), "oggi", "oggigiorno", "in giornata", "entro oggi", "entro stasera", "in data odierna",
+        add(S(T.DAYREL, 0), "oggi", "oggigiorno", "entro oggi", "entro stasera", "in data odierna",
             "quest oggi", "oggi stesso")
         add(S(T.DAYREL, 1), "domani", "doman", "dimani", "domani stesso", "l indomani")
         add(S(T.DAYREL, 2), "dopodomani", "dopo domani", "domani l altro", "doman l altro", "dopo dopodomani",
@@ -186,7 +186,8 @@ object LexIt {
             "fino a verso", "fino verso", "e fino a", "fino a quando", "finisce alle", "termina alle", "fino in",
             "fino a dopo")
         add(T.TORANGE, "a", "al", "alla", "alle", "all", "ad", "fino a", "fino alle", "fino al", "fino alla",
-            "-", "e")
+            "-")
+        add(T.AFTER, "dopo le", "dopo l")
         add(T.BETWEEN, "tra le", "fra le", "tra l", "fra l", "tra il", "fra il", "tra la", "fra la", "tra",
             "fra", "tra i", "fra i")
         add(T.FOR, "per", "per circa", "della durata di", "durata", "che dura", "dura",

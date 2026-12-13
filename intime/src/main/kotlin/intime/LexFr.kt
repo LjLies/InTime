@@ -148,7 +148,7 @@ object LexFr {
             "a compter du", "de la", "a partir d")
         add(T.UNTIL, "jusqu a", "jusqu au", "jusque", "jusqu", "jusqu aux", "jusqu a la", "jusqu a l", "au plus tard",
             "jusqu a ce que", "jusqu en", "jusqu vers", "jusqu a vers", "au plus tard a", "jusque vers", "jusqu apres")
-        add(T.TORANGE, "a", "au", "aux", "jusqu a", "jusqu au", "-", "et", "a la")
+        add(T.TORANGE, "a", "au", "aux", "jusqu a", "jusqu au", "-", "a la")
         add(T.BETWEEN, "entre")
         add(T.FOR, "pendant", "pour", "durant", "pour une duree de", "pendant environ", "pendant a peu pres",
             "pendant pres de", "pour environ", "pendant genre", "pendant au moins", "qui dure", "dure", "de",
