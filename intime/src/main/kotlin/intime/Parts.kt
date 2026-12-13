@@ -60,6 +60,7 @@ data class Span(
  * - [anchor]: the moment that [inSpan] counts from.
  * - [duration]: how long it lasts.
  * - [until]: when it ends.
+ * - [past]: said about the past ("ieri alle 5", "last Monday at 3"): it resolves to no moment.
  */
 data class Parts(
     val inSpan: Span? = null,
@@ -70,6 +71,7 @@ data class Parts(
     val anchor: Parts? = null,
     val duration: Span? = null,
     val until: Parts? = null,
+    val past: Boolean = false,
 ) {
     val isEmpty: Boolean
         get() = inSpan == null && day == null && clock == null && partOfDay == null && !sameTime &&
@@ -93,6 +95,7 @@ data class Parts(
         anchor?.let { key("anchor"); it.toJson(sb) }
         duration?.let { key("duration"); it.toJson(sb) }
         until?.let { key("until"); it.toJson(sb) }
+        if (past) { key("past"); sb.append("true") }
         sb.append('}')
     }
 
@@ -120,6 +123,7 @@ data class Parts(
                 anchor = (m["anchor"] as? Map<*, *>)?.let { fromMap(it) },
                 duration = span(m["duration"]),
                 until = (m["until"] as? Map<*, *>)?.let { fromMap(it) },
+                past = m["past"] == true,
             )
         }
     }
