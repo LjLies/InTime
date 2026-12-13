@@ -18,6 +18,7 @@ private fun fmt(t: LocalDateTime?) = t?.format(FMT)
  *   stdin [--lang xx] [--now ...]   one phrase per line on stdin, one JSON per line out
  */
 fun main(args: Array<String>) {
+    System.setOut(java.io.PrintStream(java.io.FileOutputStream(java.io.FileDescriptor.out), true, "UTF-8"))
     if (args.isEmpty()) {
         System.err.println("usage: parse|eval|stdin ...")
         return
@@ -49,7 +50,7 @@ fun main(args: Array<String>) {
             println("start=${fmt(res.start)} end=${fmt(res.end)}")
         }
         "stdin" -> {
-            val br = System.`in`.bufferedReader()
+            val br = System.`in`.bufferedReader(Charsets.UTF_8)
             while (true) {
                 val line = br.readLine() ?: break
                 println(InTime.parseJson(line, opts["lang"], now))
@@ -82,7 +83,11 @@ private fun evalFiles(files: List<String>, opts: Map<String, String>, flags: Set
             val res = InTime.resolve(parts, now)
             val start = fmt(res.start)
             val end = fmt(res.end)
-            val pass = if (readings.isEmpty()) parts.isEmpty || res.start == null else {
+            val expectedParts = (c["expected"] as? Map<*, *>)?.let { Parts.fromMap(it) }
+            val pass = if (c["readings"] == null && expectedParts != null) {
+                val er = InTime.resolve(expectedParts, now)
+                er.start == res.start && er.end == res.end
+            } else if (readings.isEmpty()) parts.isEmpty || res.start == null else {
                 start != null && start in readings && (endReadings == null || endReadings.isEmpty() || (end != null && end in endReadings))
             }
             total++

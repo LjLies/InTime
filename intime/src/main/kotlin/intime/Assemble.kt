@@ -112,7 +112,7 @@ object Assembler {
                 for (k in c.s until c.e) w += g.u[k].t1 - g.u[k].t0
                 s += w * (if (c.strength >= 2) 1.0 else if (c.strength == 1) 0.6 else 0.3) + 0.5 * c.strength
             }
-            if (remind.any { it in (cl.s - 4) until cl.s }) s += 3.0
+            if (remind.any { it in (cl.s - 4) until cl.s }) s += 5.0
             else if (remind.any { it in cl.s until cl.e }) s += 1.5
             return s
         }
@@ -141,6 +141,11 @@ object Assembler {
         } else if (rel != null && rel.rel != null && parts.day != null && parts.clock == null && rel.rel.hasDate) {
             parts = parts.copy(anchor = Parts(day = parts.day), day = null, inSpan = rel.rel)
         }
+        // "New Year's Eve at 8" is in the evening
+        val pc = parts.clock
+        if (pc != null && parts.partOfDay == null && parts.day != null && parts.day in g.eveDays && Clock.hourOf(pc) in 1..11) {
+            parts = parts.copy(partOfDay = "evening")
+        }
         return normalize(parts) to bestScore
     }
 
@@ -162,6 +167,8 @@ object Assembler {
 
     fun normalize(p0: Parts): Parts {
         var p = p0
+        // "this time next week"
+        if (p.sameTime && p.day == "next week" && p.clock == null) p = p.copy(day = null, sameTime = false, inSpan = Span(weeks = 1))
         if (p.partOfDay == "midnight" && p.day == "today" && p.clock == null) p = p.copy(day = null)
         p.clock?.let { c0 ->
             // "stanotte alle due", "tonight at 1": the small hours after tonight
@@ -181,6 +188,7 @@ object Assembler {
                 h == 12 && p.partOfDay == "noon" -> p = p.copy(partOfDay = null)
                 p.partOfDay == "midnight" && h != 0 -> p = p.copy(partOfDay = if (h in 1..5) "morning" else null)
                 h in 7..11 && p.partOfDay == "noon" -> p = p.copy(partOfDay = "morning")
+                h in 1..5 && p.partOfDay == "noon" -> p = p.copy(partOfDay = "afternoon")
                 h >= 13 && p.partOfDay != null -> p = p.copy(partOfDay = null)
             }
         }

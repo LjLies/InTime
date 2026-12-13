@@ -62,7 +62,7 @@ object LexEs {
             "mas o menos", "tipo", "por ahi de", "como", "por eso de", "sobre las", "hacia las")
         add(T.APPROX, "aproximadamente", "mas o menos", "o asi", "mas o menos", "por ahi")
         add(T.PAST, "y")
-        add(T.AND, "y", "e")
+        add(T.AND, "y", "e", "y las", "y la", "y el")
         add(T.MINUS, "menos")
         add(T.TO, "para", "para las", "para la", "antes de las", "antes de la")
         add(T.OR, "o", "u", "a")
@@ -202,7 +202,7 @@ object LexEs {
         add(T.EARLY, "temprano", "primera hora", "a primera hora")
         add(T.EVE, "vispera", "la vispera", "la vispera de", "la noche antes de", "la noche anterior a")
                 add(T.VOID, "hace", "cada", "todos los", "todas las", "esta semana", "la semana pasada")
-        add(T.CORRECT, "no espera", "espera", "perdon", "mejor dicho", "quiero decir", "o sea", "no no", "digo", "mejor", "no mejor", "digamos", "espera no", "no perdon", "corrijo", "me equivoque")
+        add(T.CORRECT, "no", "no espera", "espera", "perdon", "mejor dicho", "quiero decir", "o sea", "no no", "digo", "mejor", "no mejor", "digamos", "espera no", "no perdon", "corrijo", "me equivoque")
         add(T.ABOUTNUM, "unos", "unas", "aproximadamente", "como", "cerca de", "alrededor de", "sobre")
     }
 }

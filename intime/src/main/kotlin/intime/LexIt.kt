@@ -69,7 +69,7 @@ object LexIt {
         add(T.APPROX, "circa", "o giu di li", "piu o meno", "all incirca", "o giu di la", "o poco piu", "o cosi",
             "pressappoco", "su per giu")
         add(T.PAST, "e", "ed", "passate", "dopo")
-        add(T.AND, "e", "ed")
+        add(T.AND, "e", "ed", "e le", "e l", "e il")
         add(T.MINUS, "meno")
         add(T.TO, "alle", "all")
         add(T.MANCANO, "mancano", "manca", "meno")
@@ -227,7 +227,7 @@ object LexIt {
         add(S(T.WEEKLATER, 14), "a quindici")
         add(T.VOID, "fa", "ogni", "tutti i", "tutte le", "settimana scorsa", "questa settimana", "sta settimana",
             "settimana prossima scorsa", "l anno scorso", "ultimamente", "ieri")
-        add(T.CORRECT, "no aspetta", "aspetta", "anzi", "cioe", "scusa", "volevo dire", "o meglio", "no no", "no scusa", "pardon", "correggo", "anzi no", "no anzi", "aspetta no", "facciamo", "diciamo", "no facciamo", "meglio", "anzi facciamo", "no volevo dire", "ho sbagliato", "mi correggo", "no cioe")
+        add(T.CORRECT, "no", "no no no", "no aspetta", "aspetta", "anzi", "cioe", "scusa", "volevo dire", "o meglio", "no no", "no scusa", "pardon", "correggo", "anzi no", "no anzi", "aspetta no", "facciamo", "diciamo", "no facciamo", "meglio", "anzi facciamo", "no volevo dire", "ho sbagliato", "mi correggo", "no cioe")
         add(T.ABOUTNUM, "circa", "verso", "intorno")
     }
 }

@@ -181,7 +181,7 @@ object LexFr {
         add(S(T.WEEKLATER, 7), "en huit")
         add(S(T.WEEKLATER, 14), "en quinze")
         add(T.VOID, "il y a", "chaque", "tous les", "toutes les", "cette semaine", "la semaine derniere")
-        add(T.CORRECT, "non attends", "attends", "pardon", "je veux dire", "plutot", "ou plutot", "non non", "euh non", "non pardon", "disons", "non plutot", "attends non", "je me trompe", "correction", "enfin non")
+        add(T.CORRECT, "non", "non non", "non attends", "attends", "pardon", "je veux dire", "plutot", "ou plutot", "non non", "euh non", "non pardon", "disons", "non plutot", "attends non", "je me trompe", "correction", "enfin non")
         add(T.ABOUTNUM, "environ", "a peu pres", "vers")
     }
 }

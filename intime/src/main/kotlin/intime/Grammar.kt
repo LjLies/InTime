@@ -25,6 +25,9 @@ data class QtyV(val span: Span, val end: Int, val strength: Int = 2)
 class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: Boolean) {
     val n = u.size
 
+    /** Dates said as an evening ("New Year's Eve", "Silvester"): a clock 1-11 on them is pm. */
+    val eveDays = HashSet<String>()
+
     // ---------------------------------------------------------------- unit helpers
 
     fun has(i: Int, t: T) = i in 0 until n && u[i].has(t)
@@ -79,9 +82,21 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
         if (x.has(T.HOURW)) {
             return if (x.senses.any { it.t == T.POD && it.v == Pod.MIDNIGHT }) 0 else 12
         }
+        // "a mezzogiorno", "à midi", "um Mitternacht" are single phrases
+        if (isNoonPhrase(i)) return if (x.senses.any { it.t == T.POD && it.v == Pod.MIDNIGHT }) 0 else 12
         val c = card(i) ?: return null
         if (x.tok?.ord == true) return null
         return c.takeIf { it in 0..24 }
+    }
+
+    private val noonWords = setOf("noon", "midday", "midnight", "mezzogiorno", "mezzanotte", "mezzodi", "mittag",
+        "mitternacht", "midi", "minuit", "mediodia", "medianoche")
+
+    fun isNoonPhrase(i: Int): Boolean {
+        if (i !in 0 until n) return false
+        val x = u[i]
+        if (!x.senses.any { it.t == T.POD && (it.v == Pod.NOON || it.v == Pod.MIDNIGHT) }) return false
+        return x.text.split(' ').last() in noonWords
     }
 
     /** A minute amount at i: "quarter", "half", "ten", "10 minutes", "oh five". Returns (minutes, end). */
@@ -201,7 +216,7 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
         // Hour first
         val h = hourAt(j)
         if (h != null) {
-            val isNoonWord = has(j, T.HOURW)
+            val isNoonWord = has(j, T.HOURW) || isNoonPhrase(j)
             var k = j + 1
             var st = if (isNoonWord) 2 else 0
             var hadOclock = false
@@ -219,7 +234,7 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
                 }
             }
             // "and"/"past": sei e mezza, ocho y cuarto, huit heures et quart, 18 e 30
-            if (has(k, T.PAST) || has(k, T.AND)) {
+            if ((has(k, T.PAST) || has(k, T.AND)) && !u[k].text.contains(' ')) {
                 val mm = minAt(k + 1)
                 if (mm != null) {
                     val (mv, me) = mm
@@ -247,7 +262,7 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
                     val lead0 = (u[k].tok?.lead0 == true) || has(k, T.ZERO)
                     val ok = mv in 10..59 || lead0 || (hadOclock && mv in 1..59) || (lang == Lang.ZH && hadOclock)
                     val notUnit = !has(me, T.UNIT) || minuteUnitFollows(k, me)
-                    if (ok && notUnit && card(k) != null || (lang == Lang.ZH && hadOclock && (has(k, T.HALF) || has(k + 1, T.KE)))) {
+                    if (ok && notUnit && (card(k) != null || has(k, T.ZERO)) || (lang == Lang.ZH && hadOclock && (has(k, T.HALF) || has(k + 1, T.KE)))) {
                         add(mk(h, mv, me, if (hadOclock || isWordNum(j) && isWordNum(k)) 2 else 1))
                     }
                 }
@@ -552,13 +567,15 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
             holiday(hs.v)?.let { d ->
                 var pod: String? = null
                 val txt = u[k].text
-                if (hs.v == 1231 && (txt.contains("notte") || txt.contains("nacht") || txt.contains("nuit") ||
+                if (hs.v == 1231 && pod == null && (txt.contains("notte") || txt.contains("nacht") || txt.contains("nuit") ||
                         txt.contains("noche") || txt.contains("夜") || txt.contains("sera") || txt.contains("soir") ||
                         txt.contains("eve") || txt.contains("abend") || txt.contains("cenone") || txt.contains("veglione") ||
                         txt.contains("reveillon") || txt.contains("vieja") || txt.contains("nye"))) {
                     pod = if (txt.contains("notte") || txt.contains("nacht") || txt.contains("nuit")) "night" else null
                 }
                 if (hs.v == 1224 && (txt.contains("notte") || txt.contains("nuit") || txt.contains("nacht"))) pod = "night"
+                if (Regex("\\b(sera|soir|abend|evening|noche)\\b").containsMatchIn(txt) || txt.contains("夜") && hs.v != 1224) pod = pod ?: "evening"
+                if (hs.v == 1231 || hs.v == 1224 || hs.v == Hol.CNY_EVE) eveDays.add(d)
                 add(Parts(day = d, partOfDay = pod), yearAfter(k + 1))
             }
         }
@@ -796,6 +813,7 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
             sense(j, T.UNIT) != null && has(j + 1, T.AND) && has(j + 2, T.HALF) -> { halves = 2; k = j; st = 1 }
             else -> return null
         }
+        if (has(k, T.OF) && sense(k + 1, T.UNIT) != null) k++
         if (has(k, T.GE)) k++
         if (lang == Lang.ZH && has(k, T.HALF) && sense(k + 1, T.UNIT) != null) { halves += 1; k++ }
         if (lang == Lang.ZH && halves % 2 == 0 && sense(k, T.QTY)?.let { it.v == Un.MIN && it.w == 30 } == true && u[k].text.startsWith("半")) {
@@ -865,7 +883,10 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
                 // "in 3 days time"
                 cands.add(Comp(CK.IN, Parts(inSpan = q.span), i, e, 2))
             }
-            // German/French idioms: "in acht Tagen" handled by QTY
+            if (q == null && lang == Lang.EN && card(j)?.let { it in 1..60 } == true && (j + 1 >= n || isPunct(j + 1) ||
+                    has(j + 1, T.REMIND) || has(j + 1, T.AND) || has(j + 1, T.PM).not() && boundaryAt(j + 1) && !has(j + 1, T.POD))) {
+                cands.add(Comp(CK.IN, Parts(inSpan = Span(minutes = card(j)!!)), i, j + 1, 1))
+            }
         }
         // qty IN_POST
         run {
@@ -908,7 +929,11 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
         run {
             val q = qtyAt(i) ?: return@run
             if (has(q.end, T.LONG)) cands.add(Comp(CK.DURATION, Parts(duration = q.span), i, q.end + 1, 2))
-            // a quantity said after "di": "riunione di due ore", "une réunion de deux heures"
+            // Chinese: 看孩子两个小时 (a quantity not followed by 后)
+            if (lang == Lang.ZH && !has(q.end, T.IN_POST) && !has(q.end, T.AFTER) && !has(q.end, T.BEFORE) && i > 0 &&
+                !has(i - 1, T.IN_PRE) && (q.span.hasTime) && u[i - 1].senses.isEmpty()) {
+                cands.add(Comp(CK.DURATION, Parts(duration = q.span), i, q.end, 1))
+            }
         }
         return cands.maxByOrNull { it.e }
     }
@@ -991,8 +1016,8 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
                     withAnchor(if (u[k].text == "week") Span(weeks = 1) else Span(weeks = 2), pt, i, k + 1, false); return@run
                 }
             }
-            if (has(k, T.IN_PRE) && (lang == Lang.ES || lang == Lang.FR) && (card(k + 1) == 8 || card(k + 1) == 15) && sense(k + 2, T.UNIT) == null) {
-                withAnchor(Span(weeks = if (card(k + 1) == 8) 1 else 2), pt, i, k + 2, false); return@run
+            if (has(k, T.IN_PRE) && (lang == Lang.ES || lang == Lang.FR) && (card(k + 1) == 8 || card(k + 1) == 15) && (sense(k + 2, T.UNIT) == null || sense(k + 2, T.UNIT)?.v == Un.DAY)) {
+                withAnchor(Span(weeks = if (card(k + 1) == 8) 1 else 2), pt, i, if (sense(k + 2, T.UNIT) != null) k + 3 else k + 2, false); return@run
             }
             if (has(k, T.IN_PRE) && lang != Lang.EN) {
                 val q = qtyAt(k + 1)
@@ -1017,15 +1042,18 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
         if (opener != null && (has(j, T.THE) || has(j, T.ARTCLOCK)) && !has(j, T.NUM)) j++
         val a = pointAt(j, true) ?: rangeNum(j) ?: return null
         var k = a.e
+        if (k >= n) return null
+        // "à midi", "a mezzogiorno" as the second end
+        val noonEnd = isNoonPhrase(k) && u[k].text.split(' ').first() in setOf("a", "al", "to", "um", "bis", "till", "until", "fino")
         val sepOk = when (opener) {
             T.BETWEEN -> has(k, T.AND) || has(k, T.TORANGE) && lang == Lang.ZH
-            else -> has(k, T.TORANGE) || has(k, T.UNTIL)
+            else -> has(k, T.TORANGE) || has(k, T.UNTIL) || noonEnd
         }
         if (!sepOk) return null
         val dash = u[k].kind == K.DASH
-        k++
+        if (!noonEnd) k++
         if (has(k, T.THE) && !has(k, T.NUM) || has(k, T.ARTCLOCK) && !has(k, T.NUM)) k++
-        val b = pointAt(k, true) ?: rangeNum(k) ?: return null
+        val b = (if (noonEnd) pointAt(k, true)?.let { pv -> if (pv.parts.clock == null && pv.parts.partOfDay == "noon") PointV(Parts(clock = "12"), pv.s, pv.e, 2) else if (pv.parts.clock == null && pv.parts.partOfDay == "midnight") PointV(Parts(clock = "0"), pv.s, pv.e, 2) else pv } else pointAt(k, true)) ?: rangeNum(k) ?: return null
         if (opener == null && !dash) {
             // without "from" or "between", both ends must clearly be times or days of the same kind
             val ok = (a.parts.clock != null && b.parts.clock != null && a.strength >= 1 && b.strength >= 1 && (a.strength == 2 || b.strength == 2)) ||
