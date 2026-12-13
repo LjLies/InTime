@@ -212,6 +212,7 @@ object LexDe {
         add(T.CLAUSE, "dass", "weil", "da", "damit", "wo", "wenn")
         add(T.AM, "a m")
         add(T.PM, "pm", "p m")
+        add(T.LATER, "eines abends", "eines tages", "irgendwann mal", "irgendwann abends")
         add(T.ABOUTNUM, "etwa", "ungefahr", "circa", "rund", "zirka", "ca")
     }
 }

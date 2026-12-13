@@ -206,6 +206,8 @@ object LexEs {
         add(T.CLAUSE, "que", "porque", "ya que", "donde", "cuando")
         add(T.AM, "am", "a m")
         add(T.PM, "pm", "p m")
+        add(S(T.DAYREL, 2), "pasa do manana", "pasado man ana", "pasado mana")
+        add(T.LATER, "uno de estos dias", "una de estas noches", "una de estas tardes", "una noche de estas", "cualquier noche")
         add(T.ABOUTNUM, "unos", "unas", "aproximadamente", "como", "cerca de", "alrededor de", "sobre")
     }
 }

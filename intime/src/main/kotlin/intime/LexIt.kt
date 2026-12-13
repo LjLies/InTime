@@ -232,6 +232,8 @@ object LexIt {
         add(T.CLAUSE, "che", "perche", "dato che", "visto che", "siccome", "dove", "quando")
         add(T.AM, "am", "a m")
         add(T.PM, "pm", "p m")
+        unit(Un.HOUR, "dore", "dora")
+        add(T.LATER, "una di queste sere", "una di queste mattine", "una di queste notti", "uno di questi pomeriggi", "una sera di queste", "un giorno di questi", "prima o dopo")
         add(T.ABOUTNUM, "circa", "verso", "intorno")
     }
 }

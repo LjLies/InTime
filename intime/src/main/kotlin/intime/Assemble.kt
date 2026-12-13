@@ -141,6 +141,12 @@ object Assembler {
             val sc = score(cl)
             if (sc > bestScore + 0.01) { best = cl; bestScore = sc }
         }
+        // "I waited two hours yesterday": nothing to remind
+        val past = comps0.any { it.kind == CK.VOID && it.strength >= 1 }
+        if (past && best.parts.day == null && best.parts.clock == null && best.parts.anchor == null &&
+            best.comps.all { it.kind == CK.DURATION || it.strength == 0 || it.kind == CK.IN && it.strength < 2 }) {
+            return Assembled(Parts(), 0.0, -1, -1)
+        }
         var parts = best.parts
         // the reminder's clock with the day said earlier: "domani il treno è alle 7, ricordami alle 6"
         if (parts.day == null && parts.inSpan == null && parts.anchor == null && parts.clock != null) {
@@ -216,6 +222,8 @@ object Assembler {
         val u = p.until
         if (u != null) {
             var un = normalize(u)
+            if (un.partOfDay == "midnight" && un.clock == null && un.day != null && (un.day == p.day || p.day == null && un.day == "today")) un = un.copy(day = null)
+            if (un.partOfDay == "midnight" && un.clock == null) { p = p.copy(until = un); return p.let { q -> q.anchor?.let { q.copy(anchor = normalize(it)) } ?: q } }
             if (un.day == null && un.anchor == null && un.inSpan == null && (un.clock != null || un.partOfDay != null) && p.day != null) {
                 un = un.copy(day = p.day)
             }

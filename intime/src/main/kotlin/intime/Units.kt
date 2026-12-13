@@ -16,6 +16,14 @@ class U(
 }
 
 object Tagger {
+    private val COMMON_FILLERS = setOf("uhm", "uh", "umm", "hmm", "mmm", "mm", "ehm", "ehh", "eh", "uhh", "hm", "ah", "ahm")
+    private val FILLERS = mapOf(
+        Lang.EN to COMMON_FILLERS + setOf("um", "er", "erm"),
+        Lang.IT to COMMON_FILLERS + setOf("ehmm", "boh"),
+        Lang.DE to COMMON_FILLERS + setOf("aehm", "ahm", "ohm", "hmm", "ah"),
+        Lang.FR to COMMON_FILLERS + setOf("euh", "heu", "bah", "ben", "euhh"),
+        Lang.ES to COMMON_FILLERS + setOf("em", "este", "pues"),
+    )
     /** Turns raw tokens into units for one language, by longest phrase match in its lexicon. */
     fun tag(toks: List<Tok>, lang: Lang): List<U> {
         if (lang == Lang.ZH) return tagZh(toks)
@@ -23,9 +31,11 @@ object Tagger {
         val out = ArrayList<U>()
         var i = 0
         val n = toks.size
+        val fill = FILLERS[lang] ?: emptySet()
         while (i < n) {
             val t = toks[i]
             if (t.kind == K.PUNCT) { out.add(U(t.text, i, i + 1, t, emptyList())); i++; continue }
+            if (t.kind == K.WORD && t.text in fill) { i++; continue }
             var matched = false
             val maxL = minOf(lx.maxLen, n - i)
             for (len in maxL downTo 1) {

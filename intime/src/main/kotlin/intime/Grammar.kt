@@ -25,6 +25,9 @@ data class QtyV(val span: Span, val end: Int, val strength: Int = 2)
 class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: Boolean) {
     val n = u.size
 
+    /** While reading the first end of "from X to Y", "X to Y" is not a minute-first time. */
+    private var rangeStart = false
+
     /** Dates said as an evening ("New Year's Eve", "Silvester"): a clock 1-11 on them is pm. */
     val eveDays = HashSet<String>()
 
@@ -193,7 +196,7 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
                     if (plausibleMin && !has(j, T.HALF) || has(j, T.HALF) && lang == Lang.EN) add(mk(h % 24, mv, k2 + 1, 2))
                 }
             }
-            if (has(k, T.TO) && !has(j, T.HALF) && mv in 1..30 && plausibleMin) {
+            if (has(k, T.TO) && !has(j, T.HALF) && mv in 1..30 && plausibleMin && !rangeStart) {
                 val itOk = lang != Lang.IT || has(j, T.QUARTER) || has(j + 1, T.QUARTER) || (j > 0 && has(j - 1, T.MANCANO))
                 val esOk = lang != Lang.ES || u[k].text.startsWith("para")
                 val frOk = lang != Lang.FR
@@ -359,9 +362,17 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
             (lang == Lang.FR && (u[j].text == "tot" || u[j].text == "diner" || u[j].text == "dejeuner")) ||
             (lang == Lang.DE && (u[j].text == "fruh"))
         if (u[j].text == "morning" && i > 0 && u[i - 1].text == "good") return null
+        if (u[j].text in MEALS && j == i) {
+            val p = Parts(partOfDay = Pod.NAMES[pod])
+            return p to Comp(CK.POINT, p, i, j + 1, 0)
+        }
         val p = Parts(day = day, partOfDay = Pod.NAMES[pod])
         return p to Comp(CK.POINT, p, i, j + 1, if (weak) 1 else 2)
     }
+
+    private val MEALS = setOf("lunch", "dinner", "supper", "breakfast", "pranzo", "cena", "colazione", "diner", "dejeuner",
+        "petit dejeuner", "comida", "la comida", "almuerzo", "desayuno", "la cena", "abendessen", "mittagessen", "fruhstuck",
+        "abendbrot", "merienda", "merenda", "gouter", "aperitivo", "apero", "午饭", "晚饭", "早饭", "早餐", "午餐", "晚餐", "中饭")
 
     fun dayRelName(v: Int): String? = when (v) {
         0 -> "today"; 1 -> "tomorrow"; 2 -> "the day after tomorrow"; else -> null
@@ -736,7 +747,8 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
                 }
                 break
             }
-            // a clock right after a range-like "to"/"alle" is handled by ranges
+            if (parts.clock != null && best.first.clock == null && best.first.partOfDay in setOf("noon", "midnight") && best.first.day == null) break
+            if (rangeStart && parts.clock != null && best.first.clock == null && best.first.day == null && isNoonPhrase(j)) break
             val merged = Merge.merge(parts, best.first) ?: break
             // a weak clock after a strong one (6 30 handled in core) is not merged
             parts = merged
@@ -810,6 +822,7 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
                 else if (has(k, T.HALF) && sense(k + 1, T.UNIT) != null) { halves += 1; k += 1 }
             }
             has(j, T.ART) -> { halves = 2; k = j + 1 }
+            lang == Lang.EN && u[j].text in setOf("to", "too") && j > 0 && has(j - 1, T.IN_PRE) && sense(j + 1, T.UNIT) != null -> { halves = 4; k = j + 1 }
             has(j, T.HALF) && (has(j + 1, T.ART) || has(j + 1, T.GE)) && sense(j + 2, T.UNIT) != null -> { halves = 1; k = j + 2 }
             has(j, T.HALF) && sense(j + 1, T.UNIT) != null && lang != Lang.EN -> { halves = 1; k = j + 1 }
             sense(j, T.UNIT) != null && has(j + 1, T.AND) && has(j + 2, T.HALF) -> { halves = 2; k = j; st = 1 }
@@ -1042,7 +1055,8 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
         if (has(j, T.FROM)) { opener = T.FROM; j++ }
         else if (has(j, T.BETWEEN)) { opener = T.BETWEEN; j++ }
         if (opener != null && (has(j, T.THE) || has(j, T.ARTCLOCK)) && !has(j, T.NUM)) j++
-        val a = pointAt(j, true) ?: rangeNum(j) ?: return null
+        rangeStart = opener != null
+        val a = try { pointAt(j, true) ?: rangeNum(j) } finally { rangeStart = false } ?: return null
         var k = a.e
         if (k >= n) return null
         // "à midi", "a mezzogiorno" as the second end
@@ -1055,7 +1069,7 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
         val dash = u[k].kind == K.DASH
         if (!noonEnd) k++
         if (has(k, T.THE) && !has(k, T.NUM) || has(k, T.ARTCLOCK) && !has(k, T.NUM)) k++
-        val b = (if (noonEnd) pointAt(k, true)?.let { pv -> if (pv.parts.clock == null && pv.parts.partOfDay == "noon") PointV(Parts(clock = "12"), pv.s, pv.e, 2) else if (pv.parts.clock == null && pv.parts.partOfDay == "midnight") PointV(Parts(clock = "0"), pv.s, pv.e, 2) else pv } else pointAt(k, true)) ?: rangeNum(k) ?: return null
+        val b = (if (noonEnd) pointAt(k, true)?.let { pv -> if (pv.parts.clock == null && pv.parts.partOfDay == "noon") PointV(Parts(clock = "12", day = pv.parts.day), pv.s, pv.e, 2) else if (pv.parts.clock == null && pv.parts.partOfDay == "midnight") PointV(Parts(clock = "0", day = pv.parts.day), pv.s, pv.e, 2) else pv } else pointAt(k, true)) ?: rangeNum(k) ?: return null
         if (opener == null && !dash) {
             // without "from" or "between", both ends must clearly be times or days of the same kind
             val ok = (a.parts.clock != null && b.parts.clock != null && a.strength >= 1 && b.strength >= 1 && (a.strength == 2 || b.strength == 2)) ||
@@ -1082,6 +1096,7 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
             if (hb > 12 && ha in 1..11 && ha + 12 <= hb && sp.partOfDay == null) sp = sp.copy(clock = (ha + 12).toString() + sp.clock!!.substringAfter(':', "").let { if (it.isEmpty()) "" else ":$it" })
         }
         if (ep.day == null && sp.day != null && (ep.clock != null || ep.partOfDay != null)) ep = ep.copy(day = sp.day)
+        if (sp.day == null && ep.day != null && sp.clock != null && ep.clock != null && sp.anchor == null && sp.inSpan == null) sp = sp.copy(day = ep.day)
         val parts = sp.copy(until = ep)
         return Comp(CK.RANGE, parts, i, b.e, 2)
     }

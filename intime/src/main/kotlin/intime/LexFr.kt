@@ -185,6 +185,7 @@ object LexFr {
         add(T.CLAUSE, "que", "qu", "parce que", "car", "puisque", "ou", "quand")
         add(T.AM, "am", "a m")
         add(T.PM, "pm", "p m")
+        add(T.LATER, "un de ces soirs", "un de ces matins", "un soir", "un de ces quatre matins")
         add(T.ABOUTNUM, "environ", "a peu pres", "vers")
     }
 }
