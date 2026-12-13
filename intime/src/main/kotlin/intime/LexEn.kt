@@ -177,6 +177,7 @@ object LexEn {
         add(T.MONTHREL, "next month", "the next month", "the following month")
         add(T.DAYW, "day", "the day", "a day")
         add(T.CORRECT, "no", "nope", "no wait", "wait", "sorry", "i mean", "actually", "no actually", "or rather", "make that", "scratch that", "no no", "correction", "no sorry", "wait no", "hang on", "no make it", "rather", "change that to", "change it to", "let s say", "lets say")
+        add(T.CLAUSE, "that", "because", "since", "so that", "where", "when i", "cause")
         add(T.ABOUTNUM, "about", "around", "approximately", "roughly")
         add(T.HALFOF, "half of")
         add(T.LATE, "late", "later in the", "toward the end of the")

@@ -106,6 +106,7 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
         if (has(j, T.ART) && (has(j + 1, T.QUARTER) || has(j + 1, T.HALF))) j++
         if (has(j, T.THE) && has(j + 1, T.QUARTER)) j++
         if (has(j, T.THREEQ)) return 45 to j + 1
+        u[j].tok?.let { t -> if (t.kind == K.SLASH && t.c < 0) when (t.a * 10 + t.b) { 12 -> return 30 to j + 1; 14 -> return 15 to j + 1; 34 -> return 45 to j + 1 } }
         if (has(j, T.QUARTER) && !has(j, T.NUM)) return 15 to j + 1
         if (allowHalf && has(j, T.HALF)) return 30 to j + 1
         if (has(j, T.ZERO) && card(j + 1)?.let { it in 1..9 } == true) {
@@ -620,7 +621,7 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
                     val ordinal = isOrd(k)
                     val article = hadArt || k > j
                     val follows = has(k + 1, T.UNIT) || has(k + 1, T.OCLOCK) || has(k + 1, T.PAST) || has(k + 1, T.MINUS) ||
-                        has(k + 1, T.PM) || has(k + 1, T.AM) || has(k + 1, T.TO) || has(k + 1, T.AND) && lang == Lang.IT ||
+                        has(k + 1, T.PM) || has(k + 1, T.AM) || has(k + 1, T.TO) && lang !in setOf(Lang.IT, Lang.ES, Lang.FR) || has(k + 1, T.AND) && lang == Lang.IT ||
                         u[k].kind == K.TIME || u[k].kind == K.PAIR || has(k + 1, T.POD)
                     val prevAt = i > 0 && (has(i - 1, T.AT) || has(i - 1, T.ARTCLOCK)) && !hadArt
                     val allowed = when (lang) {

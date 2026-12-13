@@ -81,7 +81,9 @@ object Assembler {
             var p = c.parts
             if (c.kind == CK.NOW && comps.size > 1) continue
             val cl = cur
-            if (cl != null) {
+            // "remind me at 5 that tomorrow I have the dentist": a new clause is a new time
+            val clause = cl != null && (cl.e until c.s).any { g.has(it, T.CLAUSE) }
+            if (cl != null && !clause) {
                 // "domani fino alle 5": the until takes the start's day
                 val m = Merge.merge(cl.parts, p)
                 if (m != null && c.s - cl.e <= 12) {

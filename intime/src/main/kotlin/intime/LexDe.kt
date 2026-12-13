@@ -209,6 +209,7 @@ object LexDe {
         add(T.EVE, "vorabend", "am vorabend", "abend vor", "am abend vor", "der abend vor", "tag vor", "am tag vor")
         add(T.VOID, "vor", "jeden", "jede", "jedes", "jeweils", "diese woche", "letzte woche", "taglich")
         add(T.CORRECT, "nein warte", "warte", "nein", "ich meine", "besser gesagt", "sorry", "quatsch", "korrektur", "doch nicht", "lieber", "nee", "ne warte", "moment", "halt", "oder besser", "sagen wir", "nein doch", "warte mal")
+        add(T.CLAUSE, "dass", "weil", "da", "damit", "wo", "wenn")
         add(T.ABOUTNUM, "etwa", "ungefahr", "circa", "rund", "zirka", "ca")
     }
 }

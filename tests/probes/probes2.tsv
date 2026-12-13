@@ -1,0 +1,147 @@
+it	alle diciassette e quarantacinque	{"clock":"17:45"}
+it	verso le sette e mezza di sera	{"clock":"7:30","part_of_day":"evening"}
+it	fra un'ora e un quarto	{"in":{"hours":1,"minutes":15}}
+it	tra due ore e mezza	{"in":{"hours":2,"minutes":30}}
+it	domani dopo pranzo	{"day":"tomorrow","part_of_day":"afternoon"}
+it	il 25 alle 10	{"day":"25/12","clock":"10"}
+it	giovedì 17 alle 9 e mezza	{"day":"17/12","clock":"9:30"}
+it	domenica prossima alle 11 di mattina	{"day":"sunday","clock":"11","part_of_day":"morning"}
+it	alle 21	{"clock":"21"}
+it	alle ventuno	{"clock":"21"}
+it	tra un mese	{"in":{"days":31}}
+it	martedì della settimana prossima	{"day":"15/12"}
+it	ricordami alle 5 che domani ho il dentista	{"clock":"5"}
+it	devo chiamare luca giovedì verso le tre del pomeriggio	{"day":"thursday","clock":"3","part_of_day":"afternoon"}
+it	domani sera tra le 8 e le 9	{"day":"tomorrow","clock":"8","part_of_day":"evening","until":{"day":"tomorrow","clock":"9","part_of_day":"evening"}}
+it	ogni lunedì	{"day":"monday"}
+it	dopodomani all'ora di pranzo	{"day":"the day after tomorrow","part_of_day":"noon"}
+it	alle 6 meno un quarto	{"clock":"5:45"}
+it	alle sei meno venti di mattina	{"clock":"5:40","part_of_day":"morning"}
+it	fra quarantacinque minuti	{"in":{"minutes":45}}
+it	fra un paio di giorni	{"in":{"days":2}}
+it	tra qualche minuto	{"in":{"minutes":3}}
+it	alle 10 e 1/2	{"clock":"10:30"}
+it	a pranzo domani	{"day":"tomorrow","part_of_day":"noon"}
+it	stasera dopo cena	{"day":"today","part_of_day":"evening"}
+it	sabato 19 dicembre alle 20	{"day":"19/12","clock":"20"}
+it	lunedì 4 gennaio	{"day":"04/01"}
+it	il 2 gennaio	{"day":"02/01"}
+it	alle 7 domani	{"day":"tomorrow","clock":"7"}
+it	ore 15	{"clock":"15"}
+it	alle ore 15 e 30	{"clock":"15:30"}
+en	at 8 tonight	{"day":"today","clock":"8","part_of_day":"evening"}
+en	8 this evening	{"day":"today","clock":"8","part_of_day":"evening"}
+en	this coming saturday	{"day":"saturday"}
+en	on saturday the 19th	{"day":"19/12"}
+en	tuesday the 22nd at 3	{"day":"22/12","clock":"3"}
+en	in a month	{"in":{"days":31}}
+en	next tuesday at half past 3 in the afternoon	{"day":"tuesday","clock":"3:30","part_of_day":"afternoon"}
+en	between 9 and 10 tomorrow morning	{"day":"tomorrow","clock":"9","part_of_day":"morning","until":{"day":"tomorrow","clock":"10","part_of_day":"morning"}}
+en	after lunch tomorrow	{"day":"tomorrow","part_of_day":"afternoon"}
+en	in 2 and a half hours	{"in":{"hours":2,"minutes":30}}
+en	in two hours and fifteen minutes	{"in":{"hours":2,"minutes":15}}
+en	quarter past ten tomorrow	{"day":"tomorrow","clock":"10:15"}
+en	seventeen forty five	{"clock":"17:45"}
+en	1500 hours	{"clock":"15"}
+en	at 3pm sharp on thursday	{"day":"thursday","clock":"15"}
+en	thursday at 3 pm	{"day":"thursday","clock":"15"}
+en	tomorrow 8am	{"day":"tomorrow","clock":"8","part_of_day":"morning"}
+en	at 11 at night	{"clock":"23"}
+en	ok so remind me in like 20 minutes to check the oven	{"in":{"minutes":20}}
+en	every day at 7	{"clock":"7"}
+en	sometime next week	{"day":"next week"}
+en	the first of january	{"day":"01/01"}
+en	on the twenty third	{"day":"23/12"}
+en	at eleven thirty	{"clock":"11:30"}
+en	at ten forty five	{"clock":"10:45"}
+en	at 7 30 tomorrow	{"day":"tomorrow","clock":"7:30"}
+en	midnight tonight	{"part_of_day":"midnight"}
+en	christmas morning	{"day":"25/12","part_of_day":"morning"}
+en	in 3 hours	{"in":{"hours":3}}
+en	the morning after tomorrow	{"day":"the day after tomorrow","part_of_day":"morning"}
+en	two days before christmas	{"day":"23/12"}
+en	3 days from now	{"in":{"days":3}}
+de	um 21 Uhr	{"clock":"21"}
+de	um einundzwanzig Uhr	{"clock":"21"}
+de	um siebzehn Uhr fünfundvierzig	{"clock":"17:45"}
+de	um 7 Uhr morgens	{"clock":"7","part_of_day":"morning"}
+de	morgen Abend um 9	{"day":"tomorrow","clock":"9","part_of_day":"evening"}
+de	Donnerstag früh	{"day":"thursday","part_of_day":"morning"}
+de	Dienstag nächste Woche	{"day":"15/12"}
+de	in zweieinhalb Stunden	{"in":{"hours":2,"minutes":30}}
+de	in einer Stunde	{"in":{"hours":1}}
+de	in fünf Minuten	{"in":{"minutes":5}}
+de	am Montag um Viertel nach zehn	{"day":"monday","clock":"10:15"}
+de	um 14:30	{"clock":"14:30"}
+de	heute Nachmittag um drei	{"day":"today","clock":"3","part_of_day":"afternoon"}
+de	morgen Vormittag	{"day":"tomorrow","part_of_day":"morning"}
+de	zwischen 9 und 10 Uhr	{"clock":"9","until":{"clock":"10"}}
+de	am 3. Januar	{"day":"03/01"}
+de	am ersten Januar	{"day":"01/01"}
+de	nächsten Freitag um halb drei	{"day":"friday","clock":"2:30"}
+de	bis heute Abend	{"until":{"day":"today","part_of_day":"evening"}}
+de	ab 8 Uhr	{"clock":"8"}
+de	in ein paar Stunden	{"in":{"hours":2}}
+de	übermorgen Nachmittag	{"day":"the day after tomorrow","part_of_day":"afternoon"}
+de	am Samstag Vormittag um 10	{"day":"saturday","clock":"10","part_of_day":"morning"}
+de	kurz vor acht	{"clock":"8"}
+de	um viertel acht	{"clock":"7:15"}
+de	morgen um die gleiche Zeit	{"day":"tomorrow","same_time":true}
+fr	mardi matin à 9h30	{"day":"tuesday","clock":"9:30","part_of_day":"morning"}
+fr	jeudi 17 à 14h	{"day":"17/12","clock":"14"}
+fr	dans 2 heures	{"in":{"hours":2}}
+fr	d'ici une heure	{"in":{"hours":1}}
+fr	après-demain soir	{"day":"the day after tomorrow","part_of_day":"evening"}
+fr	à dix-sept heures quarante-cinq	{"clock":"17:45"}
+fr	à neuf heures et quart	{"clock":"9:15"}
+fr	demain vers midi	{"day":"tomorrow","part_of_day":"noon"}
+fr	samedi prochain à 10 heures	{"day":"saturday","clock":"10"}
+fr	dans dix minutes	{"in":{"minutes":10}}
+fr	dans deux heures et demie	{"in":{"hours":2,"minutes":30}}
+fr	demain à 7 heures du matin	{"day":"tomorrow","clock":"7","part_of_day":"morning"}
+fr	à 15 h 30	{"clock":"15:30"}
+fr	le 3 janvier à 10h	{"day":"03/01","clock":"10"}
+fr	ce week-end	{"day":"saturday"}
+fr	jusqu'à 18 heures	{"until":{"clock":"18"}}
+fr	dans un mois	{"in":{"days":31}}
+fr	vendredi en fin d'après-midi	{"day":"friday","part_of_day":"afternoon"}
+fr	à 20 heures pile	{"clock":"20"}
+fr	à une heure	{"clock":"1"}
+fr	dans une heure	{"in":{"hours":1}}
+es	el martes a las 9 y media de la mañana	{"day":"tuesday","clock":"9:30","part_of_day":"morning"}
+es	el jueves 17 a las 14	{"day":"17/12","clock":"14"}
+es	el sábado por la noche	{"day":"saturday","part_of_day":"evening"}
+es	mañana temprano	{"day":"tomorrow","part_of_day":"morning"}
+es	en 2 horas	{"in":{"hours":2}}
+es	dentro de un par de días	{"in":{"days":2}}
+es	a las diecisiete cuarenta y cinco	{"clock":"17:45"}
+es	a las 5 y cuarto de la tarde	{"clock":"5:15","part_of_day":"afternoon"}
+es	el viernes que viene a las 10	{"day":"friday","clock":"10"}
+es	pasado mañana por la tarde	{"day":"the day after tomorrow","part_of_day":"afternoon"}
+es	en diez minutos	{"in":{"minutes":10}}
+es	en una hora	{"in":{"hours":1}}
+es	en dos horas y media	{"in":{"hours":2,"minutes":30}}
+es	a las 20:30	{"clock":"20:30"}
+es	mañana al mediodía	{"day":"tomorrow","part_of_day":"noon"}
+es	hasta las ocho	{"until":{"clock":"8"}}
+es	entre las 3 y las 5	{"clock":"3","until":{"clock":"5"}}
+es	el 3 de enero	{"day":"03/01"}
+es	dentro de un mes	{"in":{"days":31}}
+es	a las doce de la noche	{"clock":"0"}
+es	a las tres de la madrugada	{"clock":"3","part_of_day":"morning"}
+zh	后天晚上七点	{"day":"the day after tomorrow","clock":"7","part_of_day":"evening"}
+zh	下个月五号	{"day":"05/01"}
+zh	星期六上午十点	{"day":"saturday","clock":"10","part_of_day":"morning"}
+zh	过两天	{"in":{"days":2}}
+zh	大后天	{"anchor":{"day":"the day after tomorrow"},"in":{"days":1}}
+zh	两点半	{"clock":"2:30"}
+zh	晚上12点	{"clock":"0"}
+zh	明天上午9点半	{"day":"tomorrow","clock":"9:30","part_of_day":"morning"}
+zh	下午三点到五点	{"clock":"3","part_of_day":"afternoon","until":{"clock":"5","part_of_day":"afternoon"}}
+zh	二十分钟以后	{"in":{"minutes":20}}
+zh	一周后	{"in":{"weeks":1}}
+zh	这周六	{"day":"saturday"}
+zh	下周	{"day":"next week"}
+zh	周末	{"day":"saturday"}
+zh	八点四十五分	{"clock":"8:45"}
+zh	三刻钟后	{"in":{"minutes":45}}

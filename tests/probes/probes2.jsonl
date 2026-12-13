@@ -1,0 +1,147 @@
+{"id": "p-1", "lang": "it", "text": "alle diciassette e quarantacinque", "now": "2026-12-13T15:20", "expected": {"clock": "17:45"}}
+{"id": "p-2", "lang": "it", "text": "verso le sette e mezza di sera", "now": "2026-12-13T15:20", "expected": {"clock": "7:30", "part_of_day": "evening"}}
+{"id": "p-3", "lang": "it", "text": "fra un'ora e un quarto", "now": "2026-12-13T15:20", "expected": {"in": {"hours": 1, "minutes": 15}}}
+{"id": "p-4", "lang": "it", "text": "tra due ore e mezza", "now": "2026-12-13T15:20", "expected": {"in": {"hours": 2, "minutes": 30}}}
+{"id": "p-5", "lang": "it", "text": "domani dopo pranzo", "now": "2026-12-13T15:20", "expected": {"day": "tomorrow", "part_of_day": "afternoon"}}
+{"id": "p-6", "lang": "it", "text": "il 25 alle 10", "now": "2026-12-13T15:20", "expected": {"day": "25/12", "clock": "10"}}
+{"id": "p-7", "lang": "it", "text": "giovedì 17 alle 9 e mezza", "now": "2026-12-13T15:20", "expected": {"day": "17/12", "clock": "9:30"}}
+{"id": "p-8", "lang": "it", "text": "domenica prossima alle 11 di mattina", "now": "2026-12-13T15:20", "expected": {"day": "sunday", "clock": "11", "part_of_day": "morning"}}
+{"id": "p-9", "lang": "it", "text": "alle 21", "now": "2026-12-13T15:20", "expected": {"clock": "21"}}
+{"id": "p-10", "lang": "it", "text": "alle ventuno", "now": "2026-12-13T15:20", "expected": {"clock": "21"}}
+{"id": "p-11", "lang": "it", "text": "tra un mese", "now": "2026-12-13T15:20", "expected": {"in": {"days": 31}}}
+{"id": "p-12", "lang": "it", "text": "martedì della settimana prossima", "now": "2026-12-13T15:20", "expected": {"day": "15/12"}}
+{"id": "p-13", "lang": "it", "text": "ricordami alle 5 che domani ho il dentista", "now": "2026-12-13T15:20", "expected": {"clock": "5"}}
+{"id": "p-14", "lang": "it", "text": "devo chiamare luca giovedì verso le tre del pomeriggio", "now": "2026-12-13T15:20", "expected": {"day": "thursday", "clock": "3", "part_of_day": "afternoon"}}
+{"id": "p-15", "lang": "it", "text": "domani sera tra le 8 e le 9", "now": "2026-12-13T15:20", "expected": {"day": "tomorrow", "clock": "8", "part_of_day": "evening", "until": {"day": "tomorrow", "clock": "9", "part_of_day": "evening"}}}
+{"id": "p-16", "lang": "it", "text": "ogni lunedì", "now": "2026-12-13T15:20", "expected": {"day": "monday"}}
+{"id": "p-17", "lang": "it", "text": "dopodomani all'ora di pranzo", "now": "2026-12-13T15:20", "expected": {"day": "the day after tomorrow", "part_of_day": "noon"}}
+{"id": "p-18", "lang": "it", "text": "alle 6 meno un quarto", "now": "2026-12-13T15:20", "expected": {"clock": "5:45"}}
+{"id": "p-19", "lang": "it", "text": "alle sei meno venti di mattina", "now": "2026-12-13T15:20", "expected": {"clock": "5:40", "part_of_day": "morning"}}
+{"id": "p-20", "lang": "it", "text": "fra quarantacinque minuti", "now": "2026-12-13T15:20", "expected": {"in": {"minutes": 45}}}
+{"id": "p-21", "lang": "it", "text": "fra un paio di giorni", "now": "2026-12-13T15:20", "expected": {"in": {"days": 2}}}
+{"id": "p-22", "lang": "it", "text": "tra qualche minuto", "now": "2026-12-13T15:20", "expected": {"in": {"minutes": 3}}}
+{"id": "p-23", "lang": "it", "text": "alle 10 e 1/2", "now": "2026-12-13T15:20", "expected": {"clock": "10:30"}}
+{"id": "p-24", "lang": "it", "text": "a pranzo domani", "now": "2026-12-13T15:20", "expected": {"day": "tomorrow", "part_of_day": "noon"}}
+{"id": "p-25", "lang": "it", "text": "stasera dopo cena", "now": "2026-12-13T15:20", "expected": {"day": "today", "part_of_day": "evening"}}
+{"id": "p-26", "lang": "it", "text": "sabato 19 dicembre alle 20", "now": "2026-12-13T15:20", "expected": {"day": "19/12", "clock": "20"}}
+{"id": "p-27", "lang": "it", "text": "lunedì 4 gennaio", "now": "2026-12-13T15:20", "expected": {"day": "04/01"}}
+{"id": "p-28", "lang": "it", "text": "il 2 gennaio", "now": "2026-12-13T15:20", "expected": {"day": "02/01"}}
+{"id": "p-29", "lang": "it", "text": "alle 7 domani", "now": "2026-12-13T15:20", "expected": {"day": "tomorrow", "clock": "7"}}
+{"id": "p-30", "lang": "it", "text": "ore 15", "now": "2026-12-13T15:20", "expected": {"clock": "15"}}
+{"id": "p-31", "lang": "it", "text": "alle ore 15 e 30", "now": "2026-12-13T15:20", "expected": {"clock": "15:30"}}
+{"id": "p-32", "lang": "en", "text": "at 8 tonight", "now": "2026-12-13T15:20", "expected": {"day": "today", "clock": "8", "part_of_day": "evening"}}
+{"id": "p-33", "lang": "en", "text": "8 this evening", "now": "2026-12-13T15:20", "expected": {"day": "today", "clock": "8", "part_of_day": "evening"}}
+{"id": "p-34", "lang": "en", "text": "this coming saturday", "now": "2026-12-13T15:20", "expected": {"day": "saturday"}}
+{"id": "p-35", "lang": "en", "text": "on saturday the 19th", "now": "2026-12-13T15:20", "expected": {"day": "19/12"}}
+{"id": "p-36", "lang": "en", "text": "tuesday the 22nd at 3", "now": "2026-12-13T15:20", "expected": {"day": "22/12", "clock": "3"}}
+{"id": "p-37", "lang": "en", "text": "in a month", "now": "2026-12-13T15:20", "expected": {"in": {"days": 31}}}
+{"id": "p-38", "lang": "en", "text": "next tuesday at half past 3 in the afternoon", "now": "2026-12-13T15:20", "expected": {"day": "tuesday", "clock": "3:30", "part_of_day": "afternoon"}}
+{"id": "p-39", "lang": "en", "text": "between 9 and 10 tomorrow morning", "now": "2026-12-13T15:20", "expected": {"day": "tomorrow", "clock": "9", "part_of_day": "morning", "until": {"day": "tomorrow", "clock": "10", "part_of_day": "morning"}}}
+{"id": "p-40", "lang": "en", "text": "after lunch tomorrow", "now": "2026-12-13T15:20", "expected": {"day": "tomorrow", "part_of_day": "afternoon"}}
+{"id": "p-41", "lang": "en", "text": "in 2 and a half hours", "now": "2026-12-13T15:20", "expected": {"in": {"hours": 2, "minutes": 30}}}
+{"id": "p-42", "lang": "en", "text": "in two hours and fifteen minutes", "now": "2026-12-13T15:20", "expected": {"in": {"hours": 2, "minutes": 15}}}
+{"id": "p-43", "lang": "en", "text": "quarter past ten tomorrow", "now": "2026-12-13T15:20", "expected": {"day": "tomorrow", "clock": "10:15"}}
+{"id": "p-44", "lang": "en", "text": "seventeen forty five", "now": "2026-12-13T15:20", "expected": {"clock": "17:45"}}
+{"id": "p-45", "lang": "en", "text": "1500 hours", "now": "2026-12-13T15:20", "expected": {"clock": "15"}}
+{"id": "p-46", "lang": "en", "text": "at 3pm sharp on thursday", "now": "2026-12-13T15:20", "expected": {"day": "thursday", "clock": "15"}}
+{"id": "p-47", "lang": "en", "text": "thursday at 3 pm", "now": "2026-12-13T15:20", "expected": {"day": "thursday", "clock": "15"}}
+{"id": "p-48", "lang": "en", "text": "tomorrow 8am", "now": "2026-12-13T15:20", "expected": {"day": "tomorrow", "clock": "8", "part_of_day": "morning"}}
+{"id": "p-49", "lang": "en", "text": "at 11 at night", "now": "2026-12-13T15:20", "expected": {"clock": "23"}}
+{"id": "p-50", "lang": "en", "text": "ok so remind me in like 20 minutes to check the oven", "now": "2026-12-13T15:20", "expected": {"in": {"minutes": 20}}}
+{"id": "p-51", "lang": "en", "text": "every day at 7", "now": "2026-12-13T15:20", "expected": {"clock": "7"}}
+{"id": "p-52", "lang": "en", "text": "sometime next week", "now": "2026-12-13T15:20", "expected": {"day": "next week"}}
+{"id": "p-53", "lang": "en", "text": "the first of january", "now": "2026-12-13T15:20", "expected": {"day": "01/01"}}
+{"id": "p-54", "lang": "en", "text": "on the twenty third", "now": "2026-12-13T15:20", "expected": {"day": "23/12"}}
+{"id": "p-55", "lang": "en", "text": "at eleven thirty", "now": "2026-12-13T15:20", "expected": {"clock": "11:30"}}
+{"id": "p-56", "lang": "en", "text": "at ten forty five", "now": "2026-12-13T15:20", "expected": {"clock": "10:45"}}
+{"id": "p-57", "lang": "en", "text": "at 7 30 tomorrow", "now": "2026-12-13T15:20", "expected": {"day": "tomorrow", "clock": "7:30"}}
+{"id": "p-58", "lang": "en", "text": "midnight tonight", "now": "2026-12-13T15:20", "expected": {"part_of_day": "midnight"}}
+{"id": "p-59", "lang": "en", "text": "christmas morning", "now": "2026-12-13T15:20", "expected": {"day": "25/12", "part_of_day": "morning"}}
+{"id": "p-60", "lang": "en", "text": "in 3 hours", "now": "2026-12-13T15:20", "expected": {"in": {"hours": 3}}}
+{"id": "p-61", "lang": "en", "text": "the morning after tomorrow", "now": "2026-12-13T15:20", "expected": {"day": "the day after tomorrow", "part_of_day": "morning"}}
+{"id": "p-62", "lang": "en", "text": "two days before christmas", "now": "2026-12-13T15:20", "expected": {"day": "23/12"}}
+{"id": "p-63", "lang": "en", "text": "3 days from now", "now": "2026-12-13T15:20", "expected": {"in": {"days": 3}}}
+{"id": "p-64", "lang": "de", "text": "um 21 Uhr", "now": "2026-12-13T15:20", "expected": {"clock": "21"}}
+{"id": "p-65", "lang": "de", "text": "um einundzwanzig Uhr", "now": "2026-12-13T15:20", "expected": {"clock": "21"}}
+{"id": "p-66", "lang": "de", "text": "um siebzehn Uhr fünfundvierzig", "now": "2026-12-13T15:20", "expected": {"clock": "17:45"}}
+{"id": "p-67", "lang": "de", "text": "um 7 Uhr morgens", "now": "2026-12-13T15:20", "expected": {"clock": "7", "part_of_day": "morning"}}
+{"id": "p-68", "lang": "de", "text": "morgen Abend um 9", "now": "2026-12-13T15:20", "expected": {"day": "tomorrow", "clock": "9", "part_of_day": "evening"}}
+{"id": "p-69", "lang": "de", "text": "Donnerstag früh", "now": "2026-12-13T15:20", "expected": {"day": "thursday", "part_of_day": "morning"}}
+{"id": "p-70", "lang": "de", "text": "Dienstag nächste Woche", "now": "2026-12-13T15:20", "expected": {"day": "15/12"}}
+{"id": "p-71", "lang": "de", "text": "in zweieinhalb Stunden", "now": "2026-12-13T15:20", "expected": {"in": {"hours": 2, "minutes": 30}}}
+{"id": "p-72", "lang": "de", "text": "in einer Stunde", "now": "2026-12-13T15:20", "expected": {"in": {"hours": 1}}}
+{"id": "p-73", "lang": "de", "text": "in fünf Minuten", "now": "2026-12-13T15:20", "expected": {"in": {"minutes": 5}}}
+{"id": "p-74", "lang": "de", "text": "am Montag um Viertel nach zehn", "now": "2026-12-13T15:20", "expected": {"day": "monday", "clock": "10:15"}}
+{"id": "p-75", "lang": "de", "text": "um 14:30", "now": "2026-12-13T15:20", "expected": {"clock": "14:30"}}
+{"id": "p-76", "lang": "de", "text": "heute Nachmittag um drei", "now": "2026-12-13T15:20", "expected": {"day": "today", "clock": "3", "part_of_day": "afternoon"}}
+{"id": "p-77", "lang": "de", "text": "morgen Vormittag", "now": "2026-12-13T15:20", "expected": {"day": "tomorrow", "part_of_day": "morning"}}
+{"id": "p-78", "lang": "de", "text": "zwischen 9 und 10 Uhr", "now": "2026-12-13T15:20", "expected": {"clock": "9", "until": {"clock": "10"}}}
+{"id": "p-79", "lang": "de", "text": "am 3. Januar", "now": "2026-12-13T15:20", "expected": {"day": "03/01"}}
+{"id": "p-80", "lang": "de", "text": "am ersten Januar", "now": "2026-12-13T15:20", "expected": {"day": "01/01"}}
+{"id": "p-81", "lang": "de", "text": "nächsten Freitag um halb drei", "now": "2026-12-13T15:20", "expected": {"day": "friday", "clock": "2:30"}}
+{"id": "p-82", "lang": "de", "text": "bis heute Abend", "now": "2026-12-13T15:20", "expected": {"until": {"day": "today", "part_of_day": "evening"}}}
+{"id": "p-83", "lang": "de", "text": "ab 8 Uhr", "now": "2026-12-13T15:20", "expected": {"clock": "8"}}
+{"id": "p-84", "lang": "de", "text": "in ein paar Stunden", "now": "2026-12-13T15:20", "expected": {"in": {"hours": 2}}}
+{"id": "p-85", "lang": "de", "text": "übermorgen Nachmittag", "now": "2026-12-13T15:20", "expected": {"day": "the day after tomorrow", "part_of_day": "afternoon"}}
+{"id": "p-86", "lang": "de", "text": "am Samstag Vormittag um 10", "now": "2026-12-13T15:20", "expected": {"day": "saturday", "clock": "10", "part_of_day": "morning"}}
+{"id": "p-87", "lang": "de", "text": "kurz vor acht", "now": "2026-12-13T15:20", "expected": {"clock": "8"}}
+{"id": "p-88", "lang": "de", "text": "um viertel acht", "now": "2026-12-13T15:20", "expected": {"clock": "7:15"}}
+{"id": "p-89", "lang": "de", "text": "morgen um die gleiche Zeit", "now": "2026-12-13T15:20", "expected": {"day": "tomorrow", "same_time": true}}
+{"id": "p-90", "lang": "fr", "text": "mardi matin à 9h30", "now": "2026-12-13T15:20", "expected": {"day": "tuesday", "clock": "9:30", "part_of_day": "morning"}}
+{"id": "p-91", "lang": "fr", "text": "jeudi 17 à 14h", "now": "2026-12-13T15:20", "expected": {"day": "17/12", "clock": "14"}}
+{"id": "p-92", "lang": "fr", "text": "dans 2 heures", "now": "2026-12-13T15:20", "expected": {"in": {"hours": 2}}}
+{"id": "p-93", "lang": "fr", "text": "d'ici une heure", "now": "2026-12-13T15:20", "expected": {"in": {"hours": 1}}}
+{"id": "p-94", "lang": "fr", "text": "après-demain soir", "now": "2026-12-13T15:20", "expected": {"day": "the day after tomorrow", "part_of_day": "evening"}}
+{"id": "p-95", "lang": "fr", "text": "à dix-sept heures quarante-cinq", "now": "2026-12-13T15:20", "expected": {"clock": "17:45"}}
+{"id": "p-96", "lang": "fr", "text": "à neuf heures et quart", "now": "2026-12-13T15:20", "expected": {"clock": "9:15"}}
+{"id": "p-97", "lang": "fr", "text": "demain vers midi", "now": "2026-12-13T15:20", "expected": {"day": "tomorrow", "part_of_day": "noon"}}
+{"id": "p-98", "lang": "fr", "text": "samedi prochain à 10 heures", "now": "2026-12-13T15:20", "expected": {"day": "saturday", "clock": "10"}}
+{"id": "p-99", "lang": "fr", "text": "dans dix minutes", "now": "2026-12-13T15:20", "expected": {"in": {"minutes": 10}}}
+{"id": "p-100", "lang": "fr", "text": "dans deux heures et demie", "now": "2026-12-13T15:20", "expected": {"in": {"hours": 2, "minutes": 30}}}
+{"id": "p-101", "lang": "fr", "text": "demain à 7 heures du matin", "now": "2026-12-13T15:20", "expected": {"day": "tomorrow", "clock": "7", "part_of_day": "morning"}}
+{"id": "p-102", "lang": "fr", "text": "à 15 h 30", "now": "2026-12-13T15:20", "expected": {"clock": "15:30"}}
+{"id": "p-103", "lang": "fr", "text": "le 3 janvier à 10h", "now": "2026-12-13T15:20", "expected": {"day": "03/01", "clock": "10"}}
+{"id": "p-104", "lang": "fr", "text": "ce week-end", "now": "2026-12-13T15:20", "expected": {"day": "saturday"}}
+{"id": "p-105", "lang": "fr", "text": "jusqu'à 18 heures", "now": "2026-12-13T15:20", "expected": {"until": {"clock": "18"}}}
+{"id": "p-106", "lang": "fr", "text": "dans un mois", "now": "2026-12-13T15:20", "expected": {"in": {"days": 31}}}
+{"id": "p-107", "lang": "fr", "text": "vendredi en fin d'après-midi", "now": "2026-12-13T15:20", "expected": {"day": "friday", "part_of_day": "afternoon"}}
+{"id": "p-108", "lang": "fr", "text": "à 20 heures pile", "now": "2026-12-13T15:20", "expected": {"clock": "20"}}
+{"id": "p-109", "lang": "fr", "text": "à une heure", "now": "2026-12-13T15:20", "expected": {"clock": "1"}}
+{"id": "p-110", "lang": "fr", "text": "dans une heure", "now": "2026-12-13T15:20", "expected": {"in": {"hours": 1}}}
+{"id": "p-111", "lang": "es", "text": "el martes a las 9 y media de la mañana", "now": "2026-12-13T15:20", "expected": {"day": "tuesday", "clock": "9:30", "part_of_day": "morning"}}
+{"id": "p-112", "lang": "es", "text": "el jueves 17 a las 14", "now": "2026-12-13T15:20", "expected": {"day": "17/12", "clock": "14"}}
+{"id": "p-113", "lang": "es", "text": "el sábado por la noche", "now": "2026-12-13T15:20", "expected": {"day": "saturday", "part_of_day": "evening"}}
+{"id": "p-114", "lang": "es", "text": "mañana temprano", "now": "2026-12-13T15:20", "expected": {"day": "tomorrow", "part_of_day": "morning"}}
+{"id": "p-115", "lang": "es", "text": "en 2 horas", "now": "2026-12-13T15:20", "expected": {"in": {"hours": 2}}}
+{"id": "p-116", "lang": "es", "text": "dentro de un par de días", "now": "2026-12-13T15:20", "expected": {"in": {"days": 2}}}
+{"id": "p-117", "lang": "es", "text": "a las diecisiete cuarenta y cinco", "now": "2026-12-13T15:20", "expected": {"clock": "17:45"}}
+{"id": "p-118", "lang": "es", "text": "a las 5 y cuarto de la tarde", "now": "2026-12-13T15:20", "expected": {"clock": "5:15", "part_of_day": "afternoon"}}
+{"id": "p-119", "lang": "es", "text": "el viernes que viene a las 10", "now": "2026-12-13T15:20", "expected": {"day": "friday", "clock": "10"}}
+{"id": "p-120", "lang": "es", "text": "pasado mañana por la tarde", "now": "2026-12-13T15:20", "expected": {"day": "the day after tomorrow", "part_of_day": "afternoon"}}
+{"id": "p-121", "lang": "es", "text": "en diez minutos", "now": "2026-12-13T15:20", "expected": {"in": {"minutes": 10}}}
+{"id": "p-122", "lang": "es", "text": "en una hora", "now": "2026-12-13T15:20", "expected": {"in": {"hours": 1}}}
+{"id": "p-123", "lang": "es", "text": "en dos horas y media", "now": "2026-12-13T15:20", "expected": {"in": {"hours": 2, "minutes": 30}}}
+{"id": "p-124", "lang": "es", "text": "a las 20:30", "now": "2026-12-13T15:20", "expected": {"clock": "20:30"}}
+{"id": "p-125", "lang": "es", "text": "mañana al mediodía", "now": "2026-12-13T15:20", "expected": {"day": "tomorrow", "part_of_day": "noon"}}
+{"id": "p-126", "lang": "es", "text": "hasta las ocho", "now": "2026-12-13T15:20", "expected": {"until": {"clock": "8"}}}
+{"id": "p-127", "lang": "es", "text": "entre las 3 y las 5", "now": "2026-12-13T15:20", "expected": {"clock": "3", "until": {"clock": "5"}}}
+{"id": "p-128", "lang": "es", "text": "el 3 de enero", "now": "2026-12-13T15:20", "expected": {"day": "03/01"}}
+{"id": "p-129", "lang": "es", "text": "dentro de un mes", "now": "2026-12-13T15:20", "expected": {"in": {"days": 31}}}
+{"id": "p-130", "lang": "es", "text": "a las doce de la noche", "now": "2026-12-13T15:20", "expected": {"clock": "0"}}
+{"id": "p-131", "lang": "es", "text": "a las tres de la madrugada", "now": "2026-12-13T15:20", "expected": {"clock": "3", "part_of_day": "morning"}}
+{"id": "p-132", "lang": "zh", "text": "后天晚上七点", "now": "2026-12-13T15:20", "expected": {"day": "the day after tomorrow", "clock": "7", "part_of_day": "evening"}}
+{"id": "p-133", "lang": "zh", "text": "下个月五号", "now": "2026-12-13T15:20", "expected": {"day": "05/01"}}
+{"id": "p-134", "lang": "zh", "text": "星期六上午十点", "now": "2026-12-13T15:20", "expected": {"day": "saturday", "clock": "10", "part_of_day": "morning"}}
+{"id": "p-135", "lang": "zh", "text": "过两天", "now": "2026-12-13T15:20", "expected": {"in": {"days": 2}}}
+{"id": "p-136", "lang": "zh", "text": "大后天", "now": "2026-12-13T15:20", "expected": {"anchor": {"day": "the day after tomorrow"}, "in": {"days": 1}}}
+{"id": "p-137", "lang": "zh", "text": "两点半", "now": "2026-12-13T15:20", "expected": {"clock": "2:30"}}
+{"id": "p-138", "lang": "zh", "text": "晚上12点", "now": "2026-12-13T15:20", "expected": {"clock": "0"}}
+{"id": "p-139", "lang": "zh", "text": "明天上午9点半", "now": "2026-12-13T15:20", "expected": {"day": "tomorrow", "clock": "9:30", "part_of_day": "morning"}}
+{"id": "p-140", "lang": "zh", "text": "下午三点到五点", "now": "2026-12-13T15:20", "expected": {"clock": "3", "part_of_day": "afternoon", "until": {"clock": "5", "part_of_day": "afternoon"}}}
+{"id": "p-141", "lang": "zh", "text": "二十分钟以后", "now": "2026-12-13T15:20", "expected": {"in": {"minutes": 20}}}
+{"id": "p-142", "lang": "zh", "text": "一周后", "now": "2026-12-13T15:20", "expected": {"in": {"weeks": 1}}}
+{"id": "p-143", "lang": "zh", "text": "这周六", "now": "2026-12-13T15:20", "expected": {"day": "saturday"}}
+{"id": "p-144", "lang": "zh", "text": "下周", "now": "2026-12-13T15:20", "expected": {"day": "next week"}}
+{"id": "p-145", "lang": "zh", "text": "周末", "now": "2026-12-13T15:20", "expected": {"day": "saturday"}}
+{"id": "p-146", "lang": "zh", "text": "八点四十五分", "now": "2026-12-13T15:20", "expected": {"clock": "8:45"}}
+{"id": "p-147", "lang": "zh", "text": "三刻钟后", "now": "2026-12-13T15:20", "expected": {"in": {"minutes": 45}}}
