@@ -228,6 +228,13 @@ object LexIt {
         add(S(T.WEEKLATER, 14), "a quindici")
         add(T.VOID, "fa", "ogni", "tutti i", "tutte le", "settimana scorsa", "questa settimana", "sta settimana",
             "settimana prossima scorsa", "l anno scorso", "ultimamente", "ieri")
+        // the other evening, a few days ago: something that happened
+        daypod(-1, Pod.EVENING, "l altra sera")
+        daypod(-1, Pod.MORNING, "l altra mattina")
+        daypod(-1, Pod.NIGHT, "l altra notte")
+        add(S(T.DAYREL, -1), "l altro giorno", "qualche giorno fa", "giorni fa", "tempo fa")
+        // amounts: a number before these is not a time ("300 euro", "for 4 people")
+        add(T.MEASURE, "euro", "dollari", "sterline", "%", "per cento", "percento", "chili", "chilo", "kg", "grammi", "etti", "etto", "litri", "litro", "metri", "metro", "km", "chilometri", "centimetri", "cm", "persone", "anni", "gradi", "volte", "pezzi", "piano", "pagine", "pagina", "posti", "punti", "giri", "voti")
         add(T.CORRECT, "no", "no no no", "no aspetta", "aspetta", "anzi", "cioe", "scusa", "volevo dire", "o meglio", "no no", "no scusa", "pardon", "correggo", "anzi no", "no anzi", "aspetta no", "facciamo", "diciamo", "no facciamo", "meglio", "anzi facciamo", "no volevo dire", "ho sbagliato", "mi correggo", "no cioe")
         add(T.CLAUSE, "che", "perche", "dato che", "visto che", "siccome", "dove", "quando")
         add(T.AM, "am", "a m")
@@ -235,7 +242,7 @@ object LexIt {
         unit(Un.HOUR, "dore", "dora")
         add(T.LATER, "una di queste sere", "una di queste mattine", "una di queste notti", "uno di questi pomeriggi", "una sera di queste", "un giorno di questi", "prima o dopo")
         add(T.ADJ, "buona", "buon", "scarsa", "abbondante", "piccola", "piccolo", "breve", "intera", "intero", "altra", "altro")
-        add(T.NOWIS, "sono le", "e l una", "adesso sono le", "ora sono le", "che sono le", "gia le", "sono gia le")
+        add(T.NOWIS, "sono le", "e l una", "è l una", "adesso sono le", "ora sono le", "che sono le", "gia le", "sono gia le")
         add(T.ABOUTNUM, "circa", "verso", "intorno")
     }
 }

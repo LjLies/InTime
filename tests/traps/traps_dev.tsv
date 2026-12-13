@@ -1,0 +1,106 @@
+# A past time said as today is fine here: the app treats a time already over as not a reminder's.
+it	Ricordami che il 25 dicembre è Natale.	{"day":"25/12"}	il 25 dicembre
+it	Ricordami che il 25 dicembre facciamo un pranzo.	{"day":"25/12"}	il 25 dicembre
+it	Ho comprato un panettone a 15 euro, ricordami domani di mangiarlo.	{"day":"tomorrow"}	domani
+it	Ricordami di comprare 3 chili di patate.	{}	
+it	Ricordami di chiamare Natale, il mio vicino.	{}	
+it	Ricordami di scrivere a Pasquale per la cena.	{} || {"part_of_day":"evening"}	 || per la cena || la cena || cena
+it	Domani chiama la signora Sabato per l'affitto.	{"day":"tomorrow"}	Domani
+it	Ricordami di comprare il Sole 24 Ore.	{}	
+it	Ricordami di guardare il film Mezzanotte a Parigi.	{}	
+it	Ricordami che l'ufficio è al quarto piano.	{}	
+it	Ricordami di leggere la seconda pagina del contratto.	{}	
+it	Secondo Marco la riunione è inutile, ricordami di parlargliene.	{}	
+it	Ricordami che il mio numero di stanza è il 214.	{}	
+it	Ricordami che la password inizia con 7 e finisce con 3.	{}	
+it	Ricordami che Luca ha 8 anni e Sara 10.	{}	
+it	Ricordami di pagare l'IMU, sono 300 euro.	{}	
+it	Ricordami che abito in via Roma 12.	{}	
+it	Ricordami di prendere il 64 per andare in centro.	{}	
+it	Ricordami di comprare un iPhone 15.	{}	
+it	Ricordami che la Juve ha vinto 3 a 1.	{}	
+it	Ricordami di fare 20 flessioni ogni mattina.	{} || {"part_of_day":"morning"}	 || ogni mattina || mattina
+it	Ieri alle 5 ho visto Marco, ricordami di richiamarlo.	{}	
+it	Stamattina alle 7 è suonata la sveglia, ricordami di cambiarla.	{} || {"day":"today","clock":"7","part_of_day":"morning"}	 || Stamattina alle 7
+it	La settimana scorsa sono andato dal medico, ricordami di prenotare la prossima visita.	{}	
+it	Il negozio apre alle 9, ricordami di andarci.	{} || {"clock":"9"}	 || alle 9
+it	Mio fratello arriva alle 8 ma ricordami alle 7 di preparare la stanza.	{"clock":"7"}	alle 7
+it	È da un'ora che aspetto il tecnico, ricordami di lamentarmi.	{}	
+it	Ricordami di comprare mezza forma di parmigiano.	{}	
+it	Ricordami di comprare un quarto di prosciutto.	{}	
+it	Ricordami di fare una pausa ogni tanto.	{}	
+it	Ricordami che il treno è un Frecciarossa e parte alle 10 e 20.	{"clock":"10:20"}	alle 10 e 20
+it	Ricordami di invitare 6 persone a cena sabato.	{"day":"saturday","part_of_day":"evening"} || {"day":"saturday"}	a cena sabato || cena sabato || sabato
+it	Ricordami di dare 2 pastiglie al cane dopo cena.	{"part_of_day":"evening"} || {"part_of_day":"night"}	dopo cena
+it	Dall'oggi al domani hanno cambiato tutto, ricordami di chiedere perché.	{}	
+it	Ricordami che prima o poi devo sistemare la cantina.	{}	
+it	Ricordami di comprare il giornale di domenica stamattina.	{"day":"today","part_of_day":"morning"}	stamattina	2026-12-13T07:00
+it	Ricordami domani alle 9 di chiamare l'idraulico, è un'ora che perde il rubinetto.	{"day":"tomorrow","clock":"9"}	domani alle 9
+it	Domani alle 9 chiama il dentista e poi fai la spesa per 4 persone.	{"day":"tomorrow","clock":"9"}	Domani alle 9
+it	Venerdì alle 6 porta i bambini a calcio, la partita finisce alle 8.	{"day":"friday","clock":"6"}	Venerdì alle 6
+it	Ricordami alle 18 che è il compleanno di Giulia e compie 30 anni.	{"clock":"18"}	alle 18
+it	Tra 10 minuti spegni il forno, ci sono 200 gradi.	{"in":{"minutes":10}}	Tra 10 minuti
+it	Ricordami di chiamare la nonna una di queste sere.	{}	
+it	Ricordami lunedì di portare 2 euro per il caffè.	{"day":"monday"}	lunedì
+it	Il 2 giugno è la festa della Repubblica, ricordami di esporre la bandiera.	{"day":"02/06"}	Il 2 giugno
+it	Ricordami di finire i 3 capitoli entro venerdì sera.	{"day":"friday","part_of_day":"evening"}	venerdì sera
+it	Ricordami di comprare 7 e mezzo di carte da gioco.	{}	
+it	Ricordami che la riunione dura un'ora e mezza.	{}	
+it	A pranzo con Anna parliamo del viaggio, ricordamelo.	{"part_of_day":"noon"}	a pranzo
+it	Ricordami di non mangiare un altro pranzo così pesante.	{}	
+it	Ricordami di ordinare una cena per 2 su Glovo.	{} || {"part_of_day":"evening"}	 || una cena || cena
+en	Remind me to buy 3 pounds of potatoes.	{}	
+en	Remind me to call May about the party.	{}	
+en	Remind me to read Robinson Crusoe and Friday's chapter.	{}	
+en	Remind me the office is on the fourth floor.	{}	
+en	Remind me that my room number is 214.	{}	
+en	Remind me that Luke is 8 and Sara is 10.	{}	
+en	Remind me the shop is at 12 Main Street.	{}	
+en	Remind me to take the 64 bus downtown.	{}	
+en	Remind me the score was 3 to 1.	{}	
+en	Remind me to buy the iPhone 15 at 20% off.	{}	
+en	Yesterday at 5 I saw Mark, remind me to call him back.	{}	
+en	This morning the alarm rang at 7, remind me to change it.	{} || {"day":"today","clock":"7","part_of_day":"morning"}	 || This morning the alarm rang at 7 || at 7
+en	The shop opens at 9, remind me to go there.	{} || {"clock":"9"}	 || at 9
+en	My brother arrives at 8 but remind me at 7 to get the room ready.	{"clock":"7"}	at 7
+en	I've been waiting an hour for the plumber, remind me to complain.	{}	
+en	Remind me to buy half a pound of cheese.	{}	
+en	Remind me to buy a quarter of ham.	{}	
+en	Remind me to take a break once in a while.	{}	
+en	Remind me to invite 6 people for dinner on Saturday.	{"day":"saturday","part_of_day":"evening"} || {"day":"saturday"}	for dinner on saturday || dinner on saturday || on saturday
+en	Remind me to give the dog 2 pills after dinner.	{"part_of_day":"evening"}	after dinner
+en	Remind me to call grandma one of these evenings.	{}	
+en	Remind me on Monday to bring 2 dollars for coffee.	{"day":"monday"}	on Monday
+en	Remind me the meeting lasts an hour and a half.	{}	
+en	Remind me not to have another lunch that heavy.	{}	
+en	Remind me to order a dinner for 2 on Deliveroo.	{} || {"part_of_day":"evening"}	 || a dinner || dinner
+en	Remind me that the train is a 7:15 service but I want the 8:15.	{} || {"clock":"8:15"}	 || the 8:15 || 8:15
+en	Remind me tomorrow at 9 to call the plumber, the tap has been leaking for an hour.	{"day":"tomorrow","clock":"9"}	tomorrow at 9
+en	In 10 minutes turn off the oven, it's at 200 degrees.	{"in":{"minutes":10}}	In 10 minutes
+en	I slept six hours last night, remind me to go to bed early.	{}	
+en	Remind me to watch Seven Samurai.	{}	
+en	Remind me that 24/7 support costs more.	{}	
+en	Remind me to work 9 to 5 on the report.	{}	
+en	Remind me the flight is at 14:30 but I need to be there 2 hours before.	{"clock":"12:30"} || {"clock":"14:30"}	at 14:30 || at 14:30 but i need to be there 2 hours before
+en	Remind me the dentist is at 11.	{"clock":"11"}	at 11
+en	Remind me to buy a second charger.	{}	
+en	Remind me to wait a second before replying to Tom.	{}	
+en	The other day Anna called, remind me to call her back.	{}	
+en	One day I'll fix the shed, remind me.	{}	
+en	Remind me on the 25th we have a lunch with the family.	{"day":"25/12","part_of_day":"noon"} || {"day":"25/12"}	on the 25th || the 25th || on the 25th we have a lunch
+en	Remind me Christmas dinner is at Anna's.	{"day":"25/12","part_of_day":"evening"} || {"day":"25/12"}	christmas dinner || christmas
+de	Erinnere mich, 3 Kilo Kartoffeln zu kaufen.	{}	
+de	Erinnere mich, dass das Büro im vierten Stock ist.	{}	
+de	Gestern um 5 habe ich Markus gesehen, erinnere mich, ihn anzurufen.	{}	
+de	Erinnere mich, ein Abendessen für 2 zu bestellen.	{} || {"part_of_day":"evening"}	 || ein abendessen || abendessen
+de	Morgen um 9 den Klempner anrufen, es tropft seit einer Stunde.	{"day":"tomorrow","clock":"9"}	Morgen um 9
+fr	Rappelle-moi d'acheter 3 kilos de pommes de terre.	{}	
+fr	Rappelle-moi que le bureau est au quatrième étage.	{}	
+fr	Hier à 5 heures j'ai vu Marc, rappelle-moi de le rappeler.	{}	
+fr	Rappelle-moi de commander un dîner pour 2.	{} || {"part_of_day":"evening"}	 || un dîner || dîner
+fr	Demain à 9 heures appelle le plombier, ça fuit depuis une heure.	{"day":"tomorrow","clock":"9"}	Demain à 9 heures
+es	Recuérdame comprar 3 kilos de patatas.	{}	
+es	Recuérdame que la oficina está en el cuarto piso.	{}	
+es	Ayer a las 5 vi a Marcos, recuérdame llamarlo.	{}	
+es	Recuérdame pedir una cena para 2.	{} || {"part_of_day":"evening"}	 || una cena || cena
+es	Mañana a las 9 llama al fontanero, gotea desde hace una hora.	{"day":"tomorrow","clock":"9"}	Mañana a las 9

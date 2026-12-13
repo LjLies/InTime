@@ -66,7 +66,9 @@ object Text {
         val sb = StringBuilder()
         val map = ArrayList<Int>()
         for ((idx, ch) in raw.withIndex()) {
-            val f = fold(ch.toString())
+            // Italian "è" (is) on its own stays apart from "e" (and): "il 25 è Natale" is not "25 and Christmas"
+            val alone = (ch == 'è' || ch == 'È') && raw.getOrNull(idx - 1)?.isLetter() != true && raw.getOrNull(idx + 1)?.isLetter() != true
+            val f = if (alone) "è" else fold(ch.toString())
             for (fc in f) { sb.append(fc); map.add(idx) }
         }
         map.add(raw.length)
@@ -228,6 +230,7 @@ object Text {
                 }
                 '.', ',', ';', '!', '?', ':' -> { out.add(Tok(c.toString(), K.PUNCT)); i++ }
                 '&', '+' -> { out.add(Tok("&", K.WORD)); i++ }
+                '%' -> { out.add(Tok("%", K.WORD)); i++ }
                 '½' -> { out.add(Tok("half", K.WORD)); i++ }
                 else -> i++
             }

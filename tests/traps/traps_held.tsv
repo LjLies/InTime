@@ -1,0 +1,99 @@
+# Held out: written before the fixes for traps_dev, scored once after them.
+it	Ricordami di comprare 2 litri di latte e 6 uova.	{}	
+it	Ricordami che la bolletta della luce è di 85 euro.	{}	
+it	Ricordami di chiedere a Domenico se viene.	{}	
+it	Ricordami di chiamare Pasqua, la zia di Marco.	{}	
+it	Ricordami che il codice del cancello è 1945.	{}	
+it	Ricordami di prendere la linea 2 della metro.	{}	
+it	Ricordami che sono arrivato terzo alla gara.	{}	
+it	Ricordami che il primo capitolo è il più bello.	{}	
+it	Ricordami di guardare Otto e mezzo di Fellini.	{}	
+it	Ricordami che la bambina ha la febbre a 38.	{}	
+it	Ricordami di comprare una torta da 12 porzioni.	{}	
+it	Ricordami che il pacco pesa 5 chili.	{}	
+it	Ricordami che l'Inter ha perso 2 a 0 ieri.	{}	
+it	L'altra sera alle 10 ha chiamato Gianni, ricordami di richiamarlo.	{}	
+it	Stamattina ho fatto colazione alle 8, ricordami di comprare i biscotti.	{}	
+it	Ieri sera ho mangiato troppo, ricordami di fare una passeggiata.	{}	
+it	Lunedì scorso il capo mi ha detto di finire il report, ricordamelo.	{}	
+it	Sono le 7 e ho già fame, ricordami di fare la spesa.	{}	
+it	Ricordami che Anna lavora dalle 9 alle 5.	{}	
+it	Ricordami che il museo chiude alle 6.	{} || {"clock":"6"}	 || alle 6
+it	Ricordami che è la terza volta che lo dico.	{}	
+it	Ricordami di fare un secondo tentativo con la caldaia.	{}	
+it	Ricordami di portare mezzo chilo di pane.	{}	
+it	Ricordami che il rubinetto gocciola da due giorni.	{}	
+it	Ricordami di chiedere un quarto d'ora di pausa al capo.	{}	
+it	Ricordami di tagliare la torta in otto.	{}	
+it	Ricordami di non dimenticare il pranzo al sacco.	{} || {"part_of_day":"noon"}	 || pranzo
+it	Ricordami domani alle 10 di pagare 150 euro di condominio.	{"day":"tomorrow","clock":"10"}	domani alle 10
+it	Alle 4 porta il cane dal veterinario, ha 3 anni ed è in ritardo col vaccino.	{"clock":"4"}	Alle 4
+it	Ricordami giovedì di chiamare il 118 per il certificato.	{"day":"thursday"}	giovedì
+it	Ricordami tra mezz'ora di togliere la torta, è in forno da 40 minuti.	{"in":{"minutes":30}}	tra mezz'ora
+it	Mercoledì alle 3 ho il dentista, è al secondo piano del civico 7.	{"day":"wednesday","clock":"3"}	Mercoledì alle 3
+it	Ricordami stasera che Luca compie 5 anni il 20.	{"day":"today","part_of_day":"evening"}	stasera
+it	Ricordami il 30 di pagare l'affitto, sono 700 euro.	{"day":"30/12"}	il 30
+it	Domani mattina chiama Natale per il preventivo.	{"day":"tomorrow","part_of_day":"morning"}	Domani mattina
+it	Ricordami alle 9 di mandare la mail a Marzo, il collega nuovo.	{"clock":"9"}	alle 9
+it	Ricordami dopodomani che ho preso 3 giorni di ferie.	{"day":"the day after tomorrow"}	dopodomani
+it	Sabato alle 8 parte il pullman, ci vogliono 2 ore di viaggio.	{"day":"saturday","clock":"8"}	Sabato alle 8
+it	Ricordami fra 20 minuti di girare le 4 bistecche.	{"in":{"minutes":20}}	fra 20 minuti
+it	Ricordami a mezzanotte di fare gli auguri a Sara che compie 18 anni.	{"part_of_day":"midnight"}	a mezzanotte
+en	Remind me to buy 2 litres of milk and 6 eggs.	{}	
+en	Remind me the electricity bill is 85 dollars.	{}	
+en	Remind me to ask Sunday if she's coming.	{}	
+en	Remind me to text April about the trip.	{}	
+en	Remind me the gate code is 1945.	{}	
+en	Remind me to take line 2 of the subway.	{}	
+en	Remind me I came third in the race.	{}	
+en	Remind me the first chapter is the best.	{}	
+en	Remind me to watch 8 and a half by Fellini.	{}	
+en	Remind me the baby has a fever of 38.	{}	
+en	Remind me the parcel weighs 5 kilos.	{}	
+en	Remind me we lost 2 to 0 yesterday.	{}	
+en	The other evening at 10 John called, remind me to call him back.	{}	
+en	This morning I had breakfast at 8, remind me to buy biscuits.	{}	
+en	Last Monday my boss told me to finish the report, remind me.	{}	
+en	It's 7 and I'm already hungry, remind me to go shopping.	{}	
+en	Remind me Anna works 9 to 5.	{}	
+en	Remind me it's the third time I say this.	{}	
+en	Remind me to give the boiler a second try.	{}	
+en	Remind me the tap has been dripping for two days.	{}	
+en	Remind me to cut the cake in eight.	{}	
+en	Remind me to take a 5 minute break every hour.	{}	
+en	Remind me that Route 66 is closed.	{}	
+en	Remind me tomorrow at 10 to pay the 150 dollars of rent.	{"day":"tomorrow","clock":"10"}	tomorrow at 10
+en	At 4 take the dog to the vet, he's 3 and late on his shots.	{"clock":"4"}	At 4
+en	Remind me on Thursday to call 911 about the alarm test.	{"day":"thursday"}	on Thursday
+en	Remind me in half an hour to take out the cake, it's been in for 40 minutes.	{"in":{"minutes":30}}	in half an hour
+en	Wednesday at 3 I have the dentist, second floor of number 7.	{"day":"wednesday","clock":"3"}	Wednesday at 3
+en	Remind me tonight that Luke turns 5 on the 20th.	{"day":"today","part_of_day":"evening"}	tonight
+en	Remind me on the 30th to pay the rent, it's 700 dollars.	{"day":"30/12"}	on the 30th
+en	Tomorrow morning call May about the quote.	{"day":"tomorrow","part_of_day":"morning"}	Tomorrow morning
+en	Remind me at 9 to email August, the new colleague.	{"clock":"9"}	at 9
+en	Saturday at 8 the coach leaves, the trip takes 2 hours.	{"day":"saturday","clock":"8"}	Saturday at 8
+en	Remind me at midnight to wish Sara happy birthday, she turns 18.	{"part_of_day":"midnight"}	at midnight
+de	Erinnere mich, 2 Liter Milch und 6 Eier zu kaufen.	{}	
+de	Erinnere mich, dass der Code 1945 ist.	{}	
+de	Gestern Abend um 10 hat Johann angerufen, erinnere mich, ihn zurückzurufen.	{}	
+de	Erinnere mich, dass Anna von 9 bis 5 arbeitet.	{}	
+de	Erinnere mich, dass ich Dritter geworden bin.	{}	
+de	Erinnere mich, dass das Paket 5 Kilo wiegt.	{}	
+de	Erinnere mich morgen um 10, die 150 Euro Miete zu zahlen.	{"day":"tomorrow","clock":"10"}	morgen um 10
+de	Am Samstag um 8 fährt der Bus, die Fahrt dauert 2 Stunden.	{"day":"saturday","clock":"8"}	Am Samstag um 8
+fr	Rappelle-moi d'acheter 2 litres de lait et 6 œufs.	{}	
+fr	Rappelle-moi que le code est 1945.	{}	
+fr	Hier soir à 10 heures Jean a appelé, rappelle-moi de le rappeler.	{}	
+fr	Rappelle-moi qu'Anne travaille de 9 à 5.	{}	
+fr	Rappelle-moi que je suis arrivé troisième.	{}	
+fr	Rappelle-moi que le colis pèse 5 kilos.	{}	
+fr	Rappelle-moi demain à 10 heures de payer les 150 euros de loyer.	{"day":"tomorrow","clock":"10"}	demain à 10 heures
+fr	Samedi à 8 heures le car part, le trajet dure 2 heures.	{"day":"saturday","clock":"8"}	Samedi à 8 heures
+es	Recuérdame comprar 2 litros de leche y 6 huevos.	{}	
+es	Recuérdame que el código es 1945.	{}	
+es	Anoche a las 10 llamó Juan, recuérdame devolverle la llamada.	{}	
+es	Recuérdame que Ana trabaja de 9 a 5.	{}	
+es	Recuérdame que quedé tercero.	{}	
+es	Recuérdame que el paquete pesa 5 kilos.	{}	
+es	Recuérdame mañana a las 10 pagar los 150 euros del alquiler.	{"day":"tomorrow","clock":"10"}	mañana a las 10
+es	El sábado a las 8 sale el autobús, el viaje dura 2 horas.	{"day":"saturday","clock":"8"}	El sábado a las 8

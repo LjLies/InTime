@@ -105,10 +105,16 @@ object Assembler {
             val cl = cur
             // "remind me at 5 that tomorrow I have the dentist": a new clause is a new time
             val clause = cl != null && (cl.e until c.s).any { g.has(it, T.CLAUSE) }
-            if (cl != null && !clause) {
+            // across a comma or a full stop only a point joins ("domani, alle 9"); how long and
+            // until belong to their own clause: "alle 9 chiama l'idraulico, perde da un'ora"
+            val punct = cl != null && (cl.e until c.s).any { g.u[it].kind == K.PUNCT }
+            val point = c.kind == CK.POINT && p.duration == null && p.until == null
+            if (cl != null && !clause && (!punct || point)) {
                 // "domani fino alle 5": the until takes the start's day
                 val m = Merge.merge(cl.parts, p)
                 if (m != null && c.s - cl.e <= 12) {
+                    // a piece that adds nothing ("il 25 dicembre è Natale") doesn't stretch the words
+                    if (m == cl.parts) continue
                     cl.parts = m; cl.comps.add(c); cl.e = c.e; continue
                 }
             }
@@ -127,6 +133,25 @@ object Assembler {
                 a.comps.addAll(b.comps); a.e = b.e
                 clusters.removeAt(ci)
             } else ci++
+        }
+        if (!bare) {
+            // words that end a clause: punctuation, "remind me", "che"/"that"
+            fun breakAt(k: Int) = g.u[k].kind == K.PUNCT || g.has(k, T.REMIND) || g.has(k, T.CLAUSE)
+            fun sameClause(a: Int, b: Int) = (minOf(a, b) until maxOf(a, b)).none { breakAt(it) }
+            // yesterday, last night: a time in the same clause is something that happened
+            val past = (0 until g.n).filter { k ->
+                g.u[k].senses.any { (it.t == T.DAYREL || it.t == T.DAYPOD) && it.v < 0 } ||
+                    // "lunedì scorso", "last Monday" (but not "the last Friday of the month")
+                    g.has(k, T.LAST) && !(k > 0 && g.has(k - 1, T.THE)) &&
+                    (k > 0 && g.has(k - 1, T.WEEKDAY) || k + 1 < g.n && g.has(k + 1, T.WEEKDAY))
+            }
+            clusters.removeAll { cl ->
+                past.any { k -> sameClause(k, cl.s) || sameClause(k, cl.e - 1) } ||
+                    // how long something lasts, alone, is not when: "dura un'ora", "Il Sole 24 Ore",
+                    // "for the next ten minutes keep the tea steeping" (a phrase alone still reads as one)
+                    cl.parts.copy(duration = null).isEmpty
+            }
+            if (clusters.isEmpty()) return Assembled(Parts(), 0.0, -1, -1)
         }
         val remind = (0 until g.n).filter { g.has(it, T.REMIND) }
         fun score(cl: Cluster): Double {

@@ -184,6 +184,10 @@ object LexFr {
         add(S(T.WEEKLATER, 7), "en huit")
         add(S(T.WEEKLATER, 14), "en quinze")
         add(T.VOID, "il y a", "chaque", "tous les", "toutes les", "cette semaine", "la semaine derniere")
+        // the other evening, a few days ago: something that happened
+        add(S(T.DAYREL, -1), "l autre jour", "l autre soir", "l autre matin", "il y a quelques jours", "recemment")
+        // amounts: a number before these is not a time ("300 euro", "for 4 people")
+        add(T.MEASURE, "euros", "euro", "dollars", "%", "pour cent", "pourcent", "kilos", "kilo", "kg", "grammes", "litres", "litre", "metres", "km", "personnes", "ans", "degres", "fois", "pieces", "etage", "pages", "points", "rue", "avenue")
         add(T.CORRECT, "non", "non non", "non attends", "attends", "pardon", "je veux dire", "plutot", "ou plutot", "non non", "euh non", "non pardon", "disons", "non plutot", "attends non", "je me trompe", "correction", "enfin non")
         add(T.CLAUSE, "que", "qu", "parce que", "car", "puisque", "ou", "quand")
         add(T.AM, "am", "a m")

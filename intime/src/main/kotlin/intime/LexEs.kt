@@ -202,6 +202,10 @@ object LexEs {
         add(T.EARLY, "temprano", "primera hora", "a primera hora")
         add(T.EVE, "vispera", "la vispera", "la vispera de", "la noche antes de", "la noche anterior a")
                 add(T.VOID, "hace", "cada", "todos los", "todas las", "esta semana", "la semana pasada")
+        // the other evening, a few days ago: something that happened
+        add(S(T.DAYREL, -1), "el otro dia", "la otra noche", "la otra tarde", "la otra manana", "hace unos dias", "hace poco")
+        // amounts: a number before these is not a time ("300 euro", "for 4 people")
+        add(T.MEASURE, "euros", "euro", "dolares", "pesos", "%", "por ciento", "kilos", "kilo", "kg", "gramos", "litros", "litro", "metros", "km", "personas", "anos", "grados", "veces", "piezas", "piso", "paginas", "puntos", "calle", "avenida")
         add(T.CORRECT, "no", "no espera", "espera", "perdon", "mejor dicho", "quiero decir", "o sea", "no no", "digo", "mejor", "no mejor", "digamos", "espera no", "no perdon", "corrijo", "me equivoque")
         add(T.CLAUSE, "que", "porque", "ya que", "donde", "cuando")
         add(T.AM, "am", "a m")

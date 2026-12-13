@@ -57,7 +57,7 @@ the battery's own expected JSON although its listed readings differ (mostly a no
 | d-50 | mi sono svegliato alle sette e il caffè era già freddo | `{"clock": "7"}` | `{}` |
 | f1-19 | fino a stasera tieni il telefono in silenzioso | `{"until": {"day": "today", "part_of_day": "evening"}}` | `{"until": {"day": "today", "part_of_day": "evening"}}` |
 | f1-72 | until friday I'm working from home so remind me to switch the lights | `{"until": {"day": "friday"}}` | `{"until": {"day": "friday"}}` |
-| f1-96 | for the next ten minutes keep the tea steeping | `{"duration": {"minutes": 10}}` | `{"duration": {"minutes": 10}}` |
+| f1-96 | for the next ten minutes keep the tea steeping | `{}` | `{"duration": {"minutes": 10}}` |
 | f1-109 | until six this evening keep the file open | `{"until": {"day": "today", "clock": "6", "part_of_day": "evening"}}` | `{"until": {"day": "today", "clock": "6", "part_of_day": "evening"}}` |
 | f1-123 | bis Freitag muss die Arbeit fertig sein | `{"until": {"day": "friday"}}` | `{"until": {"day": "friday"}}` |
 | f1-155 | jusqu'à vendredi je suis en télétravail | `{"until": {"day": "friday"}}` | `{"until": {"day": "friday"}}` |

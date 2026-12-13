@@ -286,15 +286,19 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
     fun clockPiece(i: Int, ctxClock: Boolean): Pair<Parts, Comp>? {
         var j = i
         var pre = 0
+        var weakAt = false
         var guard = 0
         while (j < n && guard < 4) {
             if (has(j, T.AT) || has(j, T.AROUND) || has(j, T.OCLOCKPRE) || (lang == Lang.DE && has(j, T.SHARP))) {
+                // "for"/"für"/"pour" and Italian "a" mostly aren't about time before a number:
+                // "a dinner for 2", "a 15 euro", "3 a 1"; Italian says "alle 15", "all'una"
+                weakAt = has(j, T.FOR) || lang == Lang.IT && u[j].text in setOf("a", "ad")
                 pre = 2; j++; guard++; continue
             }
             if ((has(j, T.ARTCLOCK) || has(j, T.THE) && lang in setOf(Lang.IT, Lang.ES)) && pre == 0) {
                 pre = 1; j++; guard++; continue
             }
-            if (has(j, T.FOR) && lang == Lang.EN && pre == 0) { pre = 1; j++; guard++; continue }
+            if (has(j, T.FOR) && lang == Lang.EN && pre == 0) { pre = 1; weakAt = true; j++; guard++; continue }
             break
         }
         if (j > i && pre == 0) return null
@@ -304,23 +308,33 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
         var k = core.end
         var pod = core.pod
         var g = 0
+        var marked = false // o'clock, am or pm said after the number
         while (k < n && g < 5) {
             g++
             if (has(k, T.OCLOCK) && !(lang == Lang.ZH && false)) {
                 if (lang == Lang.ES && u[k].text == "hora") break
-                st = 2; k++; continue
+                st = 2; marked = true; k++; continue
             }
             if (has(k, T.SHARP) || has(k, T.APPROX)) { k++; continue }
             if (has(k, T.AM)) {
                 if (h == 12) h = 0
-                pod = Pod.MORNING; st = 2; k++; continue
+                pod = Pod.MORNING; st = 2; marked = true; k++; continue
             }
             if (has(k, T.PM)) {
                 if (h in 1..11) h += 12
-                st = 2; k++; continue
+                st = 2; marked = true; k++; continue
             }
             break
         }
+        // an amount, not a time: "300 euro", "at 20%", "per 4 persone", "at 12 Main Street"
+        if (has(k, T.MEASURE)) return null
+        // a number is a time after a weak word ("pour 2", "a 15") or as compact digits ("214", "300")
+        // only with something that says so: o'clock, am/pm, or a clear "alle"/"at" before the digits
+        // (a number alone: "1500 hours" and "7 e mezza" are already times by their own words)
+        val number = card(j) != null && core.end == j + 1
+        // compact digits are a time with "hours" after them, as in "1500 hours"
+        val compact = u[j].tok?.kind == K.NUM && (card(j) ?: 0) >= 100 && sense(k, T.UNIT)?.v != Un.HOUR
+        if (number && !marked && (weakAt || compact && pre < 2 && !bare)) return null
         // strength from context
         var strength = maxOf(st, if (pre == 2) 2 else if (pre == 1) 1 else 0)
         if (strength == 1 && pre == 1 && st == 0) {
@@ -328,6 +342,9 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
             if (!boundaryAt(k) && !has(k, T.POD) && !has(k, T.DAYPOD)) return null
         }
         if (ctxClock && strength < 2) strength = maxOf(strength, 1)
+        // an article is not a time by itself: "un pranzo", "una cena", "ein Abendessen" are meals, not one o'clock
+        // ("one" is tagged as an article in English but is a real number word: "one in the afternoon")
+        if (strength == 0 && has(j, T.ART) && u[j].text != "one") return null
         // a following part of day ("6 di sera") makes a bare number a time
         if (strength == 0 && (has(k, T.POD) || has(k, T.DAYPOD) || (lang == Lang.ZH && j > 0 && has(j - 1, T.POD)))) strength = 1
         if (strength == 0 && i > 0 && (has(i - 1, T.POD) || has(i - 1, T.DAYPOD) || has(i - 1, T.DAYREL))) strength = 1
@@ -644,7 +661,7 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
                     val ordinal = isOrd(k)
                     val article = hadArt || k > j
                     val follows = has(k + 1, T.UNIT) || has(k + 1, T.OCLOCK) || has(k + 1, T.PAST) || has(k + 1, T.MINUS) ||
-                        has(k + 1, T.PM) || has(k + 1, T.AM) || has(k + 1, T.TO) && lang !in setOf(Lang.IT, Lang.ES, Lang.FR) || has(k + 1, T.AND) && lang == Lang.IT ||
+                        has(k + 1, T.PM) || has(k + 1, T.AM) || has(k + 1, T.TO) && card(k + 2) != null && lang !in setOf(Lang.IT, Lang.ES, Lang.FR) || has(k + 1, T.AND) && lang == Lang.IT ||
                         u[k].kind == K.TIME || u[k].kind == K.PAIR || has(k + 1, T.POD)
                     val prevAt = i > 0 && (has(i - 1, T.AT) || has(i - 1, T.ARTCLOCK)) && !hadArt
                     val allowed = when (lang) {
@@ -655,7 +672,13 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
                         Lang.EN -> ordinal
                         Lang.ZH -> false
                     }
-                    if (allowed && !follows && !prevAt && (boundaryAt(k + 1) || lang !in setOf(Lang.EN, Lang.FR) || !ordinal)) dayOfMonth(dn)?.let { add(Parts(day = it), k + 1, 1) }
+                    // a spelled ordinal is a day only as "il quarto", "the fourth", ending the phrase:
+                    // "al quarto piano", "Secondo Marco", "im vierten Stock" are not dates
+                    val spelled = ordinal && u[k].tok?.kind != K.NUM
+                    val spelledOk = !spelled || article && (boundaryAt(k + 1) || has(k + 1, T.OF))
+                    // "on the 25th we have lunch": after "on" an ordinal in digits is a day ("on the 3rd floor" is not)
+                    val onDay = k > i && has(i, T.ON) && !spelled && !has(k + 1, T.MEASURE)
+                    if (allowed && spelledOk && !follows && !prevAt && (boundaryAt(k + 1) || lang !in setOf(Lang.EN, Lang.FR) || !ordinal || onDay)) dayOfMonth(dn)?.let { add(Parts(day = it), k + 1, 1) }
                 }
             }
             // MONTH [the] dd
@@ -1185,7 +1208,9 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
             dayPiece(i)?.second?.let { if (it.kind == CK.VOID) cands.add(it) }
             if (has(i, T.NOWIS)) pointAt(i + 1, true)?.let { if (it.parts.clock != null) cands.add(Comp(CK.VOID, Parts(), i, it.e, 2)) }
             // after a correction a bare number is a time: "at 10, actually make that 11"
-            if (i > 0 && has(i - 1, T.CORRECT)) clockPiece(i, true)?.let { (p, c) -> cands.add(Comp(CK.POINT, p, i, c.e, 1)) }
+            // only when a time was already said, and not for an article: "facciamo un pranzo" is a lunch, not one o'clock
+            if (i > 0 && has(i - 1, T.CORRECT) && !has(i, T.ART) && out.any { it.parts.clock != null })
+                clockPiece(i, true)?.let { (p, c) -> cands.add(Comp(CK.POINT, p, i, c.e, 1)) }
             if (has(i, T.NOW)) cands.add(Comp(CK.NOW, Parts(inSpan = Span()), i, i + 1, 0))
             if (has(i, T.LATER)) cands.add(Comp(CK.VOID, Parts(), i, i + 1, 1))
             if (has(i, T.VOID) && cands.isEmpty()) cands.add(Comp(CK.VOID, Parts(), i, i + 1, 0))

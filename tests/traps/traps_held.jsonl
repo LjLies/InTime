@@ -1,0 +1,98 @@
+{"id": "h-1", "lang": "it", "text": "Ricordami di comprare 2 litri di latte e 6 uova.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-2", "lang": "it", "text": "Ricordami che la bolletta della luce è di 85 euro.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-3", "lang": "it", "text": "Ricordami di chiedere a Domenico se viene.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-4", "lang": "it", "text": "Ricordami di chiamare Pasqua, la zia di Marco.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-5", "lang": "it", "text": "Ricordami che il codice del cancello è 1945.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-6", "lang": "it", "text": "Ricordami di prendere la linea 2 della metro.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-7", "lang": "it", "text": "Ricordami che sono arrivato terzo alla gara.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-8", "lang": "it", "text": "Ricordami che il primo capitolo è il più bello.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-9", "lang": "it", "text": "Ricordami di guardare Otto e mezzo di Fellini.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-10", "lang": "it", "text": "Ricordami che la bambina ha la febbre a 38.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-11", "lang": "it", "text": "Ricordami di comprare una torta da 12 porzioni.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-12", "lang": "it", "text": "Ricordami che il pacco pesa 5 chili.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-13", "lang": "it", "text": "Ricordami che l'Inter ha perso 2 a 0 ieri.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-14", "lang": "it", "text": "L'altra sera alle 10 ha chiamato Gianni, ricordami di richiamarlo.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-15", "lang": "it", "text": "Stamattina ho fatto colazione alle 8, ricordami di comprare i biscotti.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-16", "lang": "it", "text": "Ieri sera ho mangiato troppo, ricordami di fare una passeggiata.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-17", "lang": "it", "text": "Lunedì scorso il capo mi ha detto di finire il report, ricordamelo.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-18", "lang": "it", "text": "Sono le 7 e ho già fame, ricordami di fare la spesa.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-19", "lang": "it", "text": "Ricordami che Anna lavora dalle 9 alle 5.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-20", "lang": "it", "text": "Ricordami che il museo chiude alle 6.", "now": "2026-12-13T18:57", "alts": [{}, {"clock": "6"}], "words": ["", "alle 6"]}
+{"id": "h-21", "lang": "it", "text": "Ricordami che è la terza volta che lo dico.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-22", "lang": "it", "text": "Ricordami di fare un secondo tentativo con la caldaia.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-23", "lang": "it", "text": "Ricordami di portare mezzo chilo di pane.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-24", "lang": "it", "text": "Ricordami che il rubinetto gocciola da due giorni.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-25", "lang": "it", "text": "Ricordami di chiedere un quarto d'ora di pausa al capo.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-26", "lang": "it", "text": "Ricordami di tagliare la torta in otto.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-27", "lang": "it", "text": "Ricordami di non dimenticare il pranzo al sacco.", "now": "2026-12-13T18:57", "alts": [{}, {"part_of_day": "noon"}], "words": ["", "pranzo"]}
+{"id": "h-28", "lang": "it", "text": "Ricordami domani alle 10 di pagare 150 euro di condominio.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow", "clock": "10"}], "words": ["domani alle 10"]}
+{"id": "h-29", "lang": "it", "text": "Alle 4 porta il cane dal veterinario, ha 3 anni ed è in ritardo col vaccino.", "now": "2026-12-13T18:57", "alts": [{"clock": "4"}], "words": ["Alle 4"]}
+{"id": "h-30", "lang": "it", "text": "Ricordami giovedì di chiamare il 118 per il certificato.", "now": "2026-12-13T18:57", "alts": [{"day": "thursday"}], "words": ["giovedì"]}
+{"id": "h-31", "lang": "it", "text": "Ricordami tra mezz'ora di togliere la torta, è in forno da 40 minuti.", "now": "2026-12-13T18:57", "alts": [{"in": {"minutes": 30}}], "words": ["tra mezz'ora"]}
+{"id": "h-32", "lang": "it", "text": "Mercoledì alle 3 ho il dentista, è al secondo piano del civico 7.", "now": "2026-12-13T18:57", "alts": [{"day": "wednesday", "clock": "3"}], "words": ["Mercoledì alle 3"]}
+{"id": "h-33", "lang": "it", "text": "Ricordami stasera che Luca compie 5 anni il 20.", "now": "2026-12-13T18:57", "alts": [{"day": "today", "part_of_day": "evening"}], "words": ["stasera"]}
+{"id": "h-34", "lang": "it", "text": "Ricordami il 30 di pagare l'affitto, sono 700 euro.", "now": "2026-12-13T18:57", "alts": [{"day": "30/12"}], "words": ["il 30"]}
+{"id": "h-35", "lang": "it", "text": "Domani mattina chiama Natale per il preventivo.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow", "part_of_day": "morning"}], "words": ["Domani mattina"]}
+{"id": "h-36", "lang": "it", "text": "Ricordami alle 9 di mandare la mail a Marzo, il collega nuovo.", "now": "2026-12-13T18:57", "alts": [{"clock": "9"}], "words": ["alle 9"]}
+{"id": "h-37", "lang": "it", "text": "Ricordami dopodomani che ho preso 3 giorni di ferie.", "now": "2026-12-13T18:57", "alts": [{"day": "the day after tomorrow"}], "words": ["dopodomani"]}
+{"id": "h-38", "lang": "it", "text": "Sabato alle 8 parte il pullman, ci vogliono 2 ore di viaggio.", "now": "2026-12-13T18:57", "alts": [{"day": "saturday", "clock": "8"}], "words": ["Sabato alle 8"]}
+{"id": "h-39", "lang": "it", "text": "Ricordami fra 20 minuti di girare le 4 bistecche.", "now": "2026-12-13T18:57", "alts": [{"in": {"minutes": 20}}], "words": ["fra 20 minuti"]}
+{"id": "h-40", "lang": "it", "text": "Ricordami a mezzanotte di fare gli auguri a Sara che compie 18 anni.", "now": "2026-12-13T18:57", "alts": [{"part_of_day": "midnight"}], "words": ["a mezzanotte"]}
+{"id": "h-41", "lang": "en", "text": "Remind me to buy 2 litres of milk and 6 eggs.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-42", "lang": "en", "text": "Remind me the electricity bill is 85 dollars.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-43", "lang": "en", "text": "Remind me to ask Sunday if she's coming.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-44", "lang": "en", "text": "Remind me to text April about the trip.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-45", "lang": "en", "text": "Remind me the gate code is 1945.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-46", "lang": "en", "text": "Remind me to take line 2 of the subway.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-47", "lang": "en", "text": "Remind me I came third in the race.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-48", "lang": "en", "text": "Remind me the first chapter is the best.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-49", "lang": "en", "text": "Remind me to watch 8 and a half by Fellini.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-50", "lang": "en", "text": "Remind me the baby has a fever of 38.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-51", "lang": "en", "text": "Remind me the parcel weighs 5 kilos.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-52", "lang": "en", "text": "Remind me we lost 2 to 0 yesterday.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-53", "lang": "en", "text": "The other evening at 10 John called, remind me to call him back.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-54", "lang": "en", "text": "This morning I had breakfast at 8, remind me to buy biscuits.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-55", "lang": "en", "text": "Last Monday my boss told me to finish the report, remind me.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-56", "lang": "en", "text": "It's 7 and I'm already hungry, remind me to go shopping.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-57", "lang": "en", "text": "Remind me Anna works 9 to 5.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-58", "lang": "en", "text": "Remind me it's the third time I say this.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-59", "lang": "en", "text": "Remind me to give the boiler a second try.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-60", "lang": "en", "text": "Remind me the tap has been dripping for two days.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-61", "lang": "en", "text": "Remind me to cut the cake in eight.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-62", "lang": "en", "text": "Remind me to take a 5 minute break every hour.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-63", "lang": "en", "text": "Remind me that Route 66 is closed.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-64", "lang": "en", "text": "Remind me tomorrow at 10 to pay the 150 dollars of rent.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow", "clock": "10"}], "words": ["tomorrow at 10"]}
+{"id": "h-65", "lang": "en", "text": "At 4 take the dog to the vet, he's 3 and late on his shots.", "now": "2026-12-13T18:57", "alts": [{"clock": "4"}], "words": ["At 4"]}
+{"id": "h-66", "lang": "en", "text": "Remind me on Thursday to call 911 about the alarm test.", "now": "2026-12-13T18:57", "alts": [{"day": "thursday"}], "words": ["on Thursday"]}
+{"id": "h-67", "lang": "en", "text": "Remind me in half an hour to take out the cake, it's been in for 40 minutes.", "now": "2026-12-13T18:57", "alts": [{"in": {"minutes": 30}}], "words": ["in half an hour"]}
+{"id": "h-68", "lang": "en", "text": "Wednesday at 3 I have the dentist, second floor of number 7.", "now": "2026-12-13T18:57", "alts": [{"day": "wednesday", "clock": "3"}], "words": ["Wednesday at 3"]}
+{"id": "h-69", "lang": "en", "text": "Remind me tonight that Luke turns 5 on the 20th.", "now": "2026-12-13T18:57", "alts": [{"day": "today", "part_of_day": "evening"}], "words": ["tonight"]}
+{"id": "h-70", "lang": "en", "text": "Remind me on the 30th to pay the rent, it's 700 dollars.", "now": "2026-12-13T18:57", "alts": [{"day": "30/12"}], "words": ["on the 30th"]}
+{"id": "h-71", "lang": "en", "text": "Tomorrow morning call May about the quote.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow", "part_of_day": "morning"}], "words": ["Tomorrow morning"]}
+{"id": "h-72", "lang": "en", "text": "Remind me at 9 to email August, the new colleague.", "now": "2026-12-13T18:57", "alts": [{"clock": "9"}], "words": ["at 9"]}
+{"id": "h-73", "lang": "en", "text": "Saturday at 8 the coach leaves, the trip takes 2 hours.", "now": "2026-12-13T18:57", "alts": [{"day": "saturday", "clock": "8"}], "words": ["Saturday at 8"]}
+{"id": "h-74", "lang": "en", "text": "Remind me at midnight to wish Sara happy birthday, she turns 18.", "now": "2026-12-13T18:57", "alts": [{"part_of_day": "midnight"}], "words": ["at midnight"]}
+{"id": "h-75", "lang": "de", "text": "Erinnere mich, 2 Liter Milch und 6 Eier zu kaufen.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-76", "lang": "de", "text": "Erinnere mich, dass der Code 1945 ist.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-77", "lang": "de", "text": "Gestern Abend um 10 hat Johann angerufen, erinnere mich, ihn zurückzurufen.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-78", "lang": "de", "text": "Erinnere mich, dass Anna von 9 bis 5 arbeitet.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-79", "lang": "de", "text": "Erinnere mich, dass ich Dritter geworden bin.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-80", "lang": "de", "text": "Erinnere mich, dass das Paket 5 Kilo wiegt.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-81", "lang": "de", "text": "Erinnere mich morgen um 10, die 150 Euro Miete zu zahlen.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow", "clock": "10"}], "words": ["morgen um 10"]}
+{"id": "h-82", "lang": "de", "text": "Am Samstag um 8 fährt der Bus, die Fahrt dauert 2 Stunden.", "now": "2026-12-13T18:57", "alts": [{"day": "saturday", "clock": "8"}], "words": ["Am Samstag um 8"]}
+{"id": "h-83", "lang": "fr", "text": "Rappelle-moi d'acheter 2 litres de lait et 6 œufs.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-84", "lang": "fr", "text": "Rappelle-moi que le code est 1945.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-85", "lang": "fr", "text": "Hier soir à 10 heures Jean a appelé, rappelle-moi de le rappeler.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-86", "lang": "fr", "text": "Rappelle-moi qu'Anne travaille de 9 à 5.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-87", "lang": "fr", "text": "Rappelle-moi que je suis arrivé troisième.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-88", "lang": "fr", "text": "Rappelle-moi que le colis pèse 5 kilos.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-89", "lang": "fr", "text": "Rappelle-moi demain à 10 heures de payer les 150 euros de loyer.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow", "clock": "10"}], "words": ["demain à 10 heures"]}
+{"id": "h-90", "lang": "fr", "text": "Samedi à 8 heures le car part, le trajet dure 2 heures.", "now": "2026-12-13T18:57", "alts": [{"day": "saturday", "clock": "8"}], "words": ["Samedi à 8 heures"]}
+{"id": "h-91", "lang": "es", "text": "Recuérdame comprar 2 litros de leche y 6 huevos.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-92", "lang": "es", "text": "Recuérdame que el código es 1945.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-93", "lang": "es", "text": "Anoche a las 10 llamó Juan, recuérdame devolverle la llamada.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-94", "lang": "es", "text": "Recuérdame que Ana trabaja de 9 a 5.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-95", "lang": "es", "text": "Recuérdame que quedé tercero.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-96", "lang": "es", "text": "Recuérdame que el paquete pesa 5 kilos.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "h-97", "lang": "es", "text": "Recuérdame mañana a las 10 pagar los 150 euros del alquiler.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow", "clock": "10"}], "words": ["mañana a las 10"]}
+{"id": "h-98", "lang": "es", "text": "El sábado a las 8 sale el autobús, el viaje dura 2 horas.", "now": "2026-12-13T18:57", "alts": [{"day": "saturday", "clock": "8"}], "words": ["El sábado a las 8"]}
