@@ -77,7 +77,7 @@ object LexDe {
         add(T.OCLOCK, "uhr", "uhr genau", "uhr punkt")
         add(T.SHARP, "punkt", "punktlich", "genau", "puenktlich", "auf die minute")
         add(T.AT, "um", "um ca", "ab", "fur", "so um", "gegen", "bis um", "spatestens um", "zu", "so")
-        add(T.AROUND, "gegen", "ungefahr", "etwa", "circa", "zirka", "ca", "so gegen", "so um", "rund", "so",
+        add(T.AROUND, "gegen", "kurz vor", "kurz nach", "ungefahr", "etwa", "circa", "zirka", "ca", "so gegen", "so um", "rund", "so",
             "um ca", "ungefahr um", "etwa um", "irgendwann gegen", "so ungefahr", "so etwa", "gegen um")
         add(T.APPROX, "ungefahr", "etwa", "oder so", "rum", "herum", "rum", "circa")
         add(T.PAST, "nach")
@@ -208,6 +208,10 @@ object LexDe {
         add(T.EARLY, "fruh", "fruhen", "fruhem")
         add(T.EVE, "vorabend", "am vorabend", "abend vor", "am abend vor", "der abend vor", "tag vor", "am tag vor")
         add(T.VOID, "vor", "jeden", "jede", "jedes", "jeweils", "diese woche", "letzte woche", "taglich")
+        // the other evening, a few days ago: something that happened
+        add(S(T.DAYREL, -1), "neulich", "letztens", "kurzlich", "vor ein paar tagen", "vor kurzem")
+        // amounts: a number before these is not a time ("300 euro", "for 4 people")
+        add(T.MEASURE, "euro", "dollar", "%", "prozent", "kilo", "kg", "gramm", "liter", "meter", "kilometer", "km", "personen", "leute", "jahre", "grad", "mal", "stuck", "stock", "seiten", "punkte", "strasse")
         add(T.CORRECT, "nein warte", "warte", "nein", "ich meine", "besser gesagt", "sorry", "quatsch", "korrektur", "doch nicht", "lieber", "nee", "ne warte", "moment", "halt", "oder besser", "sagen wir", "nein doch", "warte mal")
         add(T.CLAUSE, "dass", "weil", "da", "damit", "wo", "wenn")
         add(T.AM, "a m")

@@ -176,6 +176,13 @@ object LexEn {
         add(T.ENDOF, "end of", "the end of", "by the end of", "at the end of", "end of the")
         add(T.MONTHREL, "next month", "the next month", "the following month")
         add(T.DAYW, "day", "the day", "a day")
+        // the other evening, a few days ago: something that happened
+        daypod(-1, Pod.EVENING, "the other evening")
+        daypod(-1, Pod.MORNING, "the other morning")
+        daypod(-1, Pod.NIGHT, "the other night")
+        add(S(T.DAYREL, -1), "the other day", "a few days ago", "days ago", "a while ago")
+        // amounts: a number before these is not a time ("300 euro", "for 4 people")
+        add(T.MEASURE, "euro", "euros", "dollars", "dollar", "bucks", "pounds", "quid", "%", "percent", "per cent", "kilos", "kilo", "kg", "grams", "litres", "liters", "litre", "liter", "metres", "meters", "miles", "km", "people", "persons", "years", "degrees", "times", "pieces", "floor", "pages", "points", "votes", "street", "st", "road", "avenue", "lane")
         add(T.CORRECT, "no", "nope", "no wait", "wait", "sorry", "i mean", "actually", "no actually", "or rather", "make that", "scratch that", "no no", "correction", "no sorry", "wait no", "hang on", "no make it", "rather", "change that to", "change it to", "let s say", "lets say")
         add(T.CLAUSE, "that", "because", "since", "so that", "where", "when i", "cause")
         unit(Un.HOUR, "our", "ours")

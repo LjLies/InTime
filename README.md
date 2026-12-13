@@ -147,6 +147,8 @@ resolves to); `{}` is expected for notes with nothing usable.
   after the library worked. They never saw the code.
 - `tests/dev/`: four sets (747 cases) written the same way earlier and used while developing.
 - `tests/probes/`: 554 phrases written by hand (`*.tsv`, converted with `tsv2jsonl.py`).
+- `tests/traps/`: 203 notes where a time-like word is not the reminder's time (amounts, past
+  events, ordinals, names), scored on the time and on the words said; see `tests/traps/RESULTS.md`.
 - `tests/results/`: our output for every case (`*.report.jsonl`), including the first run of each
   final battery before anything was changed for it (`*.first-run.report.jsonl`).
 
@@ -154,6 +156,7 @@ Headline: on the final batteries' first run, held out, **95.1%** of cases resolv
 reading (96.3% counting the cases where our JSON equals the expected JSON but the battery's
 readings assume a different start for "until"-only notes). After fixing what they showed: 98.8%
 on the final batteries, 99.5% on the development sets, 99.6% on the probes.
+On the traps the original library got 49 of 98 held-out notes right; after the rules for them, 86.
 `python3 tests/report.py` regenerates `tests/RESULTS.md`, which has every table and the cases that
 still fail.
 

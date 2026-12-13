@@ -86,7 +86,17 @@ private fun evalFiles(files: List<String>, opts: Map<String, String>, flags: Set
             val start = fmt(res.start)
             val end = fmt(res.end)
             val expectedParts = (c["expected"] as? Map<*, *>)?.let { Parts.fromMap(it) }
-            val pass = if (c["readings"] == null && expectedParts != null) {
+            val alts = (c["alts"] as? List<*>)?.map { Parts.fromMap(it as Map<*, *>) }
+            val words = (c["words"] as? List<*>)?.map { it.toString().lowercase() }
+            val said = InTime.analyse(text, hint, now).matchedText(text)?.lowercase() ?: ""
+            val pass = if (alts != null) {
+                // traps: any of the fair answers, by moment ({} also passes with no start), and the words said
+                alts.any { a ->
+                    // a duration alone counts as no time: when to remind is the caller's call
+                    if (a.isEmpty) parts.isEmpty || res.start == null || parts.copy(duration = null).isEmpty
+                    else InTime.resolve(a, now).let { it.start == res.start && it.end == res.end }
+                } && (words == null || said in words || parts.copy(duration = null).isEmpty)
+            } else if (c["readings"] == null && expectedParts != null) {
                 val er = InTime.resolve(expectedParts, now)
                 er.start == res.start && er.end == res.end
             } else if (readings.isEmpty()) parts.isEmpty || res.start == null else {

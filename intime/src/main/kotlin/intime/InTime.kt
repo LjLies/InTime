@@ -49,10 +49,16 @@ object InTime {
         if (hint != null) langs.add(hint)
         if (Text.hasCjk(text)) langs.add(Lang.ZH) else langs.addAll(EUROPEAN)
         var best: Reading? = null
+        fun known(r: Reading) = r.units.count { it.senses.isNotEmpty() && it.kind == K.WORD }
+        var hinted: Reading? = null
         for (l in langs) {
             val r = readIn(toks, l, now)
+            if (l == hint) hinted = r
+            // with a hint, another language reads the note only when more of its words are that
+            // language's: "a 5" in an Italian note is not the French "à 5"
+            if (hinted != null && l != hint && known(r) <= known(hinted)) continue
             val bonus = if (l == hint) 1.0 else 0.0
-            val familiarity = r.units.count { it.senses.isNotEmpty() && it.kind == K.WORD } * 0.05
+            val familiarity = known(r) * 0.05
             val sc = r.score + bonus + familiarity
             val cand = Reading(l, r.parts, sc, r.comps, r.units, r.start, r.end)
             if (best == null || sc > best.score + 1e-9) best = cand
@@ -67,7 +73,9 @@ object InTime {
         var a = Assembler.assemble(g, comps, bare = false)
         var score = a.score
         var cs = comps
-        if (a.parts.isEmpty && wordCount(toks) <= 8) {
+        // only a phrase made of time words alone ("half six", "20 minuti") is read as a bare time:
+        // "comprare un iPhone 15" has words that aren't about time, so 15 is not an hour
+        if (a.parts.isEmpty && wordCount(toks) <= 8 && units.all { it.kind == K.PUNCT || it.known }) {
             val gb = Grammar(l, units, now, bare = true)
             val cb = gb.scan()
             val ab = Assembler.assemble(gb, cb, bare = true)

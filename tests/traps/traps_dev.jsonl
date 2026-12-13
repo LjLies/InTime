@@ -1,0 +1,105 @@
+{"id": "t-1", "lang": "it", "text": "Ricordami che il 25 dicembre è Natale.", "now": "2026-12-13T18:57", "alts": [{"day": "25/12"}], "words": ["il 25 dicembre"]}
+{"id": "t-2", "lang": "it", "text": "Ricordami che il 25 dicembre facciamo un pranzo.", "now": "2026-12-13T18:57", "alts": [{"day": "25/12"}], "words": ["il 25 dicembre"]}
+{"id": "t-3", "lang": "it", "text": "Ho comprato un panettone a 15 euro, ricordami domani di mangiarlo.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow"}], "words": ["domani"]}
+{"id": "t-4", "lang": "it", "text": "Ricordami di comprare 3 chili di patate.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-5", "lang": "it", "text": "Ricordami di chiamare Natale, il mio vicino.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-6", "lang": "it", "text": "Ricordami di scrivere a Pasquale per la cena.", "now": "2026-12-13T18:57", "alts": [{}, {"part_of_day": "evening"}], "words": ["", "per la cena", "la cena", "cena"]}
+{"id": "t-7", "lang": "it", "text": "Domani chiama la signora Sabato per l'affitto.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow"}], "words": ["Domani"]}
+{"id": "t-8", "lang": "it", "text": "Ricordami di comprare il Sole 24 Ore.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-9", "lang": "it", "text": "Ricordami di guardare il film Mezzanotte a Parigi.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-10", "lang": "it", "text": "Ricordami che l'ufficio è al quarto piano.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-11", "lang": "it", "text": "Ricordami di leggere la seconda pagina del contratto.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-12", "lang": "it", "text": "Secondo Marco la riunione è inutile, ricordami di parlargliene.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-13", "lang": "it", "text": "Ricordami che il mio numero di stanza è il 214.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-14", "lang": "it", "text": "Ricordami che la password inizia con 7 e finisce con 3.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-15", "lang": "it", "text": "Ricordami che Luca ha 8 anni e Sara 10.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-16", "lang": "it", "text": "Ricordami di pagare l'IMU, sono 300 euro.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-17", "lang": "it", "text": "Ricordami che abito in via Roma 12.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-18", "lang": "it", "text": "Ricordami di prendere il 64 per andare in centro.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-19", "lang": "it", "text": "Ricordami di comprare un iPhone 15.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-20", "lang": "it", "text": "Ricordami che la Juve ha vinto 3 a 1.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-21", "lang": "it", "text": "Ricordami di fare 20 flessioni ogni mattina.", "now": "2026-12-13T18:57", "alts": [{}, {"part_of_day": "morning"}], "words": ["", "ogni mattina", "mattina"]}
+{"id": "t-22", "lang": "it", "text": "Ieri alle 5 ho visto Marco, ricordami di richiamarlo.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-23", "lang": "it", "text": "Stamattina alle 7 è suonata la sveglia, ricordami di cambiarla.", "now": "2026-12-13T18:57", "alts": [{}, {"day": "today", "clock": "7", "part_of_day": "morning"}], "words": ["", "Stamattina alle 7"]}
+{"id": "t-24", "lang": "it", "text": "La settimana scorsa sono andato dal medico, ricordami di prenotare la prossima visita.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-25", "lang": "it", "text": "Il negozio apre alle 9, ricordami di andarci.", "now": "2026-12-13T18:57", "alts": [{}, {"clock": "9"}], "words": ["", "alle 9"]}
+{"id": "t-26", "lang": "it", "text": "Mio fratello arriva alle 8 ma ricordami alle 7 di preparare la stanza.", "now": "2026-12-13T18:57", "alts": [{"clock": "7"}], "words": ["alle 7"]}
+{"id": "t-27", "lang": "it", "text": "È da un'ora che aspetto il tecnico, ricordami di lamentarmi.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-28", "lang": "it", "text": "Ricordami di comprare mezza forma di parmigiano.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-29", "lang": "it", "text": "Ricordami di comprare un quarto di prosciutto.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-30", "lang": "it", "text": "Ricordami di fare una pausa ogni tanto.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-31", "lang": "it", "text": "Ricordami che il treno è un Frecciarossa e parte alle 10 e 20.", "now": "2026-12-13T18:57", "alts": [{"clock": "10:20"}], "words": ["alle 10 e 20"]}
+{"id": "t-32", "lang": "it", "text": "Ricordami di invitare 6 persone a cena sabato.", "now": "2026-12-13T18:57", "alts": [{"day": "saturday", "part_of_day": "evening"}, {"day": "saturday"}], "words": ["a cena sabato", "cena sabato", "sabato"]}
+{"id": "t-33", "lang": "it", "text": "Ricordami di dare 2 pastiglie al cane dopo cena.", "now": "2026-12-13T18:57", "alts": [{"part_of_day": "evening"}, {"part_of_day": "night"}], "words": ["dopo cena"]}
+{"id": "t-34", "lang": "it", "text": "Dall'oggi al domani hanno cambiato tutto, ricordami di chiedere perché.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-35", "lang": "it", "text": "Ricordami che prima o poi devo sistemare la cantina.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-36", "lang": "it", "text": "Ricordami di comprare il giornale di domenica stamattina.", "now": "2026-12-13T07:00", "alts": [{"day": "today", "part_of_day": "morning"}], "words": ["stamattina"]}
+{"id": "t-37", "lang": "it", "text": "Ricordami domani alle 9 di chiamare l'idraulico, è un'ora che perde il rubinetto.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow", "clock": "9"}], "words": ["domani alle 9"]}
+{"id": "t-38", "lang": "it", "text": "Domani alle 9 chiama il dentista e poi fai la spesa per 4 persone.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow", "clock": "9"}], "words": ["Domani alle 9"]}
+{"id": "t-39", "lang": "it", "text": "Venerdì alle 6 porta i bambini a calcio, la partita finisce alle 8.", "now": "2026-12-13T18:57", "alts": [{"day": "friday", "clock": "6"}], "words": ["Venerdì alle 6"]}
+{"id": "t-40", "lang": "it", "text": "Ricordami alle 18 che è il compleanno di Giulia e compie 30 anni.", "now": "2026-12-13T18:57", "alts": [{"clock": "18"}], "words": ["alle 18"]}
+{"id": "t-41", "lang": "it", "text": "Tra 10 minuti spegni il forno, ci sono 200 gradi.", "now": "2026-12-13T18:57", "alts": [{"in": {"minutes": 10}}], "words": ["Tra 10 minuti"]}
+{"id": "t-42", "lang": "it", "text": "Ricordami di chiamare la nonna una di queste sere.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-43", "lang": "it", "text": "Ricordami lunedì di portare 2 euro per il caffè.", "now": "2026-12-13T18:57", "alts": [{"day": "monday"}], "words": ["lunedì"]}
+{"id": "t-44", "lang": "it", "text": "Il 2 giugno è la festa della Repubblica, ricordami di esporre la bandiera.", "now": "2026-12-13T18:57", "alts": [{"day": "02/06"}], "words": ["Il 2 giugno"]}
+{"id": "t-45", "lang": "it", "text": "Ricordami di finire i 3 capitoli entro venerdì sera.", "now": "2026-12-13T18:57", "alts": [{"day": "friday", "part_of_day": "evening"}], "words": ["venerdì sera"]}
+{"id": "t-46", "lang": "it", "text": "Ricordami di comprare 7 e mezzo di carte da gioco.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-47", "lang": "it", "text": "Ricordami che la riunione dura un'ora e mezza.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-48", "lang": "it", "text": "A pranzo con Anna parliamo del viaggio, ricordamelo.", "now": "2026-12-13T18:57", "alts": [{"part_of_day": "noon"}], "words": ["a pranzo"]}
+{"id": "t-49", "lang": "it", "text": "Ricordami di non mangiare un altro pranzo così pesante.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-50", "lang": "it", "text": "Ricordami di ordinare una cena per 2 su Glovo.", "now": "2026-12-13T18:57", "alts": [{}, {"part_of_day": "evening"}], "words": ["", "una cena", "cena"]}
+{"id": "t-51", "lang": "en", "text": "Remind me to buy 3 pounds of potatoes.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-52", "lang": "en", "text": "Remind me to call May about the party.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-53", "lang": "en", "text": "Remind me to read Robinson Crusoe and Friday's chapter.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-54", "lang": "en", "text": "Remind me the office is on the fourth floor.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-55", "lang": "en", "text": "Remind me that my room number is 214.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-56", "lang": "en", "text": "Remind me that Luke is 8 and Sara is 10.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-57", "lang": "en", "text": "Remind me the shop is at 12 Main Street.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-58", "lang": "en", "text": "Remind me to take the 64 bus downtown.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-59", "lang": "en", "text": "Remind me the score was 3 to 1.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-60", "lang": "en", "text": "Remind me to buy the iPhone 15 at 20% off.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-61", "lang": "en", "text": "Yesterday at 5 I saw Mark, remind me to call him back.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-62", "lang": "en", "text": "This morning the alarm rang at 7, remind me to change it.", "now": "2026-12-13T18:57", "alts": [{}, {"day": "today", "clock": "7", "part_of_day": "morning"}], "words": ["", "This morning the alarm rang at 7", "at 7"]}
+{"id": "t-63", "lang": "en", "text": "The shop opens at 9, remind me to go there.", "now": "2026-12-13T18:57", "alts": [{}, {"clock": "9"}], "words": ["", "at 9"]}
+{"id": "t-64", "lang": "en", "text": "My brother arrives at 8 but remind me at 7 to get the room ready.", "now": "2026-12-13T18:57", "alts": [{"clock": "7"}], "words": ["at 7"]}
+{"id": "t-65", "lang": "en", "text": "I've been waiting an hour for the plumber, remind me to complain.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-66", "lang": "en", "text": "Remind me to buy half a pound of cheese.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-67", "lang": "en", "text": "Remind me to buy a quarter of ham.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-68", "lang": "en", "text": "Remind me to take a break once in a while.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-69", "lang": "en", "text": "Remind me to invite 6 people for dinner on Saturday.", "now": "2026-12-13T18:57", "alts": [{"day": "saturday", "part_of_day": "evening"}, {"day": "saturday"}], "words": ["for dinner on saturday", "dinner on saturday", "on saturday"]}
+{"id": "t-70", "lang": "en", "text": "Remind me to give the dog 2 pills after dinner.", "now": "2026-12-13T18:57", "alts": [{"part_of_day": "evening"}], "words": ["after dinner"]}
+{"id": "t-71", "lang": "en", "text": "Remind me to call grandma one of these evenings.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-72", "lang": "en", "text": "Remind me on Monday to bring 2 dollars for coffee.", "now": "2026-12-13T18:57", "alts": [{"day": "monday"}], "words": ["on Monday"]}
+{"id": "t-73", "lang": "en", "text": "Remind me the meeting lasts an hour and a half.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-74", "lang": "en", "text": "Remind me not to have another lunch that heavy.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-75", "lang": "en", "text": "Remind me to order a dinner for 2 on Deliveroo.", "now": "2026-12-13T18:57", "alts": [{}, {"part_of_day": "evening"}], "words": ["", "a dinner", "dinner"]}
+{"id": "t-76", "lang": "en", "text": "Remind me that the train is a 7:15 service but I want the 8:15.", "now": "2026-12-13T18:57", "alts": [{}, {"clock": "8:15"}], "words": ["", "the 8:15", "8:15"]}
+{"id": "t-77", "lang": "en", "text": "Remind me tomorrow at 9 to call the plumber, the tap has been leaking for an hour.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow", "clock": "9"}], "words": ["tomorrow at 9"]}
+{"id": "t-78", "lang": "en", "text": "In 10 minutes turn off the oven, it's at 200 degrees.", "now": "2026-12-13T18:57", "alts": [{"in": {"minutes": 10}}], "words": ["In 10 minutes"]}
+{"id": "t-79", "lang": "en", "text": "I slept six hours last night, remind me to go to bed early.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-80", "lang": "en", "text": "Remind me to watch Seven Samurai.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-81", "lang": "en", "text": "Remind me that 24/7 support costs more.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-82", "lang": "en", "text": "Remind me to work 9 to 5 on the report.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-83", "lang": "en", "text": "Remind me the flight is at 14:30 but I need to be there 2 hours before.", "now": "2026-12-13T18:57", "alts": [{"clock": "12:30"}, {"clock": "14:30"}], "words": ["at 14:30", "at 14:30 but i need to be there 2 hours before"]}
+{"id": "t-84", "lang": "en", "text": "Remind me the dentist is at 11.", "now": "2026-12-13T18:57", "alts": [{"clock": "11"}], "words": ["at 11"]}
+{"id": "t-85", "lang": "en", "text": "Remind me to buy a second charger.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-86", "lang": "en", "text": "Remind me to wait a second before replying to Tom.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-87", "lang": "en", "text": "The other day Anna called, remind me to call her back.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-88", "lang": "en", "text": "One day I'll fix the shed, remind me.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-89", "lang": "en", "text": "Remind me on the 25th we have a lunch with the family.", "now": "2026-12-13T18:57", "alts": [{"day": "25/12", "part_of_day": "noon"}, {"day": "25/12"}], "words": ["on the 25th", "the 25th", "on the 25th we have a lunch"]}
+{"id": "t-90", "lang": "en", "text": "Remind me Christmas dinner is at Anna's.", "now": "2026-12-13T18:57", "alts": [{"day": "25/12", "part_of_day": "evening"}, {"day": "25/12"}], "words": ["christmas dinner", "christmas"]}
+{"id": "t-91", "lang": "de", "text": "Erinnere mich, 3 Kilo Kartoffeln zu kaufen.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-92", "lang": "de", "text": "Erinnere mich, dass das Büro im vierten Stock ist.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-93", "lang": "de", "text": "Gestern um 5 habe ich Markus gesehen, erinnere mich, ihn anzurufen.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-94", "lang": "de", "text": "Erinnere mich, ein Abendessen für 2 zu bestellen.", "now": "2026-12-13T18:57", "alts": [{}, {"part_of_day": "evening"}], "words": ["", "ein abendessen", "abendessen"]}
+{"id": "t-95", "lang": "de", "text": "Morgen um 9 den Klempner anrufen, es tropft seit einer Stunde.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow", "clock": "9"}], "words": ["Morgen um 9"]}
+{"id": "t-96", "lang": "fr", "text": "Rappelle-moi d'acheter 3 kilos de pommes de terre.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-97", "lang": "fr", "text": "Rappelle-moi que le bureau est au quatrième étage.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-98", "lang": "fr", "text": "Hier à 5 heures j'ai vu Marc, rappelle-moi de le rappeler.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-99", "lang": "fr", "text": "Rappelle-moi de commander un dîner pour 2.", "now": "2026-12-13T18:57", "alts": [{}, {"part_of_day": "evening"}], "words": ["", "un dîner", "dîner"]}
+{"id": "t-100", "lang": "fr", "text": "Demain à 9 heures appelle le plombier, ça fuit depuis une heure.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow", "clock": "9"}], "words": ["Demain à 9 heures"]}
+{"id": "t-101", "lang": "es", "text": "Recuérdame comprar 3 kilos de patatas.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-102", "lang": "es", "text": "Recuérdame que la oficina está en el cuarto piso.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-103", "lang": "es", "text": "Ayer a las 5 vi a Marcos, recuérdame llamarlo.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "t-104", "lang": "es", "text": "Recuérdame pedir una cena para 2.", "now": "2026-12-13T18:57", "alts": [{}, {"part_of_day": "evening"}], "words": ["", "una cena", "cena"]}
+{"id": "t-105", "lang": "es", "text": "Mañana a las 9 llama al fontanero, gotea desde hace una hora.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow", "clock": "9"}], "words": ["Mañana a las 9"]}
