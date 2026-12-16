@@ -1187,6 +1187,13 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
         return Comp(CK.FROM, pt.parts, i, pt.e, 2)
     }
 
+    /** Chinese says "in advance" before the quantity, as in "提前一小时提醒我". */
+    fun prefixedAdvanceOffsets(): List<Comp> = (0 until n).mapNotNull { i ->
+        if (!has(i, T.IN_ADVANCE)) return@mapNotNull null
+        val qty = qtyAt(i + 1) ?: return@mapNotNull null
+        Comp(CK.REL, Parts(), i, qty.end, 1, -qty.span)
+    }
+
     private fun prio(k: CK) = when (k) {
         CK.RANGE -> 6; CK.UNTIL -> 5; CK.IN -> 4; CK.DURATION -> 4; CK.FROM -> 3; CK.REL -> 2; CK.POINT -> 1
         else -> 0

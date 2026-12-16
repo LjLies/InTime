@@ -196,3 +196,6 @@ note has one possible anchor. The anchor span points to the appointment words.
 A caller can resolve the full event date and subtract the offset across midnight,
 or ask for clarification when the appointment or its clock time is missing.
 This is available alongside the existing `parts` and `times` readings.
+
+For Chinese, the lead time can come before or after the request, such as
+“明天下午三点看牙医。提前一小时提醒我。” and “提醒我提早一小時”.

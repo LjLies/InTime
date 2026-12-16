@@ -204,7 +204,7 @@ object Assembler {
             val (p, us, ue) = finish(g, clusters, cl, rels)
             AsmTime(if (cl.past) p.copy(past = true) else p, scores.getValue(cl), cl.past, us, ue)
         }
-        val advances = advances(g, clusters, rels, remind, scores)
+        val advances = advances(g, clusters, rels + g.prefixedAdvanceOffsets(), remind, scores)
         if (best == null) return Assembled(Parts(), 0.0, -1, -1, all, advances)
         val b = all[clusters.indexOf(best)]
         return Assembled(b.parts, b.score, b.unitStart, b.unitEnd, all, advances)
@@ -220,7 +220,9 @@ object Assembler {
             .singleOrNull()
         val anchor = event?.let { AsmTime(normalize(it.parts), scores.getValue(it), false, it.s, it.e) }
         return rels.mapNotNull { rel ->
-            val offset = rel.rel ?: return@mapNotNull null
+            val offset = rel.rel?.takeUnless { it.isZero } ?: return@mapNotNull null
+            // Chinese can put the offset directly before the request ("提前一小时提醒我").
+            if (g.lang == Lang.ZH && rel.e in remind) return@mapNotNull AsmAdvance(offset, anchor, rel.s, rel.e)
             val cue = remind.lastOrNull { it < rel.s } ?: return@mapNotNull null
             // Bind an offset in the reminder request. "Remind me at 8. I get there an hour
             // before" is a different use of "before", even though both appear in the note.

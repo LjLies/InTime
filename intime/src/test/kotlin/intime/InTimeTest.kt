@@ -11,6 +11,25 @@ class InTimeTest {
         assertEquals(json, InTime.parse(text, lang, now).toJson(), text)
 
     @Test
+    fun chineseAdvanceOffsetsWorkBeforeAndAfterTheCue() {
+        val examples = listOf(
+            "明天下午三点看牙医。提前一小时提醒我。" to "提前一小时",
+            "明天下午三點看牙醫，提醒我提早一小時。" to "提早一小時",
+            "明天下午三点看牙医，一小时前提醒我。" to "一小时前",
+        )
+        for ((text, offset) in examples) {
+            val request = InTime.analyse(text, "zh", now).advanceReminders.single()
+            assertEquals(offset, request.matchedText(text))
+            assertEquals(Span(hours = -1), request.offset)
+            assertEquals(LocalDateTime.of(2026, 12, 14, 15, 0), InTime.resolve(request.anchor!!.parts, now).start)
+        }
+        val day = InTime.analyse("一个星期后去理发，提前一天提醒我。", "zh", now).advanceReminders.single()
+        assertEquals(Span(days = -1), day.offset)
+        assertEquals(LocalDateTime.of(2026, 12, 20, 15, 20), InTime.resolve(day.anchor!!.parts, now).start)
+        assertEquals(emptyList(), InTime.analyse("明天下午三点看牙医，我会提前一小时到。", "zh", now).advanceReminders)
+    }
+
+    @Test
     fun advanceRequestsKeepTheUnshiftedAnchorAndBothSpans() {
         val said = LocalDateTime.of(2026, 12, 1, 10, 0)
         val italian = "Devo andare dal dentista domani alle 3 del pomeriggio, ricordamelo un'ora prima"
