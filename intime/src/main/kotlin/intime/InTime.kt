@@ -60,7 +60,7 @@ object InTime {
             val bonus = if (l == hint) 1.0 else 0.0
             val familiarity = known(r) * 0.05
             val sc = r.score + bonus + familiarity
-            val cand = Reading(l, r.parts, sc, r.comps, r.units, r.start, r.end, r.times)
+            val cand = Reading(l, r.parts, sc, r.comps, r.units, r.start, r.end, r.times, r.advanceReminders)
             if (best == null || sc > best.score + 1e-9) best = cand
         }
         return best ?: Reading(Lang.EN, Parts(), 0.0, emptyList(), emptyList())
@@ -87,10 +87,16 @@ object InTime {
             start = toks[units[a.unitStart].t0].start
             end = toks[units[a.unitEnd - 1].t1 - 1].end
         }
-        val times = a.all.filter { it.unitStart >= 0 && it.unitEnd > it.unitStart }.map {
-            FoundTime(it.parts, it.score, it.past, toks[units[it.unitStart].t0].start, toks[units[it.unitEnd - 1].t1 - 1].end)
+        fun textStart(unit: Int) = toks[units[unit].t0].start
+        fun textEnd(unit: Int) = toks[units[unit - 1].t1 - 1].end
+        fun found(time: AsmTime) = FoundTime(
+            time.parts, time.score, time.past, textStart(time.unitStart), textEnd(time.unitEnd),
+        )
+        val times = a.all.filter { it.unitStart >= 0 && it.unitEnd > it.unitStart }.map(::found)
+        val advances = a.advances.map {
+            AdvanceReminder(it.offset, it.anchor?.let(::found), textStart(it.unitStart), textEnd(it.unitEnd))
         }
-        return Reading(l, a.parts, score, cs, units, start, end, times)
+        return Reading(l, a.parts, score, cs, units, start, end, times, advances)
     }
 
     private fun wordCount(toks: List<Tok>) = toks.count { it.kind != K.PUNCT }

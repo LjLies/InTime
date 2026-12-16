@@ -11,6 +11,48 @@ class InTimeTest {
         assertEquals(json, InTime.parse(text, lang, now).toJson(), text)
 
     @Test
+    fun advanceRequestsKeepTheUnshiftedAnchorAndBothSpans() {
+        val said = LocalDateTime.of(2026, 12, 1, 10, 0)
+        val italian = "Devo andare dal dentista domani alle 3 del pomeriggio, ricordamelo un'ora prima"
+        val it = InTime.analyse(italian, "it", said).advanceReminders.single()
+        assertEquals(Span(hours = -1), it.offset)
+        assertEquals("un'ora prima", it.matchedText(italian))
+        assertEquals("domani alle 3 del pomeriggio", it.anchor?.matchedText(italian))
+        assertEquals(LocalDateTime.of(2026, 12, 2, 15, 0), InTime.resolve(it.anchor!!.parts, said).start)
+
+        val english = "I have a dentist appointment on December 10 at 12:30 AM. Remind me an hour before."
+        val en = InTime.analyse(english, "en", said).advanceReminders.single()
+        assertEquals(Span(hours = -1), en.offset)
+        assertEquals("an hour before", en.matchedText(english))
+        assertEquals(LocalDateTime.of(2026, 12, 10, 0, 30), InTime.resolve(en.anchor!!.parts, said).start)
+    }
+
+    @Test
+    fun advanceRequestsKeepDateOnlyMissingAndAmbiguousAnchorsDistinct() {
+        val date = "Devo andare dal dentista il 10 Dicember. Ricordamelo un'ora prima."
+        val relative = InTime.analyse(date, "it", now).advanceReminders.single()
+        assertEquals(Parts(day = "10/12"), relative.anchor?.parts)
+        val week = "Tra una settimana devo andare dal parrucchiere, ricordamelo il giorno prima."
+        val dayBefore = InTime.analyse(week, "it", now).advanceReminders.single()
+        assertEquals(Span(days = -1), dayBefore.offset)
+        assertEquals(Parts(inSpan = Span(weeks = 1)), dayBefore.anchor?.parts)
+        assertEquals(null, InTime.analyse("Remind me an hour before", "en", now).advanceReminders.single().anchor)
+        val twoEvents = "The dentist is tomorrow at 9. The haircut is on Friday at 11. Remind me an hour before."
+        assertEquals(null, InTime.analyse(twoEvents, "en", now).advanceReminders.single().anchor)
+    }
+
+    @Test
+    fun anOffsetOutsideTheReminderRequestDoesNotBindAnAdvanceReminder() {
+        val examples = listOf(
+            "Remind me at 8. I get there an hour before.",
+            "Remind me at 8 to bring the form I filled out an hour before.",
+            "The meeting is tomorrow at 11. I need to be there an hour before.",
+            "Remind me in an hour.",
+        )
+        for (text in examples) assertEquals(emptyList(), InTime.analyse(text, "en", now).advanceReminders, text)
+    }
+
+    @Test
     fun examplesFromTheBrief() {
         check("domani alle sei di sera", "it", """{"day": "tomorrow", "clock": "6", "part_of_day": "evening"}""")
         check("tra un'ora e mezza", "it", """{"in": {"hours": 1, "minutes": 30}}""")

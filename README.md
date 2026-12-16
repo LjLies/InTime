@@ -186,3 +186,13 @@ still fail.
 4. **Assembly** (`Assemble.kt`): merges compatible pieces into candidate times, applies
    self-corrections, picks the one the reminder is for, and normalises it.
 5. **Resolver** (`Resolver.kt`): the rules above.
+
+## Advance reminders in a whole note
+
+`InTime.analyse(...).advanceReminders` exposes requests such as “the dentist is
+tomorrow at three. Remind me an hour before.” Each result retains the signed
+offset, the source span for that phrase, and the event's unshifted time when the
+note has one possible anchor. The anchor span points to the appointment words.
+A caller can resolve the full event date and subtract the offset across midnight,
+or ask for clarification when the appointment or its clock time is missing.
+This is available alongside the existing `parts` and `times` readings.
