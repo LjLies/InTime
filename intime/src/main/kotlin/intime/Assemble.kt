@@ -72,11 +72,6 @@ object Clock {
 }
 
 /**
- * One reading of a note: the [parts] found, the language used, and where the time words are in
- * the original text ([start] inclusive to [end] exclusive, as character offsets; -1 when nothing was
- * found).
- */
-/**
  * A time found in a note: its [parts], how sure the grammar is of it ([score]), whether it was
  * said about the past ("ieri alle 5", "last Monday at 3"), and where it is in the note.
  */
@@ -85,6 +80,21 @@ class FoundTime(val parts: Parts, val score: Double, val past: Boolean, val star
     fun matchedText(original: String): String? = if (start in 0..end && end <= original.length) original.substring(start, end) else null
 }
 
+/** A reminder requested before an event elsewhere in the note, such as "remind me an hour before". */
+data class AdvanceReminder(
+    /** Negative offset to add to the event's start. */
+    val offset: Span,
+    /** The event before applying the offset, when the note gives a single possible anchor. */
+    val anchor: FoundTime?,
+    /** The offset phrase in the original text, as character offsets. */
+    val start: Int,
+    val end: Int,
+) {
+    fun matchedText(original: String): String? =
+        if (start in 0..end && end <= original.length) original.substring(start, end) else null
+}
+
+/** One reading of a note, with character offsets in the original text. */
 class Reading(
     val lang: Lang,
     val parts: Parts,
@@ -95,6 +105,7 @@ class Reading(
     val end: Int = -1,
     /** Every time found, in the order said; [parts] is the best of those not about the past. */
     val times: List<FoundTime> = emptyList(),
+    val advanceReminders: List<AdvanceReminder> = emptyList(),
 ) {
     /** The words of the note that say the time, or null. */
     fun matchedText(original: String): String? = if (start in 0..end && end <= original.length) original.substring(start, end) else null
@@ -103,7 +114,12 @@ class Reading(
 /** One time found in a note, over units [unitStart, unitEnd). */
 class AsmTime(val parts: Parts, val score: Double, val past: Boolean, val unitStart: Int, val unitEnd: Int)
 
-class Assembled(val parts: Parts, val score: Double, val unitStart: Int, val unitEnd: Int, val all: List<AsmTime> = emptyList())
+data class AsmAdvance(val offset: Span, val anchor: AsmTime?, val unitStart: Int, val unitEnd: Int)
+
+class Assembled(
+    val parts: Parts, val score: Double, val unitStart: Int, val unitEnd: Int,
+    val all: List<AsmTime> = emptyList(), val advances: List<AsmAdvance> = emptyList(),
+)
 
 object Assembler {
     private class Cluster(var parts: Parts, val comps: ArrayList<Comp>, var s: Int, var e: Int, var past: Boolean = false)
@@ -136,7 +152,6 @@ object Assembler {
             clusters.add(nc)
             cur = nc
         }
-        if (clusters.isEmpty()) return Assembled(Parts(), 0.0, -1, -1)
         // self-corrections: "alle 6, no aspetta, alle 7" keeps the later value
         val corrections = (0 until g.n).filter { g.has(it, T.CORRECT) }
         var ci = 1
@@ -189,9 +204,37 @@ object Assembler {
             val (p, us, ue) = finish(g, clusters, cl, rels)
             AsmTime(if (cl.past) p.copy(past = true) else p, scores.getValue(cl), cl.past, us, ue)
         }
-        if (best == null) return Assembled(Parts(), 0.0, -1, -1, all)
+        val advances = advances(g, clusters, rels + g.prefixedAdvanceOffsets(), remind, scores)
+        if (best == null) return Assembled(Parts(), 0.0, -1, -1, all, advances)
         val b = all[clusters.indexOf(best)]
-        return Assembled(b.parts, b.score, b.unitStart, b.unitEnd, all)
+        return Assembled(b.parts, b.score, b.unitStart, b.unitEnd, all, advances)
+    }
+
+    /** Keep the event and offset separately so callers can subtract from a full date and time. */
+    private fun advances(
+        g: Grammar, clusters: List<Cluster>, rels: List<Comp>, remind: List<Int>,
+        scores: Map<Cluster, Double>,
+    ): List<AsmAdvance> {
+        if (rels.isEmpty() || remind.isEmpty()) return emptyList()
+        val event = clusters.filter { !it.past && !it.parts.copy(duration = null, until = null).isEmpty }
+            .singleOrNull()
+        val anchor = event?.let { AsmTime(normalize(it.parts), scores.getValue(it), false, it.s, it.e) }
+        return rels.mapNotNull { rel ->
+            val offset = rel.rel?.takeUnless { it.isZero } ?: return@mapNotNull null
+            // Chinese can put the offset directly before the request ("提前一小时提醒我").
+            if (g.lang == Lang.ZH && rel.e in remind) return@mapNotNull AsmAdvance(offset, anchor, rel.s, rel.e)
+            val cue = remind.lastOrNull { it < rel.s } ?: return@mapNotNull null
+            // Bind an offset in the reminder request. "Remind me at 8. I get there an hour
+            // before" is a different use of "before", even though both appear in the note.
+            val intervening = cue + 1 until rel.s
+            val newClause = intervening.any { k ->
+                val unit = g.u[k]
+                // A period after a number may have been swallowed as a German-style ordinal.
+                unit.kind == K.PUNCT || g.has(k, T.CLAUSE) || unit.tok?.ord == true
+            }
+            if (newClause || clusters.any { it.s in intervening }) return@mapNotNull null
+            AsmAdvance(offset, anchor, rel.s, rel.e)
+        }
     }
 
     /** The parts of one time, completed from the rest of the note, and the units it spans. */

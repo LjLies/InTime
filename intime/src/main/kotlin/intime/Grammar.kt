@@ -1013,6 +1013,16 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
         return cands.maxByOrNull { it.e }
     }
 
+    /** A quantity or a day with a definite article, as in "the day before". */
+    private fun anchorQuantity(i: Int): QtyV? {
+        val qty = qtyAt(i)
+        if (qty != null) return qty
+        val j = if (has(i, T.THE)) i + 1 else i
+        return if (has(j, T.DAYW) && (has(j + 1, T.AFTER) || has(j + 1, T.BEFORE))) {
+            QtyV(Span(days = 1), j + 1)
+        } else null
+    }
+
     /** "two weeks after tomorrow", "Monday week", "lunedì a otto", "the day after Christmas", "an hour before 5". */
     fun anchorExpr(i: Int): Comp? {
         val cands = ArrayList<Comp>()
@@ -1046,18 +1056,8 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
         }
         // qty AFTER/BEFORE/FROM point
         run {
-            var q = qtyAt(i)
-            var qEnd = q?.end ?: -1
-            // "the day after X", "il giorno dopo X", "der Tag nach X"
-            if (q == null) {
-                var j = i
-                if (has(j, T.THE)) j++
-                if (has(j, T.DAYW) && (has(j + 1, T.AFTER) || has(j + 1, T.BEFORE))) {
-                    q = QtyV(Span(days = 1), j + 1); qEnd = j + 1
-                }
-            }
-            if (q == null) return@run
-            val k = qEnd
+            val q = anchorQuantity(i) ?: return@run
+            val k = q.end
             if (sense(k, T.DAYREL)?.v == 2 && (u[k].text.startsWith("dopo") || u[k].text.startsWith("apres") || u[k].text.startsWith("uber"))) {
                 withAnchor(q.span, PointV(Parts(day = "tomorrow"), k, k + 1, 2), i, k + 1, false)
                 return@run
@@ -1187,6 +1187,13 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
         return Comp(CK.FROM, pt.parts, i, pt.e, 2)
     }
 
+    /** Chinese says "in advance" before the quantity, as in "提前一小时提醒我". */
+    fun prefixedAdvanceOffsets(): List<Comp> = (0 until n).mapNotNull { i ->
+        if (!has(i, T.IN_ADVANCE)) return@mapNotNull null
+        val qty = qtyAt(i + 1) ?: return@mapNotNull null
+        Comp(CK.REL, Parts(), i, qty.end, 1, -qty.span)
+    }
+
     private fun prio(k: CK) = when (k) {
         CK.RANGE -> 6; CK.UNTIL -> 5; CK.IN -> 4; CK.DURATION -> 4; CK.FROM -> 3; CK.REL -> 2; CK.POINT -> 1
         else -> 0
@@ -1216,8 +1223,8 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
             if (has(i, T.VOID) && cands.isEmpty()) cands.add(Comp(CK.VOID, Parts(), i, i + 1, 0))
             // a bare quantity: "20 minuti" as a whole phrase
             if (bare) qtyAt(i)?.let { q -> cands.add(Comp(CK.IN, Parts(inSpan = q.span), i, q.end, 0)) }
-            // "un'ora prima", "two hours before": relative to another time in the note
-            qtyAt(i)?.let { q ->
+            // "un'ora prima", "the day before": relative to another time in the note
+            anchorQuantity(i)?.let { q ->
                 if (has(q.end, T.BEFORE) && pointAt(q.end + 1, true) == null) cands.add(Comp(CK.REL, Parts(), i, q.end + 1, 1, -q.span))
             }
             val best = cands.maxWithOrNull(compareBy<Comp>({ it.e }, { it.strength }, { prio(it.kind) }))
