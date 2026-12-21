@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 LjL
+// SPDX-License-Identifier: GPL-3.0-or-later
+
 package intime
 
 /** A token or phrase after lexicon lookup: the input to the grammar. */

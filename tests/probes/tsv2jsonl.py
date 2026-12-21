@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 LjL
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Converts a probe list (lang, text, expected JSON, optional now) to the JSONL test format."""
 import json, sys
 src, dst = sys.argv[1], sys.argv[2]

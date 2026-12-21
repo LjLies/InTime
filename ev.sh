@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-FileCopyrightText: 2026 LjL
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Builds, then scores the given test files and prints the failures compactly.
 cd "$(dirname "$0")"
 gradle --console=plain -q :cli:installDist 2>&1 | grep -v "^w:\|Picked up"

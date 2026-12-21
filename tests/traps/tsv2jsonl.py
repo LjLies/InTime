@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 LjL
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Converts a traps list to the JSONL test format.
 
 Columns: lang, text, the fair answers as JSON separated by " || " ({} for no time), and the fair
