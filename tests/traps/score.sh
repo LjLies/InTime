@@ -1,4 +1,6 @@
 #!/bin/sh
+# SPDX-FileCopyrightText: 2026 LjL
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Builds the command-line tool and scores all batteries (the held-out traps only with "held")
 cd "$(dirname "$0")/../.."
 gradle -q :cli:installDist 2>&1 | grep -v Picked

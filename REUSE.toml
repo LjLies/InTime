@@ -1,0 +1,9 @@
+# Licensing of every file, for the REUSE tool (https://reuse.software): `reuse lint` checks it.
+# Source files carry their own SPDX header; this covers the rest (test data, results, docs).
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 LjL"
+SPDX-License-Identifier = "GPL-3.0-or-later"

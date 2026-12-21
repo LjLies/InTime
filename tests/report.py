@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 LjL
+# SPDX-License-Identifier: GPL-3.0-or-later
+
 """Scores every test file and writes tests/RESULTS.md and tests/results/<name>.report.jsonl.
 
 Run from the repository root after `gradle :cli:installDist`:  python3 tests/report.py
