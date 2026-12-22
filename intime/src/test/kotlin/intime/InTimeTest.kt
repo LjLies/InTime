@@ -112,6 +112,17 @@ class InTimeTest {
     }
 
     @Test
+    fun oddDatesAndLongNumbersDoNotThrow() {
+        val leap = LocalDateTime.of(2028, 2, 1, 9, 0) // Mardi Gras is on 29 February
+        val eves = mapOf("en" to "the eve of mardi gras", "it" to "la vigilia di carnevale", "de" to "am vorabend veilchendienstag",
+            "fr" to "la veille du mardi gras", "es" to "la vispera de carnaval")
+        for ((l, text) in eves) assertEquals("28/02", InTime.parse(text, l, leap).day, text)
+        for (l in Lang.values()) for (sep in listOf(":", ".", ",", "/", "-", " ")) {
+            for (text in listOf("333123456789${sep}5", "5${sep}333123456789", "20${sep}12${sep}333123456789")) InTime.parse(text, l.code, now)
+        }
+    }
+
+    @Test
     fun aNoteCanEndOnAbout() {
         check("What was this about", "en", "{}")
         // nor does any other word of the lexicons make it throw at the end of a note
