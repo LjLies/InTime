@@ -657,7 +657,8 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
             val inner = dayPiece(k)
             if (inner != null && inner.first.day != null && inner.first.day!!.contains('/')) {
                 val d = inner.first.day!!
-                val date = LocalDate.of(2023, d.substring(3).toInt(), d.substring(0, 2).toInt())
+                // any year would do, but only a leap year has 29 February (Mardi Gras in 2028)
+                val date = LocalDate.of(if (d == "29/02") 2024 else 2023, d.substring(3).toInt(), d.substring(0, 2).toInt())
                 val eveText = u[j].text
                 val pod = if (eveText.contains("sera") || eveText.contains("abend") || eveText.contains("soir") ||
                     eveText.contains("night") || eveText.contains("noche") || eveText.contains("evening")) "evening" else null

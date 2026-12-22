@@ -78,6 +78,9 @@ object Text {
         return sb.toString() to map.toIntArray()
     }
 
+    /** Digits as a number; one too long to be any (a phone or card number) counts as the largest. */
+    private fun int(digits: String) = digits.toIntOrNull() ?: Int.MAX_VALUE
+
     fun tokenize(raw: String): List<Tok> {
         val (s, map) = foldMapped(raw)
         val n = s.length
@@ -115,7 +118,7 @@ object Text {
                     if (peek(k) == ':' && peek(k + 1).isDigit()) { // seconds
                         k++; while (k < n && s[k].isDigit()) k++
                     }
-                    out.add(Tok(s.substring(i, k), K.TIME, d1.toInt(), d2.toInt()))
+                    out.add(Tok(s.substring(i, k), K.TIME, int(d1), int(d2)))
                     i = k; continue
                 }
                 if (peek(j) == 'h' && !peek(j + 1).isLetter() && d1.length <= 2) {
@@ -124,10 +127,10 @@ object Text {
                     var e = k
                     while (e < n && s[e].isDigit()) e++
                     if (e > k && e - k <= 2) {
-                        out.add(Tok(s.substring(i, e), K.TIME, d1.toInt(), s.substring(k, e).toInt()))
+                        out.add(Tok(s.substring(i, e), K.TIME, int(d1), int(s.substring(k, e))))
                         i = e
                     } else {
-                        out.add(Tok(s.substring(i, j + 1), K.TIME, d1.toInt(), 0))
+                        out.add(Tok(s.substring(i, j + 1), K.TIME, int(d1), 0))
                         i = j + 1
                     }
                     continue
@@ -142,36 +145,36 @@ object Text {
                     if (peek(k) == sep && peek(k + 1).isDigit()) {
                         var y = k + 1
                         while (y < n && s[y].isDigit()) y++
-                        year = s.substring(k + 1, y).toInt()
+                        year = int(s.substring(k + 1, y))
                         e = y
                     }
                     if (sep == '-') {
                         if (year < 0) {
                             // a range like 3-5
-                            out.add(Tok(d1, K.NUM, d1.toInt(), lead0 = d1.length > 1 && d1[0] == '0'))
+                            out.add(Tok(d1, K.NUM, int(d1), lead0 = d1.length > 1 && d1[0] == '0'))
                             out.add(Tok("-", K.DASH))
                             i = j + 1; continue
                         }
                         // ISO 2026-12-20
                         if (d1.length == 4) {
-                            out.add(Tok(s.substring(i, e), K.SLASH, year, d2.toInt(), d1.toInt())); i = e; continue
+                            out.add(Tok(s.substring(i, e), K.SLASH, year, int(d2), int(d1))); i = e; continue
                         }
-                        out.add(Tok(s.substring(i, e), K.SLASH, d1.toInt(), d2.toInt(), year)); i = e; continue
+                        out.add(Tok(s.substring(i, e), K.SLASH, int(d1), int(d2), year)); i = e; continue
                     }
                     if (sep == '/') {
-                        out.add(Tok(s.substring(i, e), K.SLASH, d1.toInt(), d2.toInt(), year)); i = e; continue
+                        out.add(Tok(s.substring(i, e), K.SLASH, int(d1), int(d2), year)); i = e; continue
                     }
                     // '.'
                     if (year >= 0 || (peek(k) == '.' && !peek(k + 1).isDigit())) {
                         if (year < 0) e = k + 1
-                        out.add(Tok(s.substring(i, e), K.DDATE, d1.toInt(), d2.toInt(), year)); i = e; continue
+                        out.add(Tok(s.substring(i, e), K.DDATE, int(d1), int(d2), year)); i = e; continue
                     }
                     if (d1.length <= 2 && d2.length <= 2) {
-                        out.add(Tok(s.substring(i, k), K.PAIR, d1.toInt(), d2.toInt(), if (d2.length == 1) 1 else 2))
+                        out.add(Tok(s.substring(i, k), K.PAIR, int(d1), int(d2), if (d2.length == 1) 1 else 2))
                         i = k; continue
                     }
                     // a decimal like 1.5
-                    out.add(Tok(s.substring(i, k), K.PAIR, d1.toInt(), d2.toInt(), d2.length))
+                    out.add(Tok(s.substring(i, k), K.PAIR, int(d1), int(d2), d2.length))
                     i = k; continue
                 }
                 if (peek(j) == ',' && peek(j + 1).isDigit()) {
@@ -179,7 +182,7 @@ object Text {
                     while (k < n && s[k].isDigit()) k++
                     val d2 = s.substring(j + 1, k)
                     if (d1.length <= 2 && d2.length <= 2) {
-                        out.add(Tok(s.substring(i, k), K.PAIR, d1.toInt(), d2.toInt(), d2.length)); i = k; continue
+                        out.add(Tok(s.substring(i, k), K.PAIR, int(d1), int(d2), d2.length)); i = k; continue
                     }
                 }
                 // ordinal suffixes and glued letters: 1st, 20th, 6pm, 17h, 20min
@@ -189,22 +192,22 @@ object Text {
                     val suf = s.substring(j, k)
                     val m = ordSuffix.matchEntire(d1 + suf)
                     if (m != null && suf != "e" && suf != "a" && suf != "o") {
-                        out.add(Tok(d1 + suf, K.NUM, d1.toInt(), ord = true)); i = k; continue
+                        out.add(Tok(d1 + suf, K.NUM, int(d1), ord = true)); i = k; continue
                     }
                     if (m != null && (suf == "o" || suf == "a") && d1.length <= 2 && !peek(k).isLetter()) {
-                        out.add(Tok(d1 + suf, K.NUM, d1.toInt(), ord = true)); i = k; continue
+                        out.add(Tok(d1 + suf, K.NUM, int(d1), ord = true)); i = k; continue
                     }
                     if (m != null && suf == "e" && d1.length <= 2) {
-                        out.add(Tok(d1 + suf, K.NUM, d1.toInt(), ord = true)); i = k; continue
+                        out.add(Tok(d1 + suf, K.NUM, int(d1), ord = true)); i = k; continue
                     }
-                    out.add(Tok(d1, K.NUM, d1.toIntOrNull() ?: Int.MAX_VALUE, lead0 = d1.length > 1 && d1[0] == '0'))
+                    out.add(Tok(d1, K.NUM, int(d1), lead0 = d1.length > 1 && d1[0] == '0'))
                     i = j; continue
                 }
                 // German ordinal "20." followed by a word
                 if (peek(j) == '.' && peek(j + 1) == ' ' && peek(j + 2).isLetter() && d1.length <= 2) {
-                    out.add(Tok(d1, K.NUM, d1.toInt(), ord = true)); i = j + 1; continue
+                    out.add(Tok(d1, K.NUM, int(d1), ord = true)); i = j + 1; continue
                 }
-                out.add(Tok(d1, K.NUM, if (d1.length > 9) Int.MAX_VALUE else d1.toInt(), lead0 = d1.length > 1 && d1[0] == '0'))
+                out.add(Tok(d1, K.NUM, int(d1), lead0 = d1.length > 1 && d1[0] == '0'))
                 i = j; continue
             }
             if (c.isLetter()) {
