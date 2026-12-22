@@ -1,0 +1,72 @@
+# "About" before a number: an amount when what is counted follows, a time otherwise.
+# Amounts
+en	Later today you remind me to merge about two changes into Euclido and release.	{}	
+en	Remind me to merge about two changes.	{}	
+en	Remind me about two changes.	{}	
+en	Remind me to buy around six eggs.	{}	
+en	Remind me to print roughly 10 copies.	{}	
+en	Remind me to order approximately 12 chairs.	{}	
+en	Remind me to get like two coffees.	{}	
+en	Remind me to bring maybe three big boxes.	{}	
+en	We have around 20 guests, remind me to buy wine.	{}	
+en	Remind me tomorrow to send about five emails.	{"day":"tomorrow"}	tomorrow
+en	Remind me at 9 to water about four plants.	{"clock":"9"}	at 9
+en	Buy apples, about six big ones.	{}	
+it	Ricordami di comprare circa due piante.	{}	
+it	Ricordami di stampare più o meno 10 copie.	{}	
+it	Ricordami di prendere tipo tre scatole.	{}	
+it	Ricordami domani di mandare circa cinque email.	{"day":"tomorrow"}	domani
+it	Ricordami di invitare all'incirca 12 amici.	{}	
+de	Erinnere mich, etwa zwei Änderungen zu übernehmen.	{}	
+de	Erinnere mich, ungefähr zehn Kopien zu drucken.	{}	
+de	Erinnere mich morgen, rund fünf Mails zu schicken.	{"day":"tomorrow"}	morgen
+fr	Rappelle-moi d'acheter environ deux plantes.	{}	
+fr	Rappelle-moi d'imprimer à peu près dix copies.	{}	
+fr	Rappelle-moi demain d'envoyer environ cinq messages.	{"day":"tomorrow"}	demain
+es	Recuérdame comprar unas dos plantas.	{}	
+es	Recuérdame imprimir aproximadamente diez copias.	{}	
+es	Recuérdame mañana enviar como cinco correos.	{"day":"tomorrow"}	mañana
+zh	提醒我买大概两个苹果。	{}	
+zh	提醒我打印大约十份文件。	{}	
+# Times
+en	Remind me about two.	{"clock":"2"}	about two
+en	Remind me to call Bea about two.	{"clock":"2"}	about two
+en	Remind me to call Bea at about two.	{"clock":"2"}	at about two
+en	Remind me to call Bea around two tomorrow.	{"day":"tomorrow","clock":"2"}	around two tomorrow
+en	Remind me around 8 take out the trash.	{"clock":"8"}	around 8
+en	Around 8 take out the trash.	{"clock":"8"}	around 8
+en	Remind me around six to call mum.	{"clock":"6"}	around six
+en	Call mum around six if it stops raining.	{"clock":"6"}	around six
+en	Call mum around six so she can sleep.	{"clock":"6"}	around six
+en	Dinner around eight with Anna.	{"clock":"8"} || {"clock":"8","part_of_day":"evening"}	around eight || dinner around eight
+en	Meet Marco around five in the park.	{"clock":"5"}	around five
+en	Meet Marco around five at the station.	{"clock":"5"}	around five
+en	Call the bank around 10 please.	{"clock":"10"}	around 10
+en	I'll be there around two but call me first.	{"clock":"2"}	around two
+en	Call Bea around 2 pm about two changes.	{"clock":"14"}	around 2 pm
+en	Tomorrow around ten car wash.	{"day":"tomorrow","clock":"10"}	tomorrow around ten
+en	Pick up the parcel around five o'clock near home.	{"clock":"5"}	around five o'clock
+en	Call Bea around six thirty then cook.	{"clock":"6:30"}	around six thirty
+it	Chiama Bea verso le due per la festa.	{"clock":"2"}	verso le due
+it	Ricordami verso le otto butta la spazzatura.	{"clock":"8"}	verso le otto
+it	Chiama Bea circa alle due se non piove.	{"clock":"2"}	circa alle due
+it	Chiama Bea alle due circa.	{"clock":"2"}	alle due circa
+de	Ruf Bea gegen zwei zurück.	{"clock":"2"}	gegen zwei
+de	Ruf Bea etwa um zwei an.	{"clock":"2"}	etwa um zwei
+de	Ruf Bea so um zwei an.	{"clock":"2"}	so um zwei
+fr	Appelle Bea vers deux heures pour la fête.	{"clock":"2"}	vers deux heures
+fr	Appelle Bea vers 14h pour la fête.	{"clock":"14"}	vers 14h
+es	Llama a Bea sobre las dos para la fiesta.	{"clock":"2"}	sobre las dos
+es	Llama a Bea a eso de las dos si puedes.	{"clock":"2"}	a eso de las dos
+zh	大概两点提醒我打电话。	{"clock":"2"}	大概两点
+# Added after the rule, from a second round of phrases
+en	Remind me to buy about two or three plants.	{}	
+en	Remind me to call Bea around two or three.	{"clock":"2"}	around two || around two or three
+en	Call Bea around six regarding the invoice.	{"clock":"6"}	around six
+en	Call Bea in about two weeks about three things.	{"in":{"weeks":2}}	in about two weeks
+en	Call Bea around six I'll be home.	{"clock":"6"}	around six
+it	Ricordami di comprare circa due o tre piante.	{}	
+it	Ricordami tra circa due ore di uscire.	{"in":{"hours":2}}	tra circa due ore
+de	Kauf etwa sechs Eier.	{}	
+fr	Achète environ six oeufs.	{}	
+es	Llama a Bea como a las seis.	{"clock":"6"}	como a las seis

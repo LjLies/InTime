@@ -285,6 +285,27 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
         return c.maxWithOrNull(compareBy<ClockV>({ it.end }, { it.strength }))
     }
 
+    /**
+     * The bare number at [num], said after words that start at [i], counts what follows at [next]:
+     * "about two changes", "circa due piante". Only after a word that goes with amounts as well as
+     * with times ("about", not "at about" or "verso le"), and only when a word that could be the
+     * thing counted follows: "around six if it rains" and "around six" alone are times. So is one
+     * right after a day or part of day ("Saturday around ten car boot sale") or, except for
+     * "about", one that starts the request ("remind me around 8 take out the trash").
+     */
+    private fun countsSomething(i: Int, num: Int, next: Int): Boolean {
+        if (num != i + 1 || !has(i, T.ABOUTNUM)) return false
+        // "about two or three plants" counts what follows the second number
+        val at = if (has(next, T.OR) && card(next + 1) != null) next + 2 else next
+        if (at >= n) return false
+        val x = u[at]
+        val thing = x.kind == K.WORD && x.senses.isEmpty() && x.text !in SMALL_WORDS.getValue(lang) ||
+            lang == Lang.ZH && has(at, T.GE)
+        if (!thing) return false
+        if (listOf(T.POD, T.DAYREL, T.DAYPOD, T.WEEKDAY).any { has(i - 1, it) }) return false
+        return !((i == 0 || has(i - 1, T.REMIND)) && u[i].text != "about" && lang != Lang.ZH)
+    }
+
     /** A clock time with its prepositions and suffixes (at, around, o'clock, sharp, am/pm). */
     fun clockPiece(i: Int, ctxClock: Boolean): Pair<Parts, Comp>? {
         var j = i
@@ -338,6 +359,7 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
         // compact digits are a time with "hours" after them, as in "1500 hours"
         val compact = u[j].tok?.kind == K.NUM && (card(j) ?: 0) >= 100 && sense(k, T.UNIT)?.v != Un.HOUR
         if (number && !marked && (weakAt || compact && pre < 2 && !bare)) return null
+        if (number && !marked && countsSomething(i, j, k)) return null
         // strength from context
         var strength = maxOf(st, if (pre == 2) 2 else if (pre == 1) 1 else 0)
         if (strength == 1 && pre == 1 && st == 0) {
@@ -840,6 +862,7 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
             }
             return QtyV(span, e)
         }
+        if (j >= n) return null // the note ends on "environ", "circa"
         // 1h30, 2h (written durations)
         u[j].tok?.let { t ->
             if (t.kind == K.TIME && t.text.contains('h') && t.a in 0..99) {
@@ -1278,3 +1301,30 @@ object Holidays {
         }
     }
 }
+
+/**
+ * Words that can follow a time but can't start the name of a counted thing, so that "around six
+ * with Anna" stays a time. As the tokenizer folds them; the ones with a meaning of their own in the
+ * lexicons ("and", "at", "to") are recognised there.
+ */
+private val SMALL_WORDS: Map<Lang, Set<String>> = mapOf(
+    Lang.EN to words("a an the i you he she it we they my your his her its our their this that these those if so when while " +
+        "unless although though but then than as with without by from in into on at for to and or please i'll i'm we'll " +
+        "you'll he'll she'll they'll it's he's she's let's don't is are was were will would can could should must may " +
+        "might do does did have has had not just also again outside inside near here there which who whose " +
+        "regarding concerning"),
+    Lang.IT to words("il lo la i gli le l un uno una io tu lui lei noi voi loro mi ti ci vi si se ma poi con senza di da " +
+        "in su per a ad al alla e ed o oppure perche quando mentre che non come cosi anche ancora solo qui qua li " +
+        "davanti fuori dentro sotto presso riguardo circa grazie devo dobbiamo ho ha e'"),
+    Lang.DE to words("der die das den dem des ein eine einen einem einer ich du er sie es wir ihr mich dich ihn uns euch " +
+        "mein meine meinen wenn ob weil damit aber dann mit ohne bei beim von vom zu zum zur in im an am auf aus und " +
+        "oder bitte ist sind war wird kann muss soll nicht nur auch noch wieder hier dort zuruck wegen"),
+    Lang.FR to words("le la les l un une des du de d je j tu il elle on nous vous ils elles me m te se s mon ma mes si " +
+        "mais puis alors avec sans chez dans en a au aux sur sous pour par et ou quand pendant que ne pas aussi " +
+        "encore ici devant merci"),
+    Lang.ES to words("el la los las lo un una yo tu el ella nosotros ellos me te se nos mi si pero luego entonces con sin " +
+        "de del en a al por para y o cuando mientras que no tambien otra aqui alli delante gracias"),
+    Lang.ZH to emptySet(),
+)
+
+private fun words(s: String): Set<String> = s.split(' ').toSet()

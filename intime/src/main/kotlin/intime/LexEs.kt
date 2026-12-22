@@ -219,6 +219,6 @@ object LexEs {
         add(T.NOWIS, "son las", "es la", "ya son las", "ahora son las")
         qty(Un.WEEK, 1, "ocho dias")
         qty(Un.WEEK, 2, "quince dias", "15 dias")
-        add(T.ABOUTNUM, "unos", "unas", "aproximadamente", "como", "cerca de", "alrededor de", "sobre")
+        add(T.ABOUTNUM, "unos", "unas", "aproximadamente", "como", "cerca de", "alrededor de", "sobre", "mas o menos", "tipo")
     }
 }

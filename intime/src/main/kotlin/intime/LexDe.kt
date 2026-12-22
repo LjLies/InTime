@@ -225,6 +225,6 @@ object LexDe {
         qty(Un.MIN, 30, "zwei viertelstunden", "2 viertelstunden")
         hol(1003, "am tag der deutschen einheit")
         add(T.NOWIS, "es ist", "jetzt ist es", "es ist schon", "ist es")
-        add(T.ABOUTNUM, "etwa", "ungefahr", "circa", "rund", "zirka", "ca")
+        add(T.ABOUTNUM, "etwa", "ungefahr", "circa", "rund", "zirka", "ca", "so ungefahr", "so etwa")
     }
 }

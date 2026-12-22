@@ -88,6 +88,24 @@ class InTimeTest {
     }
 
     @Test
+    fun aboutWithACountedThingIsAnAmount() {
+        check("Later today you remind me to merge about two changes into Euclido and release.", "en", "{}")
+        check("Remind me to buy about two or three plants", "en", "{}")
+        check("Ricordami di comprare circa due piante", "it", "{}")
+        check("Remind me to call Bea about two", "en", """{"clock": "2"}""")
+        check("Call mum around six if it stops raining", "en", """{"clock": "6"}""")
+        check("Saturday morning around ten car boot sale", "en", """{"day": "saturday", "clock": "10", "part_of_day": "morning"}""")
+        check("Chiama Bea verso le due per la festa", "it", """{"clock": "2"}""")
+    }
+
+    @Test
+    fun aNoteCanEndOnAbout() {
+        check("What was this about", "en", "{}")
+        check("Chiama Bea alle due circa", "it", """{"clock": "2"}""")
+        check("Appelle Bea vers six heures environ", "fr", """{"clock": "6"}""")
+    }
+
+    @Test
     fun wholeNote() {
         val text = "Uhm, okay, tomorrow at six remind me that I have to send the photos to Marta"
         val r = InTime.analyse(text, "en", now)

@@ -1,0 +1,68 @@
+{"id": "a-1", "lang": "en", "text": "Later today you remind me to merge about two changes into Euclido and release.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-2", "lang": "en", "text": "Remind me to merge about two changes.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-3", "lang": "en", "text": "Remind me about two changes.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-4", "lang": "en", "text": "Remind me to buy around six eggs.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-5", "lang": "en", "text": "Remind me to print roughly 10 copies.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-6", "lang": "en", "text": "Remind me to order approximately 12 chairs.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-7", "lang": "en", "text": "Remind me to get like two coffees.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-8", "lang": "en", "text": "Remind me to bring maybe three big boxes.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-9", "lang": "en", "text": "We have around 20 guests, remind me to buy wine.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-10", "lang": "en", "text": "Remind me tomorrow to send about five emails.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow"}], "words": ["tomorrow"]}
+{"id": "a-11", "lang": "en", "text": "Remind me at 9 to water about four plants.", "now": "2026-12-13T18:57", "alts": [{"clock": "9"}], "words": ["at 9"]}
+{"id": "a-12", "lang": "en", "text": "Buy apples, about six big ones.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-13", "lang": "it", "text": "Ricordami di comprare circa due piante.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-14", "lang": "it", "text": "Ricordami di stampare più o meno 10 copie.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-15", "lang": "it", "text": "Ricordami di prendere tipo tre scatole.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-16", "lang": "it", "text": "Ricordami domani di mandare circa cinque email.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow"}], "words": ["domani"]}
+{"id": "a-17", "lang": "it", "text": "Ricordami di invitare all'incirca 12 amici.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-18", "lang": "de", "text": "Erinnere mich, etwa zwei Änderungen zu übernehmen.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-19", "lang": "de", "text": "Erinnere mich, ungefähr zehn Kopien zu drucken.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-20", "lang": "de", "text": "Erinnere mich morgen, rund fünf Mails zu schicken.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow"}], "words": ["morgen"]}
+{"id": "a-21", "lang": "fr", "text": "Rappelle-moi d'acheter environ deux plantes.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-22", "lang": "fr", "text": "Rappelle-moi d'imprimer à peu près dix copies.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-23", "lang": "fr", "text": "Rappelle-moi demain d'envoyer environ cinq messages.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow"}], "words": ["demain"]}
+{"id": "a-24", "lang": "es", "text": "Recuérdame comprar unas dos plantas.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-25", "lang": "es", "text": "Recuérdame imprimir aproximadamente diez copias.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-26", "lang": "es", "text": "Recuérdame mañana enviar como cinco correos.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow"}], "words": ["mañana"]}
+{"id": "a-27", "lang": "zh", "text": "提醒我买大概两个苹果。", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-28", "lang": "zh", "text": "提醒我打印大约十份文件。", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-29", "lang": "en", "text": "Remind me about two.", "now": "2026-12-13T18:57", "alts": [{"clock": "2"}], "words": ["about two"]}
+{"id": "a-30", "lang": "en", "text": "Remind me to call Bea about two.", "now": "2026-12-13T18:57", "alts": [{"clock": "2"}], "words": ["about two"]}
+{"id": "a-31", "lang": "en", "text": "Remind me to call Bea at about two.", "now": "2026-12-13T18:57", "alts": [{"clock": "2"}], "words": ["at about two"]}
+{"id": "a-32", "lang": "en", "text": "Remind me to call Bea around two tomorrow.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow", "clock": "2"}], "words": ["around two tomorrow"]}
+{"id": "a-33", "lang": "en", "text": "Remind me around 8 take out the trash.", "now": "2026-12-13T18:57", "alts": [{"clock": "8"}], "words": ["around 8"]}
+{"id": "a-34", "lang": "en", "text": "Around 8 take out the trash.", "now": "2026-12-13T18:57", "alts": [{"clock": "8"}], "words": ["around 8"]}
+{"id": "a-35", "lang": "en", "text": "Remind me around six to call mum.", "now": "2026-12-13T18:57", "alts": [{"clock": "6"}], "words": ["around six"]}
+{"id": "a-36", "lang": "en", "text": "Call mum around six if it stops raining.", "now": "2026-12-13T18:57", "alts": [{"clock": "6"}], "words": ["around six"]}
+{"id": "a-37", "lang": "en", "text": "Call mum around six so she can sleep.", "now": "2026-12-13T18:57", "alts": [{"clock": "6"}], "words": ["around six"]}
+{"id": "a-38", "lang": "en", "text": "Dinner around eight with Anna.", "now": "2026-12-13T18:57", "alts": [{"clock": "8"}, {"clock": "8", "part_of_day": "evening"}], "words": ["around eight", "dinner around eight"]}
+{"id": "a-39", "lang": "en", "text": "Meet Marco around five in the park.", "now": "2026-12-13T18:57", "alts": [{"clock": "5"}], "words": ["around five"]}
+{"id": "a-40", "lang": "en", "text": "Meet Marco around five at the station.", "now": "2026-12-13T18:57", "alts": [{"clock": "5"}], "words": ["around five"]}
+{"id": "a-41", "lang": "en", "text": "Call the bank around 10 please.", "now": "2026-12-13T18:57", "alts": [{"clock": "10"}], "words": ["around 10"]}
+{"id": "a-42", "lang": "en", "text": "I'll be there around two but call me first.", "now": "2026-12-13T18:57", "alts": [{"clock": "2"}], "words": ["around two"]}
+{"id": "a-43", "lang": "en", "text": "Call Bea around 2 pm about two changes.", "now": "2026-12-13T18:57", "alts": [{"clock": "14"}], "words": ["around 2 pm"]}
+{"id": "a-44", "lang": "en", "text": "Tomorrow around ten car wash.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow", "clock": "10"}], "words": ["tomorrow around ten"]}
+{"id": "a-45", "lang": "en", "text": "Pick up the parcel around five o'clock near home.", "now": "2026-12-13T18:57", "alts": [{"clock": "5"}], "words": ["around five o'clock"]}
+{"id": "a-46", "lang": "en", "text": "Call Bea around six thirty then cook.", "now": "2026-12-13T18:57", "alts": [{"clock": "6:30"}], "words": ["around six thirty"]}
+{"id": "a-47", "lang": "it", "text": "Chiama Bea verso le due per la festa.", "now": "2026-12-13T18:57", "alts": [{"clock": "2"}], "words": ["verso le due"]}
+{"id": "a-48", "lang": "it", "text": "Ricordami verso le otto butta la spazzatura.", "now": "2026-12-13T18:57", "alts": [{"clock": "8"}], "words": ["verso le otto"]}
+{"id": "a-49", "lang": "it", "text": "Chiama Bea circa alle due se non piove.", "now": "2026-12-13T18:57", "alts": [{"clock": "2"}], "words": ["circa alle due"]}
+{"id": "a-50", "lang": "it", "text": "Chiama Bea alle due circa.", "now": "2026-12-13T18:57", "alts": [{"clock": "2"}], "words": ["alle due circa"]}
+{"id": "a-51", "lang": "de", "text": "Ruf Bea gegen zwei zurück.", "now": "2026-12-13T18:57", "alts": [{"clock": "2"}], "words": ["gegen zwei"]}
+{"id": "a-52", "lang": "de", "text": "Ruf Bea etwa um zwei an.", "now": "2026-12-13T18:57", "alts": [{"clock": "2"}], "words": ["etwa um zwei"]}
+{"id": "a-53", "lang": "de", "text": "Ruf Bea so um zwei an.", "now": "2026-12-13T18:57", "alts": [{"clock": "2"}], "words": ["so um zwei"]}
+{"id": "a-54", "lang": "fr", "text": "Appelle Bea vers deux heures pour la fête.", "now": "2026-12-13T18:57", "alts": [{"clock": "2"}], "words": ["vers deux heures"]}
+{"id": "a-55", "lang": "fr", "text": "Appelle Bea vers 14h pour la fête.", "now": "2026-12-13T18:57", "alts": [{"clock": "14"}], "words": ["vers 14h"]}
+{"id": "a-56", "lang": "es", "text": "Llama a Bea sobre las dos para la fiesta.", "now": "2026-12-13T18:57", "alts": [{"clock": "2"}], "words": ["sobre las dos"]}
+{"id": "a-57", "lang": "es", "text": "Llama a Bea a eso de las dos si puedes.", "now": "2026-12-13T18:57", "alts": [{"clock": "2"}], "words": ["a eso de las dos"]}
+{"id": "a-58", "lang": "zh", "text": "大概两点提醒我打电话。", "now": "2026-12-13T18:57", "alts": [{"clock": "2"}], "words": ["大概两点"]}
+{"id": "a-59", "lang": "en", "text": "Remind me to buy about two or three plants.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-60", "lang": "en", "text": "Remind me to call Bea around two or three.", "now": "2026-12-13T18:57", "alts": [{"clock": "2"}], "words": ["around two", "around two or three"]}
+{"id": "a-61", "lang": "en", "text": "Call Bea around six regarding the invoice.", "now": "2026-12-13T18:57", "alts": [{"clock": "6"}], "words": ["around six"]}
+{"id": "a-62", "lang": "en", "text": "Call Bea in about two weeks about three things.", "now": "2026-12-13T18:57", "alts": [{"in": {"weeks": 2}}], "words": ["in about two weeks"]}
+{"id": "a-63", "lang": "en", "text": "Call Bea around six I'll be home.", "now": "2026-12-13T18:57", "alts": [{"clock": "6"}], "words": ["around six"]}
+{"id": "a-64", "lang": "it", "text": "Ricordami di comprare circa due o tre piante.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-65", "lang": "it", "text": "Ricordami tra circa due ore di uscire.", "now": "2026-12-13T18:57", "alts": [{"in": {"hours": 2}}], "words": ["tra circa due ore"]}
+{"id": "a-66", "lang": "de", "text": "Kauf etwa sechs Eier.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-67", "lang": "fr", "text": "Achète environ six oeufs.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-68", "lang": "es", "text": "Llama a Bea como a las seis.", "now": "2026-12-13T18:57", "alts": [{"clock": "6"}], "words": ["como a las seis"]}
