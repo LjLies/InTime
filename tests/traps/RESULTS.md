@@ -14,10 +14,10 @@ once, after them.
 | traps_held (first run) | 98 | 49 | 81 |
 | traps_held (now) | 98 | 49 | 86 |
 
-`traps_about` (68 cases, all six languages) is about "about" before a number: "about two changes",
+`traps_about` (76 cases, all six languages) is about "about" before a number: "about two changes",
 "circa due piante" are amounts; "call Bea about two", "around six if it rains" are times. Its first
-58 cases were written before the rule for them and scored 32 without it; the last ten were added
-after it. All 68 pass now. They were used to make the rule, so they are not held out.
+58 cases were written before the rule for them and scored 32 without it; the others were added
+after it. All 76 pass now. They were used to make the rule, so they are not held out.
 
 The rules added (all general, in every language that has the words):
 
@@ -32,6 +32,7 @@ The rules added (all general, in every language that has the words):
   word that could be the thing counted follows. It stays a time at the end of a phrase, before a
   small word ("if", "with", "per"), after a day or part of day ("Saturday around ten car boot
   sale"), and with words that are only for times ("at about", "verso le", "gegen").
+  In Italian and Spanish, whose times need the article ("circa alle due"), "circa due" is never a time.
 - A spelled ordinal is a day only as "il quarto"/"the fourth" ending the phrase; after "on", a
   digit ordinal is a day with words after it ("on the 25th we have lunch").
 - A time said as today that is already over is still returned: the caller decides.
@@ -50,7 +51,8 @@ words ("chiamare Natale", "Domenico", "ask Sunday", "Otto e mezzo", "Mezzanotte 
 working hours stated as a fact ("lavora dalle 9 alle 5" gives 9 until 5), and "cut the cake in
 eight" (read as in 8 minutes). "Call mum around six cook dinner", with nothing between the time and
 the next request, now loses the time, since "cook" could be a thing counted; and Chinese "大概三本书"
-(about three books) is still 3 o'clock, as 本 is also "this".
+(about three books) is still 3 o'clock, as 本 is also "this". Italian "alle", "sulle", "per le" and "verso le" before a counted thing ("dai acqua
+alle due piante") are still read as times.
 
 Score them with `tests/traps/score.sh` (add `held` for the held-out set); the lists are
 `traps_*.tsv` (language, text, fair answers, fair words, optional now), converted with

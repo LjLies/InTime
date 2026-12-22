@@ -99,8 +99,23 @@ class InTimeTest {
     }
 
     @Test
+    fun italianAboutNeedsTheArticleToBeATime() {
+        for (w in listOf("circa", "tipo", "più o meno", "all'incirca", "massimo", "intorno a")) {
+            check("Chiama Bea $w due", "it", "{}")
+            check("Ricordami di comprare $w due se ci sono", "it", "{}")
+        }
+        check("Ricordami di comprarne domani circa 8", "it", """{"day": "tomorrow"}""")
+        check("Chiama Bea circa alle due", "it", """{"clock": "2"}""")
+        check("Chiama Bea alle due circa", "it", """{"clock": "2"}""")
+        check("Chiama Bea circa a mezzogiorno", "it", """{"part_of_day": "noon"}""")
+        check("Ricordami di stampare un 10 copie grandi", "it", "{}")
+    }
+
+    @Test
     fun aNoteCanEndOnAbout() {
         check("What was this about", "en", "{}")
+        // nor does any other word of the lexicons make it throw at the end of a note
+        for (l in Lang.values()) for (w in Lexicons.get(l).map.keys) InTime.parse("Bea $w", l.code, now)
         check("Chiama Bea alle due circa", "it", """{"clock": "2"}""")
         check("Appelle Bea vers six heures environ", "fr", """{"clock": "6"}""")
     }
