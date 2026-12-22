@@ -157,7 +157,7 @@ resolves to); `{}` is expected for notes with nothing usable.
   after the library worked. They never saw the code.
 - `tests/dev/`: four sets (747 cases) written the same way earlier and used while developing.
 - `tests/probes/`: 554 phrases written by hand (`*.tsv`, converted with `tsv2jsonl.py`).
-- `tests/traps/`: 271 notes where a time-like word is not the reminder's time (amounts, past
+- `tests/traps/`: 279 notes where a time-like word is not the reminder's time (amounts, past
   events, ordinals, names), scored on the time and on the words said; see `tests/traps/RESULTS.md`.
 - `tests/results/`: our output for every case (`*.report.jsonl`), including the first run of each
   final battery before anything was changed for it (`*.first-run.report.jsonl`).
