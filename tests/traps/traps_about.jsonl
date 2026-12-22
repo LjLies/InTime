@@ -66,3 +66,11 @@
 {"id": "a-66", "lang": "de", "text": "Kauf etwa sechs Eier.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
 {"id": "a-67", "lang": "fr", "text": "Achète environ six oeufs.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
 {"id": "a-68", "lang": "es", "text": "Llama a Bea como a las seis.", "now": "2026-12-13T18:57", "alts": [{"clock": "6"}], "words": ["como a las seis"]}
+{"id": "a-69", "lang": "it", "text": "Ricordami di comprarne circa due.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-70", "lang": "it", "text": "Ricordami di comprarne circa due se costano poco.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-71", "lang": "it", "text": "Ricordami domani di prenderne tipo tre.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow"}], "words": ["domani"]}
+{"id": "a-72", "lang": "it", "text": "Ricordami di stampare un 10 copie grandi.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}
+{"id": "a-73", "lang": "it", "text": "Chiama Bea circa alle due per la festa.", "now": "2026-12-13T18:57", "alts": [{"clock": "2"}], "words": ["circa alle due"]}
+{"id": "a-74", "lang": "it", "text": "Chiama Bea domani alle 8 circa.", "now": "2026-12-13T18:57", "alts": [{"day": "tomorrow", "clock": "8"}], "words": ["domani alle 8 circa"]}
+{"id": "a-75", "lang": "it", "text": "Ci vediamo tra due ore circa.", "now": "2026-12-13T18:57", "alts": [{"in": {"hours": 2}}], "words": ["tra due ore circa"]}
+{"id": "a-76", "lang": "es", "text": "Recuérdame comprar como dos si son baratos.", "now": "2026-12-13T18:57", "alts": [{}], "words": [""]}

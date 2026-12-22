@@ -70,3 +70,12 @@ it	Ricordami tra circa due ore di uscire.	{"in":{"hours":2}}	tra circa due ore
 de	Kauf etwa sechs Eier.	{}	
 fr	Achète environ six oeufs.	{}	
 es	Llama a Bea como a las seis.	{"clock":"6"}	como a las seis
+# Italian and Spanish times need the article
+it	Ricordami di comprarne circa due.	{}	
+it	Ricordami di comprarne circa due se costano poco.	{}	
+it	Ricordami domani di prenderne tipo tre.	{"day":"tomorrow"}	domani
+it	Ricordami di stampare un 10 copie grandi.	{}	
+it	Chiama Bea circa alle due per la festa.	{"clock":"2"}	circa alle due
+it	Chiama Bea domani alle 8 circa.	{"day":"tomorrow","clock":"8"}	domani alle 8 circa
+it	Ci vediamo tra due ore circa.	{"in":{"hours":2}}	tra due ore circa
+es	Recuérdame comprar como dos si son baratos.	{}	

@@ -295,6 +295,9 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
      */
     private fun countsSomething(i: Int, num: Int, next: Int): Boolean {
         if (num != i + 1 || !has(i, T.ABOUTNUM)) return false
+        // Italian and Spanish times need their article ("circa alle due", "sobre las dos"), so "circa
+        // due" is always an amount; not before a part of day, where it was likely misheard
+        if (lang in setOf(Lang.IT, Lang.ES)) return !has(next, T.POD) && !has(next, T.DAYPOD)
         // "about two or three plants" counts what follows the second number
         val at = if (has(next, T.OR) && card(next + 1) != null) next + 2 else next
         if (at >= n) return false
@@ -326,6 +329,8 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
             break
         }
         if (j > i && pre == 0) return null
+        // Italian says "l'una": "un 10 copie" is not ten past one
+        if (lang == Lang.IT && u.getOrNull(j)?.text == "un") return null
         val core = clockCore(j) ?: return null
         var h = core.h; var m = core.m
         var st = core.strength
