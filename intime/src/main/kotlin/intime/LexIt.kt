@@ -246,6 +246,7 @@ object LexIt {
         add(T.LATER, "una di queste sere", "una di queste mattine", "una di queste notti", "uno di questi pomeriggi", "una sera di queste", "un giorno di questi", "prima o dopo")
         add(T.ADJ, "buona", "buon", "scarsa", "abbondante", "piccola", "piccolo", "breve", "intera", "intero", "altra", "altro")
         add(T.NOWIS, "sono le", "e l una", "è l una", "adesso sono le", "ora sono le", "che sono le", "gia le", "sono gia le")
-        add(T.ABOUTNUM, "circa", "verso", "intorno")
+        add(T.ABOUTNUM, "circa", "verso", "intorno", "tipo", "piu o meno", "su per giu", "all incirca", "grosso modo",
+            "intorno a", "attorno a", "massimo", "al massimo", "pressappoco", "indicativamente", "approssimativamente")
     }
 }

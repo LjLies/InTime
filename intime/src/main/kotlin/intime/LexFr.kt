@@ -200,6 +200,6 @@ object LexFr {
         hol(Hol.REVEILLON, "reveillon", "le reveillon", "soir du reveillon", "le soir du reveillon", "nuit du reveillon")
         add(T.NOWIS, "il est", "il est deja", "il est maintenant")
         add(T.UNTIL, "jusqua", "jusqu a", "jusquau", "jusque a", "jusqu’a")
-        add(T.ABOUTNUM, "environ", "a peu pres", "vers")
+        add(T.ABOUTNUM, "environ", "a peu pres", "vers", "approximativement", "genre", "plus ou moins", "grosso modo", "autour de")
     }
 }
