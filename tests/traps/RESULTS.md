@@ -14,6 +14,11 @@ once, after them.
 | traps_held (first run) | 98 | 49 | 81 |
 | traps_held (now) | 98 | 49 | 86 |
 
+`traps_about` (68 cases, all six languages) is about "about" before a number: "about two changes",
+"circa due piante" are amounts; "call Bea about two", "around six if it rains" are times. Its first
+58 cases were written before the rule for them and scored 32 without it; the last ten were added
+after it. All 68 pass now. They were used to make the rule, so they are not held out.
+
 The rules added (all general, in every language that has the words):
 
 - A phrase is read as a bare time only when all its words are time words ("half six", "20 minuti");
@@ -23,6 +28,10 @@ The rules added (all general, in every language that has the words):
 - A lone number is not a time after Italian "a" or for/für/pour ("3 a 1", "dinner for 2"), as
   compact digits after just an article ("il 214"), or before an amount word ("300 euro", "20%",
   "4 persone"), unless o'clock, am or pm follows. An article ("un pranzo") is never an hour.
+- A bare number after "about", "around", "maybe", "circa", "etwa", "environ"… is an amount when a
+  word that could be the thing counted follows. It stays a time at the end of a phrase, before a
+  small word ("if", "with", "per"), after a day or part of day ("Saturday around ten car boot
+  sale"), and with words that are only for times ("at about", "verso le", "gegen").
 - A spelled ordinal is a day only as "il quarto"/"the fourth" ending the phrase; after "on", a
   digit ordinal is a day with words after it ("on the 25th we have lunch").
 - A time said as today that is already over is still returned: the caller decides.
@@ -39,7 +48,9 @@ Still wrong, and not fixable by rule without knowing the words: names and titles
 words ("chiamare Natale", "Domenico", "ask Sunday", "Otto e mezzo", "Mezzanotte a Parigi",
 "Friday's chapter"), idioms ("dall'oggi al domani", "24/7"), addresses ("at 12 Main Street"),
 working hours stated as a fact ("lavora dalle 9 alle 5" gives 9 until 5), and "cut the cake in
-eight" (read as in 8 minutes).
+eight" (read as in 8 minutes). "Call mum around six cook dinner", with nothing between the time and
+the next request, now loses the time, since "cook" could be a thing counted; and Chinese "大概三本书"
+(about three books) is still 3 o'clock, as 本 is also "this".
 
 Score them with `tests/traps/score.sh` (add `held` for the held-out set); the lists are
 `traps_*.tsv` (language, text, fair answers, fair words, optional now), converted with
