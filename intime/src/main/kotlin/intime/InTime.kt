@@ -80,13 +80,13 @@ object InTime {
     fun range(text: String, lang: String? = null, now: LocalDateTime = LocalDateTime.now()): AskedRange? {
         val toks = Text.tokenize(text)
         val best = analyse(text, lang, now)
-        if (Lang.of(lang) != null || best.lang == Lang.ZH) return Ranges(toks, best.lang, best.times, now).find()
+        if (Lang.of(lang) != null || best.lang == Lang.ZH) return Ranges(toks, best.units, best.lang, best.times, now).find()
         // A question can have only words the reminder grammar leaves out ("yesterday"), so without
         // a hint each language is tried: the one that reads most of the words as a time is right
         // ("last weekend", not "weekend"), then the one the rest of the question is in
         return EUROPEAN.map { readIn(toks, it, now) }
             .sortedByDescending { r -> r.units.count { it.senses.isNotEmpty() && it.kind == K.WORD } }
-            .mapNotNull { Ranges(toks, it.lang, it.times, now).find() }
+            .mapNotNull { Ranges(toks, it.units, it.lang, it.times, now).find() }
             .maxByOrNull { it.end - it.start }
     }
 

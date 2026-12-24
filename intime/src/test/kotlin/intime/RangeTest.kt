@@ -142,6 +142,24 @@ class RangeTest {
     }
 
     @Test
+    fun aDateComesBackEveryYear() {
+        // LjL's phone, 24 December: "November" is close enough to "novembre" to be read as Italian, and the last one was 3 December
+        for (q in listOf("Which notes do I have for 3 November?", "Which notes do I have for November 3?", "3 November", "Quali note ho del 3 novembre?", "Welche Notizen habe ich vom 3. November?")) {
+            val r = InTime.range(q, null, now)!!
+            assertEquals("2027-11-03..2027-11-04", "${r.range.from!!.toLocalDate()}..${r.range.to!!.toLocalDate()}", q)
+            assertEquals("11-03..11-04", show(r.earlier), q)
+        }
+        // a day alone comes back every month
+        for (q in listOf("What did I write on the 3rd?", "Cosa ho scritto il 3?")) assertEquals("12-03..12-04", show(InTime.range(q, null, now)!!.earlier), q)
+        // and with the year said, never
+        for (q in listOf("What did I say on 3 November 2026?", "Cosa ho detto il 3 novembre 2026?", "¿Qué dije el 3 de noviembre de 2026?")) {
+            val r = InTime.range(q, null, now)!!
+            assertEquals("11-03..11-04", show(r.range), q)
+            assertEquals(null, r.earlier, q)
+        }
+    }
+
+    @Test
     fun theEndIsNotIncludedAndTheWordsAreFound() {
         val text = "What did I write last week?"
         val r = InTime.range(text, "en", now)!!
