@@ -69,6 +69,27 @@ object InTime {
         return best ?: Reading(Lang.EN, Parts(), 0.0, emptyList(), emptyList())
     }
 
+    /**
+     * The range of time a question is about ("what did I write last week?", "my appointments
+     * between tomorrow and Friday"), or null if it names no time. Unlike a reminder's time it can
+     * be in the past, a whole day, week or month, or open on one side ("before now"). Two times or
+     * more are taken as the ends of a range. The caller decides what the range is for.
+     */
+    @JvmStatic
+    @JvmOverloads
+    fun range(text: String, lang: String? = null, now: LocalDateTime = LocalDateTime.now()): AskedRange? {
+        val toks = Text.tokenize(text)
+        val best = analyse(text, lang, now)
+        if (Lang.of(lang) != null || best.lang == Lang.ZH) return Ranges(toks, best.lang, best.times, now).find()
+        // A question can have only words the reminder grammar leaves out ("yesterday"), so without
+        // a hint each language is tried: the one that reads most of the words as a time is right
+        // ("last weekend", not "weekend"), then the one the rest of the question is in
+        return EUROPEAN.map { readIn(toks, it, now) }
+            .sortedByDescending { r -> r.units.count { it.senses.isNotEmpty() && it.kind == K.WORD } }
+            .mapNotNull { Ranges(toks, it.lang, it.times, now).find() }
+            .maxByOrNull { it.end - it.start }
+    }
+
     private fun readIn(toks: List<Tok>, l: Lang, now: LocalDateTime): Reading {
         val units = Tagger.tag(toks, l)
         val g = Grammar(l, units, now, bare = false)

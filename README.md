@@ -118,6 +118,21 @@ moment.end              // set only with duration or until
 InTime.resolveJson("""{"in": {"hours": 1, "minutes": 30}}""", now).start
 ```
 
+### The range a question is about
+
+```kotlin
+val q = InTime.range("What did I write last week?", "en", now)
+q?.range                   // from Monday 0:00 until the next Monday 0:00 (not included)
+```
+
+`range()` reads questions about a stretch of time, which unlike a reminder's time can be past:
+"yesterday", "last week", "three days ago", "in the next two weeks", "in November", "before now",
+"since Monday". A day, week, month or part of the day is a whole stretch; a clock time alone is
+the half hour either side of it; an open side is null. Two times or more are taken as the ends of
+a range ("between tomorrow and next week"). "Monday" or "10 December" can be the next one or the
+last one, and "before Friday" from now until then or any time before now: `range` is the one to
+come and `earlier` the one in the past, for the caller to choose or use both. It is null when the question names no time. Chinese covers only the plain cases.
+
 `lang` is a hint (`"it"`, `"en"`, `"de"`, `"fr"`, `"es"`, `"zh"`), never a constraint: the note
 is read in every language and the best reading wins, the hinted language getting a small bonus.
 `now` matters only for the few expressions that are dates by nature ("the 20th", "Easter", "end
