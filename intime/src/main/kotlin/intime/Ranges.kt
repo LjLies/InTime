@@ -174,7 +174,9 @@ internal class PeriodWords(
 }
 
 /** Finds the range of time a question is about; see [InTime.range]. */
-internal class Ranges(private val toks: List<Tok>, lang: Lang, private val found: List<FoundTime>, private val now: LocalDateTime) {
+internal class Ranges(
+    private val toks: List<Tok>, private val units: List<U>, lang: Lang, private val found: List<FoundTime>, private val now: LocalDateTime,
+) {
     private val lex = Lexicons.get(lang)
     private val w = PeriodWords.of(lang)
     private val today: LocalDate = now.toLocalDate()
@@ -411,8 +413,13 @@ internal class Ranges(private val toks: List<Tok>, lang: Lang, private val found
         val d = Resolver.dateOf(day, now) ?: return null
         if (day in Resolver.WEEKDAYS) return back(d) { d.plusWeeks(it) }
         if (day.count { it == '/' } == 1) {
-            // "the 20th" comes back every month, "20 December" and Christmas every year
-            val yearly = (s until e).any { toks[it].kind != K.NUM && toks[it].kind != K.WORD || tagged(it, T.MONTH) != null || tagged(it, T.HOLIDAY) != null }
+            // "3 November 2026" doesn't come back
+            val year = ((s until e) + skip(e)).firstOrNull { it in toks.indices && toks[it].kind == K.NUM && toks[it].a in 1900..2199 }
+            if (year != null) return Atom(s, maxOf(e, year + 1), on(d.withYear(toks[year].a)), day = d.withYear(toks[year].a).takeIf { !hasTime }, until = until, read = true)
+            // "the 20th" comes back every month, "20 December" and Christmas every year. The month as
+            // the grammar read it, which takes close spellings: "3 November" read as Italian
+            val yearly = (s until e).any { toks[it].kind != K.NUM && toks[it].kind != K.WORD } ||
+                units.any { it.t0 < e && it.t1 > s && (it.has(T.MONTH) || it.has(T.HOLIDAY)) }
             return back(d) { if (yearly) d.plusYears(it) else d.plusMonths(it) }
         }
         // "tonight", asked in the morning, can be the night just gone
