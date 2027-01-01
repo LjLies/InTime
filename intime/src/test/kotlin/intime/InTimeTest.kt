@@ -132,6 +132,21 @@ class InTimeTest {
     }
 
     @Test
+    fun whatTimeItIsAndWhenSomethingIs() {
+        fun check(text: String, lang: String, json: String) =
+            assertEquals(json, InTime.parse(text, lang, now).toJson(), text)
+        // The time now isn't a time to remember something at
+        check("It's 4 pm.", "en", "{}")
+        check("Sono le 4.", "it", "{}")
+        check("Es ist 4 Uhr.", "de", "{}")
+        // When something is
+        check("It's at 4 pm.", "en", """{"clock": "16"}""")
+        check("No, it's Thursday at 4 pm.", "en", """{"day": "thursday", "clock": "16"}""")
+        check("Es ist um 16 Uhr.", "de", """{"clock": "16"}""")
+        check("Il est à 16 heures.", "fr", """{"clock": "16"}""")
+    }
+
+    @Test
     fun wholeNote() {
         val text = "Uhm, okay, tomorrow at six remind me that I have to send the photos to Marta"
         val r = InTime.analyse(text, "en", now)
