@@ -1245,7 +1245,10 @@ class Grammar(val lang: Lang, val u: List<U>, val now: LocalDateTime, val bare: 
             fromExpr(i)?.let { cands.add(it) }
             pointAt(i, false)?.let { cands.add(Comp(CK.POINT, it.parts, it.s, it.e, it.strength)) }
             dayPiece(i)?.second?.let { if (it.kind == CK.VOID) cands.add(it) }
-            if (has(i, T.NOWIS)) pointAt(i + 1, true)?.let { if (it.parts.clock != null) cands.add(Comp(CK.VOID, Parts(), i, it.e, 2)) }
+            // "it's 4 pm" says what time it is now; "it's at 4 pm" and "it's Thursday at 4 pm", when something is
+            if (has(i, T.NOWIS)) pointAt(i + 1, true)?.let {
+                if (it.parts.clock != null && (i + 1 until it.e).none { k -> has(k, T.AT) }) cands.add(Comp(CK.VOID, Parts(), i, it.e, 2))
+            }
             // after a correction a bare number is a time: "at 10, actually make that 11"
             // only when a time was already said, and not for an article: "facciamo un pranzo" is a lunch, not one o'clock
             if (i > 0 && has(i - 1, T.CORRECT) && !has(i, T.ART) && out.any { it.parts.clock != null })
